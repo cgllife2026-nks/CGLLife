@@ -22,19 +22,16 @@
   --border: #cbd5e1;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 76px; }
+body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 84px; }
 .container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
 
-/* Sticky Quick Action Bar (Always Visible) */
+/* Scrollable Top Quick Action Bar (Upar scroll ho jayega) */
 .sticky-bar {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  background: rgba(15, 76, 129, 0.96);
-  backdrop-filter: blur(8px);
+  position: relative;
+  background: #0b3960;
   color: #fff;
   padding: 10px 0;
-  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.14);
 }
 .sticky-inner {
   display: flex;
@@ -73,7 +70,7 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 .hero {
   background: linear-gradient(135deg, #0b3960 0%, #0f4c81 50%, #1e88e5 100%);
   color: #fff;
-  padding: 28px 0 34px;
+  padding: 24px 0 32px;
   border-bottom-left-radius: 22px;
   border-bottom-right-radius: 22px;
   box-shadow: 0 6px 20px rgba(15, 76, 129, 0.22);
@@ -229,13 +226,13 @@ button:active { transform: scale(0.98); }
   margin-bottom: 14px;
 }
 
-/* Bottom Mobile/Desktop Floating Bar */
+/* Always Fixed Bottom Mobile/Desktop Floating Bar (Sthir Rahega) */
 .bottom-dock {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
-  z-index: 99;
+  z-index: 100;
   background: #ffffff;
   border-top: 1px solid var(--border);
   box-shadow: 0 -3px 12px rgba(0,0,0,0.08);
@@ -265,6 +262,7 @@ button:active { transform: scale(0.98); }
 footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size: 0.85rem; }
 
 @media (max-width: 600px) {
+  body { padding-bottom: 106px; }
   .grid { grid-template-columns: repeat(1, 1fr); gap: 12px; }
   .test-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
   .card { padding: 14px; }
@@ -276,7 +274,7 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
 </head>
 <body>
 
-<!-- Always Visible Top Bar -->
+<!-- Scrollable Top Bar (Page scroll karne par upar chala jayega) -->
 <div class="sticky-bar">
   <div class="container sticky-inner">
     <div class="nav-btns">
@@ -363,7 +361,7 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
   </section>
 </main>
 
-<!-- Always Visible Bottom Action Dock -->
+<!-- Always Fixed Bottom Action Dock (Sthir rahega) -->
 <div class="bottom-dock">
   <div class="bottom-dock-inner">
     <button class="dock-btn" onclick="goBack()">← Back</button>
@@ -379,7 +377,6 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
 </footer>
 
 <script>
-// मुख्य बुक्स व परीक्षाओं का डेटा
 const booksData = {
   "red_book": {
     title: "The Red Book Series",
@@ -441,10 +438,9 @@ const booksData = {
   }
 };
 
-// तैयार की गई HTML टेस्ट फ़ाइलों की सूची (जैसे-जैसे आप फ़ाइलें अपलोड करें, यहाँ नाम जोड़ दें)
 const uploaded = [
   "redbook_english_t1.html", "redbook_english_t2.html", "redbook_english_t3.html", "redbook_english_t4.html",
-  "redbook_english_t5.html", "redbook_english_t6.html", "redbook_english_t7.html", "redbook_english_t8.html"
+  "redbook_english_t5.html", "redbook_english_t6.html", "redbook_english_t7.html", "redbook_english_t8.html", "redbook_english_t9.html", "redbook_english_t10.html", "redbook_english_t11.html", redbook_english_t12.html", "redbook_english_t13.html", "redbook_english_t14.html", 
 ];
 
 const STORAGE_KEY = "ssc_nks_portal_nav_stack_v2";
@@ -556,7 +552,6 @@ window.addEventListener("popstate", function (event) {
   }
 });
 
-// Home Page (View 1)
 function renderHomeGrid() {
   const cg = document.getElementById("c-grid");
   cg.innerHTML = "";
@@ -592,7 +587,6 @@ function filterTestCards() {
   });
 }
 
-// View 2: Subjects inside selected book/exam
 function buildSubjects(bookKey) {
   const book = booksData[bookKey];
   if (!book) return;
@@ -615,7 +609,6 @@ function buildSubjects(bookKey) {
   });
 }
 
-// View 3: Practice Sets / Tests
 function buildTests(bookKey, subCode, subName) {
   const book = booksData[bookKey];
   if (!book) return;
@@ -641,7 +634,6 @@ function buildTests(bookKey, subCode, subName) {
   }
 }
 
-// Click Handlers
 function openBook(bookKey) {
   navigateTo({ view: "v2", bookKey: bookKey });
 }
@@ -650,7 +642,6 @@ function openSubject(bookKey, subCode, subName) {
   navigateTo({ view: "v3", bookKey: bookKey, subCode: subCode, subName: subName });
 }
 
-// Initialize Home Grid & Restore Last State on Refresh
 renderHomeGrid();
 try {
   history.replaceState({ stack: navStack }, "", "#" + (navStack[navStack.length - 1]?.view || "v1"));
