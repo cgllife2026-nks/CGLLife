@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SSC Exam with NKS - Online Test Portal</title>
+<title>SSC & Railway Exam with NKS - Online Test Portal</title>
 <style>
 :root {
   --primary: #0f4c81;
@@ -12,6 +12,8 @@
   --accent-dark: #b45309;
   --red-book: #dc2626;
   --red-book-dark: #b91c1c;
+  --ntpc: #0d9488;
+  --ntpc-dark: #0f766e;
   --success: #16a34a;
   --bg: #f1f5f9;
   --card: #ffffff;
@@ -57,6 +59,8 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 .q-btn.red-nav:hover { background: var(--red-book-dark); }
 .q-btn.gold { background: var(--accent); border-color: #fbbf24; color: #fff; }
 .q-btn.gold:hover { background: var(--accent-dark); }
+.q-btn.ntpc-nav { background: var(--ntpc); border-color: #5eead4; color: #fff; }
+.q-btn.ntpc-nav:hover { background: var(--ntpc-dark); }
 .status-pill {
   font-size: 0.78rem;
   background: rgba(255,255,255,0.14);
@@ -85,7 +89,7 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 .hero p { color: #e0f2fe; margin-top: 6px; font-size: 0.98rem; }
 .stats-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
   margin-top: 20px;
 }
@@ -144,11 +148,13 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 }
 .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); }
 
-/* Book Theme Cards */
+/* Book / Exam Theme Cards */
 .red-card { border-top-color: var(--red-book); background: linear-gradient(180deg, #fef2f2 0%, #ffffff 40%); }
 .red-card h3 { color: #991b1b; font-size: 1.15rem; }
 .cgl-card { border-top-color: var(--primary); background: linear-gradient(180deg, #eff6ff 0%, #ffffff 40%); }
 .cgl-card h3 { color: var(--primary); font-size: 1.15rem; }
+.ntpc-card { border-top-color: var(--ntpc); background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 40%); }
+.ntpc-card h3 { color: #0f766e; font-size: 1.15rem; }
 
 /* Subject Theme Cards */
 .sub-gk { border-top-color: #7c3aed; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 35%); }
@@ -175,6 +181,7 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 }
 .red-badge { background: #fee2e2; color: #991b1b; }
 .cgl-badge { background: #dbeafe; color: #1e40af; }
+.ntpc-badge { background: #ccfbf1; color: #0f766e; }
 
 .live { color: var(--success); font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 8px; }
 .soon { color: var(--muted); font-size: 0.8rem; display: block; margin-bottom: 8px; word-break: break-all; }
@@ -194,6 +201,8 @@ button:active { transform: scale(0.98); }
 .btn-p:hover { background: #1565c0; }
 .btn-red { background: var(--red-book); color: #fff; }
 .btn-red:hover { background: var(--red-book-dark); }
+.btn-ntpc { background: var(--ntpc); color: #fff; }
+.btn-ntpc:hover { background: var(--ntpc-dark); }
 .btn-w { background: var(--accent); color: #fff; }
 .btn-w:hover { background: var(--accent-dark); }
 .btn-gk { background: #7c3aed; color: #fff; }
@@ -211,7 +220,6 @@ button:active { transform: scale(0.98); }
   padding: 8px 14px;
   font-size: 0.86rem;
 }
-
 .section-toolbar {
   display: flex;
   align-items: center;
@@ -237,12 +245,12 @@ button:active { transform: scale(0.98); }
   max-width: 1120px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
 }
 .dock-btn {
-  padding: 8px 6px;
-  font-size: 0.82rem;
+  padding: 8px 5px;
+  font-size: 0.78rem;
   border-radius: 8px;
   background: #f1f5f9;
   color: var(--text);
@@ -251,6 +259,7 @@ button:active { transform: scale(0.98); }
 .dock-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
 .dock-btn.red-dock { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
 .dock-btn.cgl-dock { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+.dock-btn.ntpc-dock { background: #ccfbf1; color: #0f766e; border-color: #5eead4; }
 
 .hidden { display: none !important; }
 footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size: 0.85rem; }
@@ -261,6 +270,7 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
   .card { padding: 14px; }
   .search-input { width: 100%; min-width: 0; }
   .status-pill { display: none; }
+  .bottom-dock-inner { grid-template-columns: repeat(3, 1fr); }
 }
 </style>
 </head>
@@ -274,6 +284,7 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
       <button class="q-btn" onclick="goHome()">🏠 Home</button>
       <button class="q-btn red-nav" onclick="openBook('red_book')">📕 The Red Book Series</button>
       <button class="q-btn gold" onclick="openBook('ssc_cgl_2024')">📘 SSC CGL 2024 Book</button>
+      <button class="q-btn ntpc-nav" onclick="openBook('ntpc_cbt1_2026_27')">🚆 NTPC CBT-1 2026-27</button>
     </div>
     <span class="status-pill" id="current-route-pill">🏠 Home</span>
   </div>
@@ -284,22 +295,22 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
   <div class="container">
     <div class="hero-top">
       <div>
-        <h1>SSC Exam with NKS</h1>
-        <p>The Red Book Series एवं SSC CGL 2024 Book ऑनलाइन मॉक टेस्ट पोर्टल</p>
+        <h1>SSC & Railway Exam with NKS</h1>
+        <p>The Red Book Series, SSC CGL 2024 Book एवं NTPC CBT-1 2026-27 ऑनलाइन मॉक टेस्ट पोर्टल</p>
       </div>
     </div>
     <div class="stats-row">
       <div class="stat-box">
-        <strong>2 Books</strong>
-        <span>Red Book & SSC CGL 2024</span>
+        <strong>3 Sections</strong>
+        <span>Red Book, CGL 2024 & NTPC CBT-1</span>
       </div>
       <div class="stat-box">
-        <strong>5 Subjects</strong>
-        <span>GK GS, Reasoning, Math, English, Vocab</span>
+        <strong>3 to 5 Subjects</strong>
+        <span>Reasoning, Math, GK & more</span>
       </div>
       <div class="stat-box">
-        <strong>25 Tests / Sub</strong>
-        <span>कुल 250 प्रैक्टिस टेस्ट स्लैब</span>
+        <strong>25–30 Sets / Sub</strong>
+        <span>कुल 340 प्रैक्टिस टेस्ट स्लैब</span>
       </div>
       <div class="stat-box">
         <strong>Mobile + PC</strong>
@@ -310,19 +321,19 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
 </header>
 
 <main class="container">
-  <!-- View 1: Home (Books Selection) -->
+  <!-- View 1: Home (Books / Exams Selection) -->
   <section id="v1">
     <div class="banner">
       <div>
-        <h2>अपनी प्रैक्टिस बुक चुनें</h2>
+        <h2>अपनी प्रैक्टिस बुक या परीक्षा चुनें</h2>
         <p>नीचे दिए गए विकल्पों में से किसी एक पर क्लिक करें</p>
       </div>
-      <input type="text" id="home-search" class="search-input" placeholder="बुक या विषय खोजें..." oninput="filterHomeCards()">
+      <input type="text" id="home-search" class="search-input" placeholder="बुक, परीक्षा या विषय खोजें..." oninput="filterHomeCards()">
     </div>
     <div class="grid" id="c-grid"></div>
   </section>
 
-  <!-- View 2: 5 Subjects inside Selected Book -->
+  <!-- View 2: Subjects inside Selected Book/Exam -->
   <section id="v2" class="hidden">
     <div class="card-box">
       <div class="section-toolbar">
@@ -335,13 +346,13 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     </div>
   </section>
 
-  <!-- View 3: Test 1 to Test 25 inside Selected Subject -->
+  <!-- View 3: Practice Sets / Tests inside Selected Subject -->
   <section id="v3" class="hidden">
     <div class="card-box">
       <div class="section-toolbar">
         <button class="btn-b" onclick="goBack()">← विषयों पर वापस जाएँ</button>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <input type="text" id="test-search" class="search-input" placeholder="Test नंबर खोजें (जैसे Test 5)..." oninput="filterTestCards()">
+          <input type="text" id="test-search" class="search-input" placeholder="Practice Set खोजें (जैसे 5 या Set 12)..." oninput="filterTestCards()">
           <button class="btn-b" style="background:#475569" onclick="goHome()">🏠 Home</button>
         </div>
       </div>
@@ -359,81 +370,84 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     <button class="dock-btn primary" onclick="goHome()">🏠 Home</button>
     <button class="dock-btn red-dock" onclick="openBook('red_book')">📕 Red Book</button>
     <button class="dock-btn cgl-dock" onclick="openBook('ssc_cgl_2024')">📘 CGL 2024</button>
+    <button class="dock-btn ntpc-dock" onclick="openBook('ntpc_cbt1_2026_27')">🚆 NTPC CBT-1</button>
   </div>
 </div>
 
 <footer>
-  <p>© 2026 SSC Exam with NKS. All Rights Reserved.</p>
+  <p>© 2026 Exam with NKS. All Rights Reserved.</p>
 </footer>
 
 <script>
-// मुख्य बुक्स का डेटा
+// मुख्य बुक्स व परीक्षाओं का डेटा
 const booksData = {
   "red_book": {
     title: "The Red Book Series",
     subtitle: "सभी 5 विषयों के लिए Test 1 से Test 25 तक प्रैक्टिस सेट",
     prefix: "redbook",
+    setPrefix: "t",
+    setLabel: "Test",
+    setCount: 25,
     cardClass: "card red-card",
     badgeClass: "badge red-badge",
     btnClass: "btn-red",
-    badgeText: "5 Subjects • 125 Tests"
+    badgeText: "5 Subjects • 125 Tests",
+    searchExtra: "gk gs reasoning math english word meaning",
+    subjects: [
+      { name: "GK GS", code: "gkgs", desc: "सामान्य ज्ञान एवं सामान्य विज्ञान", cardClass: "card sub-gk", btnClass: "btn-gk" },
+      { name: "Reasoning", code: "reasoning", desc: "तर्कशक्ति एवं मानसिक योग्यता", cardClass: "card sub-reason", btnClass: "btn-w" },
+      { name: "Math", code: "math", desc: "अंकगणित एवं एडवांस मैथ्स", cardClass: "card sub-math", btnClass: "btn-p" },
+      { name: "English", code: "english", desc: "Grammar, Comprehension & Cloze Test", cardClass: "card sub-eng", btnClass: "btn-eng" },
+      { name: "English Word Meaning", code: "vocab", desc: "Synonyms, Antonyms, One Word & Idioms", cardClass: "card sub-vocab", btnClass: "btn-vocab" }
+    ]
   },
   "ssc_cgl_2024": {
     title: "SSC CGL 2024 Book",
     subtitle: "SSC CGL 2024 पैटर्न पर आधारित सभी 5 विषयों के 25-25 टेस्ट",
     prefix: "cgl2024",
+    setPrefix: "t",
+    setLabel: "Test",
+    setCount: 25,
     cardClass: "card cgl-card",
     badgeClass: "badge cgl-badge",
     btnClass: "btn-p",
-    badgeText: "5 Subjects • 125 Tests"
+    badgeText: "5 Subjects • 125 Tests",
+    searchExtra: "gk gs reasoning math english word meaning ssc cgl",
+    subjects: [
+      { name: "GK GS", code: "gkgs", desc: "सामान्य ज्ञान एवं सामान्य विज्ञान", cardClass: "card sub-gk", btnClass: "btn-gk" },
+      { name: "Reasoning", code: "reasoning", desc: "तर्कशक्ति एवं मानसिक योग्यता", cardClass: "card sub-reason", btnClass: "btn-w" },
+      { name: "Math", code: "math", desc: "अंकगणित एवं एडवांस मैथ्स", cardClass: "card sub-math", btnClass: "btn-p" },
+      { name: "English", code: "english", desc: "Grammar, Comprehension & Cloze Test", cardClass: "card sub-eng", btnClass: "btn-eng" },
+      { name: "English Word Meaning", code: "vocab", desc: "Synonyms, Antonyms, One Word & Idioms", cardClass: "card sub-vocab", btnClass: "btn-vocab" }
+    ]
+  },
+  "ntpc_cbt1_2026_27": {
+    title: "NTPC CBT-1 2026-27",
+    subtitle: "Railway NTPC CBT-1 के लिए Reasoning, Math और GK के 30-30 Practice Set",
+    prefix: "ntpc2026",
+    setPrefix: "ps",
+    setLabel: "Practice Set",
+    setCount: 30,
+    cardClass: "card ntpc-card",
+    badgeClass: "badge ntpc-badge",
+    btnClass: "btn-ntpc",
+    badgeText: "3 Subjects • 90 Practice Sets",
+    searchExtra: "ntpc cbt-1 2026-27 railway reasoning math gk general knowledge",
+    subjects: [
+      { name: "Reasoning", code: "reasoning", desc: "General Intelligence & Reasoning (Practice Set 1–30)", cardClass: "card sub-reason", btnClass: "btn-w" },
+      { name: "Math", code: "math", desc: "Mathematics / अंकगणित (Practice Set 1–30)", cardClass: "card sub-math", btnClass: "btn-p" },
+      { name: "GK", code: "gk", desc: "General Awareness & GK / सामान्य ज्ञान (Practice Set 1–30)", cardClass: "card sub-gk", btnClass: "btn-gk" }
+    ]
   }
 };
 
-// दोनों बुक्स के अंदर आने वाले 5 विषय
-const subjectsList = [
-  {
-    name: "GK GS",
-    code: "gkgs",
-    desc: "सामान्य ज्ञान एवं सामान्य विज्ञान",
-    cardClass: "card sub-gk",
-    btnClass: "btn-gk"
-  },
-  {
-    name: "Reasoning",
-    code: "reasoning",
-    desc: "तर्कशक्ति एवं मानसिक योग्यता",
-    cardClass: "card sub-reason",
-    btnClass: "btn-w"
-  },
-  {
-    name: "Math",
-    code: "math",
-    desc: "अंकगणित एवं एडवांस मैथ्स",
-    cardClass: "card sub-math",
-    btnClass: "btn-p"
-  },
-  {
-    name: "English",
-    code: "english",
-    desc: "Grammar, Comprehension & Cloze Test",
-    cardClass: "card sub-eng",
-    btnClass: "btn-eng"
-  },
-  {
-    name: "English Word Meaning",
-    code: "vocab",
-    desc: "Synonyms, Antonyms, One Word & Idioms",
-    cardClass: "card sub-vocab",
-    btnClass: "btn-vocab"
-  }
-];
-
 // तैयार की गई HTML टेस्ट फ़ाइलों की सूची (जैसे-जैसे आप फ़ाइलें अपलोड करें, यहाँ नाम जोड़ दें)
 const uploaded = [
- "redbook_english_t1.html", "redbook_english_t2.html", "redbook_english_t3.html", "redbook_english_t4.html", "redbook_english_t5.html", "redbook_english_t6.html", "redbook_english_t7.html", "redbook_english_t8.html",   
+  "redbook_english_t1.html", "redbook_english_t2.html", "redbook_english_t3.html", "redbook_english_t4.html",
+  "redbook_english_t5.html", "redbook_english_t6.html", "redbook_english_t7.html", "redbook_english_t8.html"
 ];
 
-const STORAGE_KEY = "ssc_nks_portal_nav_stack_v1";
+const STORAGE_KEY = "ssc_nks_portal_nav_stack_v2";
 
 function loadSavedStack() {
   try {
@@ -503,7 +517,6 @@ function applyState(state) {
   updatePill(safeState);
   const testSearch = document.getElementById("test-search");
   if (testSearch) testSearch.value = "";
-
   if (safeState.view === "v1") {
     renderView("v1");
   } else if (safeState.view === "v2") {
@@ -543,20 +556,21 @@ window.addEventListener("popstate", function (event) {
   }
 });
 
-// Home Page (View 1): The Red Book Series & SSC CGL 2024 Book
+// Home Page (View 1)
 function renderHomeGrid() {
   const cg = document.getElementById("c-grid");
   cg.innerHTML = "";
   Object.keys(booksData).forEach(key => {
     const book = booksData[key];
+    const subCount = book.subjects.length;
     cg.innerHTML += `
-      <div class="${book.cardClass}" data-search="${book.title.toLowerCase()} gk gs reasoning math english word meaning">
+      <div class="${book.cardClass}" data-search="${book.title.toLowerCase()} ${book.searchExtra}">
         <div>
           <h3>${book.title}</h3>
           <span class="${book.badgeClass}">${book.badgeText}</span>
           <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">${book.subtitle}</p>
         </div>
-        <button class="${book.btnClass}" onclick="openBook('${key}')">विषय चुनें (5 Subjects) →</button>
+        <button class="${book.btnClass}" onclick="openBook('${key}')">विषय चुनें (${subCount} Subjects) →</button>
       </div>
     `;
   });
@@ -578,51 +592,49 @@ function filterTestCards() {
   });
 }
 
-// View 2: 5 Subjects inside the selected book
+// View 2: Subjects inside selected book/exam
 function buildSubjects(bookKey) {
   const book = booksData[bookKey];
   if (!book) return;
   document.getElementById("book-title").innerText = `${book.title} - विषय सूची`;
-  document.getElementById("book-subtitle").innerText = "किसी भी विषय पर क्लिक करके Test 1 से Test 25 तक खोलें";
-
+  document.getElementById("book-subtitle").innerText = `किसी भी विषय पर क्लिक करके ${book.setLabel} 1 से ${book.setLabel} ${book.setCount} तक खोलें`;
   const sg = document.getElementById("s-grid");
   sg.innerHTML = "";
-  subjectsList.forEach(sub => {
+  book.subjects.forEach(sub => {
     const safeSubName = sub.name.replace(/'/g, "\\'");
     sg.innerHTML += `
       <div class="${sub.cardClass}">
         <div>
           <h3>${sub.name}</h3>
-          <span class="badge">Test 1 – Test 25 (25 Sets)</span>
+          <span class="badge">${book.setLabel} 1 – ${book.setCount} (${book.setCount} Sets)</span>
           <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${sub.desc}</p>
         </div>
-        <button class="${sub.btnClass}" onclick="openSubject('${bookKey}', '${sub.code}', '${safeSubName}')">25 टेस्ट देखें →</button>
+        <button class="${sub.btnClass}" onclick="openSubject('${bookKey}', '${sub.code}', '${safeSubName}')">${book.setCount} ${book.setLabel} देखें →</button>
       </div>
     `;
   });
 }
 
-// View 3: Test 1 to Test 25
+// View 3: Practice Sets / Tests
 function buildTests(bookKey, subCode, subName) {
   const book = booksData[bookKey];
   if (!book) return;
   document.getElementById("sub-title").innerText = `${book.title} — ${subName}`;
-  document.getElementById("sub-subtitle").innerText = "कुल 25 प्रैक्टिस टेस्ट उपलब्ध (Test 1 से Test 25)";
-
+  document.getElementById("sub-subtitle").innerText = `कुल ${book.setCount} प्रैक्टिस सेट उपलब्ध (${book.setLabel} 1 से ${book.setLabel} ${book.setCount})`;
   const tg = document.getElementById("t-grid");
   tg.innerHTML = "";
-  for (let t = 1; t <= 25; t++) {
-    const fileName = `${book.prefix}_${subCode}_t${t}.html`;
+  for (let t = 1; t <= book.setCount; t++) {
+    const fileName = `${book.prefix}_${subCode}_${book.setPrefix}${t}.html`;
     const ok = uploaded.includes(fileName);
     tg.innerHTML += `
       <div class="card">
         <div>
-          <h3>Test ${t}</h3>
+          <h3>${book.setLabel} ${t}</h3>
           <span class="${ok ? "live" : "soon"}">${ok ? "● उपलब्ध (Live)" : "फ़ाइल: " + fileName}</span>
         </div>
         ${ok
           ? `<button class="btn-l" onclick="location.href='${fileName}'">Start Test →</button>`
-          : `<button class="btn-s" onclick="alert('यह टेस्ट जल्द उपलब्ध होगा! (${fileName})')">Coming Soon</button>`
+          : `<button class="btn-s" onclick="alert('यह ${book.setLabel} जल्द उपलब्ध होगा! (${fileName})')">Coming Soon</button>`
         }
       </div>
     `;
