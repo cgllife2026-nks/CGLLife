@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSC Exam with NKS - Online Test Portal</title>
+<style>
+:root {
+  --primary: #0f4c81;
+  --primary-light: #1e88e5;
+  --accent: #d97706;
+  --accent-dark: #b45309;
+  --red-book: #dc2626;
+  --red-book-dark: #b91c1c;
+  --success: #16a34a;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #cbd5e1;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 76px; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
+
+/* Sticky Quick Action Bar (Always Visible) */
+.sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 76, 129, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 10px 0;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+.sticky-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-btns { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.q-btn {
+  width: auto;
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.16);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  transition: 0.2s;
+}
+.q-btn:hover { background: rgba(255,255,255,0.28); }
+.q-btn.red-nav { background: var(--red-book); border-color: #fca5a5; color: #fff; }
+.q-btn.red-nav:hover { background: var(--red-book-dark); }
+.q-btn.gold { background: var(--accent); border-color: #fbbf24; color: #fff; }
+.q-btn.gold:hover { background: var(--accent-dark); }
+.status-pill {
+  font-size: 0.78rem;
+  background: rgba(255,255,255,0.14);
+  padding: 5px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* Hero Header */
+.hero {
+  background: linear-gradient(135deg, #0b3960 0%, #0f4c81 50%, #1e88e5 100%);
+  color: #fff;
+  padding: 28px 0 34px;
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+  box-shadow: 0 6px 20px rgba(15, 76, 129, 0.22);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero h1 { font-size: clamp(1.5rem, 3.5vw, 2.35rem); letter-spacing: 0.3px; }
+.hero p { color: #e0f2fe; margin-top: 6px; font-size: 0.98rem; }
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.stat-box {
+  background: rgba(255,255,255,0.13);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat-box strong { display: block; font-size: 1.25rem; color: #fde68a; }
+.stat-box span { font-size: 0.82rem; color: #f1f5f9; }
+
+/* Sections & Cards */
+.banner, .card-box {
+  background: var(--card);
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+}
+.banner {
+  border-left: 5px solid var(--primary-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.search-input {
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.92rem;
+  min-width: 240px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary-light); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid var(--primary-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); }
+
+/* Book Theme Cards */
+.red-card { border-top-color: var(--red-book); background: linear-gradient(180deg, #fef2f2 0%, #ffffff 40%); }
+.red-card h3 { color: #991b1b; font-size: 1.15rem; }
+.cgl-card { border-top-color: var(--primary); background: linear-gradient(180deg, #eff6ff 0%, #ffffff 40%); }
+.cgl-card h3 { color: var(--primary); font-size: 1.15rem; }
+
+/* Subject Theme Cards */
+.sub-gk { border-top-color: #7c3aed; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 35%); }
+.sub-gk h3 { color: #5b21b6; }
+.sub-reason { border-top-color: #d97706; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 35%); }
+.sub-reason h3 { color: #92400e; }
+.sub-math { border-top-color: #0284c7; background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 35%); }
+.sub-math h3 { color: #075985; }
+.sub-eng { border-top-color: #059669; background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 35%); }
+.sub-eng h3 { color: #065f46; }
+.sub-vocab { border-top-color: #db2777; background: linear-gradient(180deg, #fdf2f8 0%, #ffffff 35%); }
+.sub-vocab h3 { color: #9d174d; }
+
+.card h3 { color: var(--primary); margin-bottom: 8px; font-size: 1.06rem; }
+.badge {
+  display: inline-block;
+  background: #e0f2fe;
+  color: var(--primary);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.red-badge { background: #fee2e2; color: #991b1b; }
+.cgl-badge { background: #dbeafe; color: #1e40af; }
+
+.live { color: var(--success); font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 8px; }
+.soon { color: var(--muted); font-size: 0.8rem; display: block; margin-bottom: 8px; word-break: break-all; }
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  width: 100%;
+  transition: opacity 0.15s ease, transform 0.1s ease;
+}
+button:active { transform: scale(0.98); }
+.btn-p { background: var(--primary-light); color: #fff; }
+.btn-p:hover { background: #1565c0; }
+.btn-red { background: var(--red-book); color: #fff; }
+.btn-red:hover { background: var(--red-book-dark); }
+.btn-w { background: var(--accent); color: #fff; }
+.btn-w:hover { background: var(--accent-dark); }
+.btn-gk { background: #7c3aed; color: #fff; }
+.btn-gk:hover { background: #6d28d9; }
+.btn-eng { background: #059669; color: #fff; }
+.btn-eng:hover { background: #047857; }
+.btn-vocab { background: #db2777; color: #fff; }
+.btn-vocab:hover { background: #be185d; }
+.btn-l { background: var(--success); color: #fff; }
+.btn-s { background: #e2e8f0; color: #475569; }
+.btn-b {
+  background: var(--primary);
+  color: #fff;
+  width: auto;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+}
+
+.section-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+/* Bottom Mobile/Desktop Floating Bar */
+.bottom-dock {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99;
+  background: #ffffff;
+  border-top: 1px solid var(--border);
+  box-shadow: 0 -3px 12px rgba(0,0,0,0.08);
+  padding: 8px 12px;
+}
+.bottom-dock-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.dock-btn {
+  padding: 8px 6px;
+  font-size: 0.82rem;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: var(--text);
+  border: 1px solid #cbd5e1;
+}
+.dock-btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.dock-btn.red-dock { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+.dock-btn.cgl-dock { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+
+.hidden { display: none !important; }
+footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size: 0.85rem; }
+
+@media (max-width: 600px) {
+  .grid { grid-template-columns: repeat(1, 1fr); gap: 12px; }
+  .test-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
+  .card { padding: 14px; }
+  .search-input { width: 100%; min-width: 0; }
+  .status-pill { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Always Visible Top Bar -->
+<div class="sticky-bar">
+  <div class="container sticky-inner">
+    <div class="nav-btns">
+      <button class="q-btn" onclick="goBack()">← Back</button>
+      <button class="q-btn" onclick="goHome()">🏠 Home</button>
+      <button class="q-btn red-nav" onclick="openBook('red_book')">📕 The Red Book Series</button>
+      <button class="q-btn gold" onclick="openBook('ssc_cgl_2024')">📘 SSC CGL 2024 Book</button>
+    </div>
+    <span class="status-pill" id="current-route-pill">🏠 Home</span>
+  </div>
+</div>
+
+<!-- Hero Header -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <div>
+        <h1>SSC Exam with NKS</h1>
+        <p>The Red Book Series एवं SSC CGL 2024 Book ऑनलाइन मॉक टेस्ट पोर्टल</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box">
+        <strong>2 Books</strong>
+        <span>Red Book & SSC CGL 2024</span>
+      </div>
+      <div class="stat-box">
+        <strong>5 Subjects</strong>
+        <span>GK GS, Reasoning, Math, English, Vocab</span>
+      </div>
+      <div class="stat-box">
+        <strong>25 Tests / Sub</strong>
+        <span>कुल 250 प्रैक्टिस टेस्ट स्लैब</span>
+      </div>
+      <div class="stat-box">
+        <strong>Mobile + PC</strong>
+        <span>Android व लैपटॉप फ्रेंडली</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- View 1: Home (Books Selection) -->
+  <section id="v1">
+    <div class="banner">
+      <div>
+        <h2>अपनी प्रैक्टिस बुक चुनें</h2>
+        <p>नीचे दिए गए विकल्पों में से किसी एक पर क्लिक करें</p>
+      </div>
+      <input type="text" id="home-search" class="search-input" placeholder="बुक या विषय खोजें..." oninput="filterHomeCards()">
+    </div>
+    <div class="grid" id="c-grid"></div>
+  </section>
+
+  <!-- View 2: 5 Subjects inside Selected Book -->
+  <section id="v2" class="hidden">
+    <div class="card-box">
+      <div class="section-toolbar">
+        <button class="btn-b" onclick="goBack()">← वापस जाएँ</button>
+        <button class="btn-b" style="background:#475569" onclick="goHome()">🏠 Home</button>
+      </div>
+      <h2 id="book-title" style="color:var(--primary)"></h2>
+      <p id="book-subtitle" style="color:var(--muted); font-size:0.9rem; margin-top:4px;"></p>
+      <div class="grid" id="s-grid"></div>
+    </div>
+  </section>
+
+  <!-- View 3: Test 1 to Test 25 inside Selected Subject -->
+  <section id="v3" class="hidden">
+    <div class="card-box">
+      <div class="section-toolbar">
+        <button class="btn-b" onclick="goBack()">← विषयों पर वापस जाएँ</button>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <input type="text" id="test-search" class="search-input" placeholder="Test नंबर खोजें (जैसे Test 5)..." oninput="filterTestCards()">
+          <button class="btn-b" style="background:#475569" onclick="goHome()">🏠 Home</button>
+        </div>
+      </div>
+      <h2 id="sub-title" style="color:var(--primary)"></h2>
+      <p id="sub-subtitle" style="color:var(--muted); font-size:0.88rem; margin-top:4px;"></p>
+      <div class="grid test-grid" id="t-grid"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Always Visible Bottom Action Dock -->
+<div class="bottom-dock">
+  <div class="bottom-dock-inner">
+    <button class="dock-btn" onclick="goBack()">← Back</button>
+    <button class="dock-btn primary" onclick="goHome()">🏠 Home</button>
+    <button class="dock-btn red-dock" onclick="openBook('red_book')">📕 Red Book</button>
+    <button class="dock-btn cgl-dock" onclick="openBook('ssc_cgl_2024')">📘 CGL 2024</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 SSC Exam with NKS. All Rights Reserved.</p>
+</footer>
+
+<script>
+// मुख्य बुक्स का डेटा
+const booksData = {
+  "red_book": {
+    title: "The Red Book Series",
+    subtitle: "सभी 5 विषयों के लिए Test 1 से Test 25 तक प्रैक्टिस सेट",
+    prefix: "redbook",
+    cardClass: "card red-card",
+    badgeClass: "badge red-badge",
+    btnClass: "btn-red",
+    badgeText: "5 Subjects • 125 Tests"
+  },
+  "ssc_cgl_2024": {
+    title: "SSC CGL 2024 Book",
+    subtitle: "SSC CGL 2024 पैटर्न पर आधारित सभी 5 विषयों के 25-25 टेस्ट",
+    prefix: "cgl2024",
+    cardClass: "card cgl-card",
+    badgeClass: "badge cgl-badge",
+    btnClass: "btn-p",
+    badgeText: "5 Subjects • 125 Tests"
+  }
+};
+
+// दोनों बुक्स के अंदर आने वाले 5 विषय
+const subjectsList = [
+  {
+    name: "GK GS",
+    code: "gkgs",
+    desc: "सामान्य ज्ञान एवं सामान्य विज्ञान",
+    cardClass: "card sub-gk",
+    btnClass: "btn-gk"
+  },
+  {
+    name: "Reasoning",
+    code: "reasoning",
+    desc: "तर्कशक्ति एवं मानसिक योग्यता",
+    cardClass: "card sub-reason",
+    btnClass: "btn-w"
+  },
+  {
+    name: "Math",
+    code: "math",
+    desc: "अंकगणित एवं एडवांस मैथ्स",
+    cardClass: "card sub-math",
+    btnClass: "btn-p"
+  },
+  {
+    name: "English",
+    code: "english",
+    desc: "Grammar, Comprehension & Cloze Test",
+    cardClass: "card sub-eng",
+    btnClass: "btn-eng"
+  },
+  {
+    name: "English Word Meaning",
+    code: "vocab",
+    desc: "Synonyms, Antonyms, One Word & Idioms",
+    cardClass: "card sub-vocab",
+    btnClass: "btn-vocab"
+  }
+];
+
+// तैयार की गई HTML टेस्ट फ़ाइलों की सूची (जैसे-जैसे आप फ़ाइलें अपलोड करें, यहाँ नाम जोड़ दें)
+const uploaded = [
+  // उदाहरण:
+  // "redbook_gkgs_t1.html",
+  // "redbook_reasoning_t1.html",
+  // "cgl2024_math_t1.html"
+];
+
+const STORAGE_KEY = "ssc_nks_portal_nav_stack_v1";
+
+function loadSavedStack() {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+    }
+  } catch (e) {}
+  return [{ view: "v1" }];
+}
+
+let navStack = loadSavedStack();
+
+function saveStack() {
+  try {
+    const serialized = JSON.stringify(navStack);
+    sessionStorage.setItem(STORAGE_KEY, serialized);
+    localStorage.setItem(STORAGE_KEY, serialized);
+  } catch (e) {}
+}
+
+function updatePill(state) {
+  const pill = document.getElementById("current-route-pill");
+  if (!pill) return;
+  if (state.view === "v1") {
+    pill.textContent = "🏠 Home";
+  } else if (state.view === "v2") {
+    const bTitle = booksData[state.bookKey]?.title || "Book";
+    pill.textContent = `📚 ${bTitle}`;
+  } else if (state.view === "v3") {
+    const bTitle = booksData[state.bookKey]?.title || "Book";
+    pill.textContent = `📝 ${bTitle} • ${state.subName}`;
+  }
+}
+
+function renderView(id) {
+  ["v1", "v2", "v3"].forEach(v => {
+    document.getElementById(v).classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function navigateTo(stateObj, pushToBrowser = true) {
+  navStack.push(stateObj);
+  saveStack();
+  if (pushToBrowser) {
+    try {
+      history.pushState({ stack: navStack }, "", "#" + stateObj.view);
+    } catch (e) {}
+  }
+  applyState(stateObj);
+}
+
+function goHome() {
+  navStack = [{ view: "v1" }];
+  saveStack();
+  try {
+    history.pushState({ stack: navStack }, "", "#v1");
+  } catch (e) {}
+  applyState({ view: "v1" });
+}
+
+function applyState(state) {
+  const safeState = state || { view: "v1" };
+  updatePill(safeState);
+  const testSearch = document.getElementById("test-search");
+  if (testSearch) testSearch.value = "";
+
+  if (safeState.view === "v1") {
+    renderView("v1");
+  } else if (safeState.view === "v2") {
+    buildSubjects(safeState.bookKey);
+    renderView("v2");
+  } else if (safeState.view === "v3") {
+    buildTests(safeState.bookKey, safeState.subCode, safeState.subName);
+    renderView("v3");
+  }
+}
+
+function goBack() {
+  if (navStack.length > 1) {
+    navStack.pop();
+    saveStack();
+    const prev = navStack[navStack.length - 1] || { view: "v1" };
+    try {
+      history.replaceState({ stack: navStack }, "", "#" + prev.view);
+    } catch (e) {}
+    applyState(prev);
+  } else {
+    applyState({ view: "v1" });
+  }
+}
+
+window.addEventListener("popstate", function (event) {
+  if (event.state && Array.isArray(event.state.stack) && event.state.stack.length > 0) {
+    navStack = event.state.stack;
+    saveStack();
+    applyState(navStack[navStack.length - 1]);
+  } else if (navStack.length > 1) {
+    navStack.pop();
+    saveStack();
+    applyState(navStack[navStack.length - 1]);
+  } else {
+    applyState({ view: "v1" });
+  }
+});
+
+// Home Page (View 1): The Red Book Series & SSC CGL 2024 Book
+function renderHomeGrid() {
+  const cg = document.getElementById("c-grid");
+  cg.innerHTML = "";
+  Object.keys(booksData).forEach(key => {
+    const book = booksData[key];
+    cg.innerHTML += `
+      <div class="${book.cardClass}" data-search="${book.title.toLowerCase()} gk gs reasoning math english word meaning">
+        <div>
+          <h3>${book.title}</h3>
+          <span class="${book.badgeClass}">${book.badgeText}</span>
+          <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">${book.subtitle}</p>
+        </div>
+        <button class="${book.btnClass}" onclick="openBook('${key}')">विषय चुनें (5 Subjects) →</button>
+      </div>
+    `;
+  });
+}
+
+function filterHomeCards() {
+  const q = (document.getElementById("home-search").value || "").trim().toLowerCase();
+  document.querySelectorAll("#c-grid .card").forEach(card => {
+    const hay = (card.getAttribute("data-search") || card.innerText).toLowerCase();
+    card.style.display = hay.includes(q) ? "" : "none";
+  });
+}
+
+function filterTestCards() {
+  const q = (document.getElementById("test-search").value || "").trim().toLowerCase();
+  document.querySelectorAll("#t-grid .card").forEach(card => {
+    const hay = card.innerText.toLowerCase();
+    card.style.display = hay.includes(q) ? "" : "none";
+  });
+}
+
+// View 2: 5 Subjects inside the selected book
+function buildSubjects(bookKey) {
+  const book = booksData[bookKey];
+  if (!book) return;
+  document.getElementById("book-title").innerText = `${book.title} - विषय सूची`;
+  document.getElementById("book-subtitle").innerText = "किसी भी विषय पर क्लिक करके Test 1 से Test 25 तक खोलें";
+
+  const sg = document.getElementById("s-grid");
+  sg.innerHTML = "";
+  subjectsList.forEach(sub => {
+    const safeSubName = sub.name.replace(/'/g, "\\'");
+    sg.innerHTML += `
+      <div class="${sub.cardClass}">
+        <div>
+          <h3>${sub.name}</h3>
+          <span class="badge">Test 1 – Test 25 (25 Sets)</span>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:14px;">${sub.desc}</p>
+        </div>
+        <button class="${sub.btnClass}" onclick="openSubject('${bookKey}', '${sub.code}', '${safeSubName}')">25 टेस्ट देखें →</button>
+      </div>
+    `;
+  });
+}
+
+// View 3: Test 1 to Test 25
+function buildTests(bookKey, subCode, subName) {
+  const book = booksData[bookKey];
+  if (!book) return;
+  document.getElementById("sub-title").innerText = `${book.title} — ${subName}`;
+  document.getElementById("sub-subtitle").innerText = "कुल 25 प्रैक्टिस टेस्ट उपलब्ध (Test 1 से Test 25)";
+
+  const tg = document.getElementById("t-grid");
+  tg.innerHTML = "";
+  for (let t = 1; t <= 25; t++) {
+    const fileName = `${book.prefix}_${subCode}_t${t}.html`;
+    const ok = uploaded.includes(fileName);
+    tg.innerHTML += `
+      <div class="card">
+        <div>
+          <h3>Test ${t}</h3>
+          <span class="${ok ? "live" : "soon"}">${ok ? "● उपलब्ध (Live)" : "फ़ाइल: " + fileName}</span>
+        </div>
+        ${ok
+          ? `<button class="btn-l" onclick="location.href='${fileName}'">Start Test →</button>`
+          : `<button class="btn-s" onclick="alert('यह टेस्ट जल्द उपलब्ध होगा! (${fileName})')">Coming Soon</button>`
+        }
+      </div>
+    `;
+  }
+}
+
+// Click Handlers
+function openBook(bookKey) {
+  navigateTo({ view: "v2", bookKey: bookKey });
+}
+
+function openSubject(bookKey, subCode, subName) {
+  navigateTo({ view: "v3", bookKey: bookKey, subCode: subCode, subName: subName });
+}
+
+// Initialize Home Grid & Restore Last State on Refresh
+renderHomeGrid();
+try {
+  history.replaceState({ stack: navStack }, "", "#" + (navStack[navStack.length - 1]?.view || "v1"));
+} catch (e) {}
+applyState(navStack[navStack.length - 1]);
+</script>
+</body>
+</html>
