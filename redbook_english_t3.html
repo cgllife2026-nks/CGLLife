@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CGL Life - The Red Book Series Practice Set 3 (25 MCQs)</title>
+    <title>CGL Life - The Red Book Series Practice Set 25 (25 MCQs)</title>
     <style>
         :root {
             --primary: #1a237e;
@@ -28,10 +28,65 @@
             display: flex;
             flex-direction: column;
         }
+        /* Always-On Top Utility Bar (Back & Home Page) */
+        .global-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 4000;
+            background: #081242;
+            color: #ffffff;
+            padding: 6px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 235, 59, 0.35);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+        .global-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-action-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            padding: 5px 11px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            transition: 0.15s;
+            white-space: nowrap;
+        }
+        .top-action-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .top-action-btn.home-btn {
+            background: #ffeb3b;
+            color: #0d47a1;
+            border-color: #ffeb3b;
+        }
+        .top-action-btn.home-btn:hover {
+            background: #fdd835;
+        }
+        .global-set-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #bbdefb;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
         /* Sticky Header */
         .sticky-header {
             position: sticky;
-            top: 0;
+            top: 39px;
             z-index: 1000;
             background: linear-gradient(135deg, #0d47a1, #1a237e);
             color: white;
@@ -171,16 +226,20 @@
             background: linear-gradient(90deg, #00c853, #64dd17);
             transition: width 0.3s ease;
         }
-        /* Start Screen Overlay */
+        /* Start Screen Overlay (below global-top-bar) */
         #start-screen {
             position: fixed;
-            inset: 0;
+            top: 39px;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: rgba(13, 71, 161, 0.96);
             z-index: 2000;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 15px;
+            overflow-y: auto;
         }
         .start-card {
             background: white;
@@ -542,9 +601,23 @@
             color: white;
         }
         @media (max-width: 480px) {
+            .global-top-bar {
+                padding: 5px 8px;
+            }
+            .top-action-btn {
+                padding: 4px 8px;
+                font-size: 0.74rem;
+            }
+            .global-set-label {
+                font-size: 0.7rem;
+            }
             .sticky-header {
+                top: 35px;
                 padding: 6px 8px;
                 gap: 5px;
+            }
+            #start-screen {
+                top: 35px;
             }
             .header-left {
                 font-size: 0.7rem;
@@ -591,10 +664,13 @@
                 gap: 3px;
             }
         }
-        /* Full-Screen Result & Answer Key View */
+        /* Full-Screen Result & Answer Key View (below global-top-bar) */
         #result-modal {
             position: fixed;
-            inset: 0;
+            top: 39px;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: var(--light);
             z-index: 3000;
             display: none;
@@ -844,16 +920,25 @@
     </style>
 </head>
 <body>
+    <!-- Always-Visible Top Back & Home Page Bar -->
+    <div class="global-top-bar">
+        <div class="global-nav-actions">
+            <button type="button" class="top-action-btn" onclick="handleTopBack()">⬅️ Back</button>
+            <button type="button" class="top-action-btn home-btn" onclick="goToHomePage()">🏠 Home Page</button>
+        </div>
+        <div class="global-set-label">CGL Life • Practice Set 25</div>
+    </div>
+
     <!-- Start Screen -->
     <div id="start-screen">
         <div class="start-card">
             <div class="start-coaching-badge">🏫 CGL Life</div>
-            <h2>📘 The Red Book Series - Practice Set 3 (25 MCQs)</h2>
+            <h2>📘 The Red Book Series - Practice Set 25 (25 MCQs)</h2>
             <p><strong>कुल प्रश्न:</strong> 25 | <strong>कुल समय:</strong> 15 मिनट</p>
             <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
             <ul>
-                <li>इस टेस्ट में <strong>The Red Book Series (SSC CGL) – Practice Set 3</strong> के <strong>25 MCQs</strong> शामिल हैं (हर बार <strong>Random</strong> क्रम में, लेकिन <strong>Serial Numbering 1–25</strong> के साथ)।</li>
-                <li>टेस्ट देते समय केवल <strong>🔊 प्रश्न सुनें</strong> बटन से प्रश्न सुना जा सकता है; सबमिट करने के बाद Answer Key में <strong>प्रश्न</strong> और <strong>सही उत्तर</strong> के लिए दो अलग-अलग साउंड बटन मिलेंगे।</li>
+                <li>इस टेस्ट में <strong>The Red Book Series (SSC CGL) – Practice Set 25</strong> के <strong>25 MCQs</strong> शामिल हैं।</li>
+                <li><strong>Cloze Test (Blank 1–5)</strong> हमेशा <strong>Serial Wise (`1 → 2 → 3 → 4 → 5`)</strong> आता है ताकि समय बर्बाद न हो, जबकि बाकी प्रश्न <strong>Random</strong> क्रम में शफल होते हैं (<strong>Serial Numbering 1–25</strong> के साथ)।</li>
                 <li>ऑप्शन चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा और <strong>आखिरी 10 सेकंड</strong> में ब्लिंक व बीप साउंड आएगी।</li>
             </ul>
             <button class="btn-start" onclick="startTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
@@ -869,7 +954,7 @@
             <div class="coaching-ticker-visual" title="CGL Life">
                 <div class="coaching-slide-track">CGL Life</div>
             </div>
-            <div class="sub-title">The Red Book Series - Practice Set 3 (25 MCQs)</div>
+            <div class="sub-title">The Red Book Series - Practice Set 25 (25 MCQs)</div>
             <div class="timer-container" id="main-timer-box">
                 ⏱️ <span id="main-timer">15:00</span>
             </div>
@@ -961,208 +1046,257 @@
     </div>
 
     <script>
-        const WORKPLACE_COLLABORATION_PASSAGE = "Effective communication is essential for a productive workplace. When team members ...1... openly, misunderstandings are minimised. Active listening allows individuals to grasp different ...2... before forming a judgment. Regular feedback helps employees ...3... their strengths and address areas for growth. Moreover, encouraging ...4... fosters a sense of belonging and trust. Ultimately, strong interpersonal skills contribute to a ...5... work environment.";
+        const HOME_PAGE_URL = "https://cgllife2026-nks.github.io/CGLLife/#v1";
+
+        function cleanupTimersAndSpeech() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function goToHomePage() {
+            cleanupTimersAndSpeech();
+            if (HOME_PAGE_URL && HOME_PAGE_URL.trim() !== "") {
+                window.location.href = HOME_PAGE_URL;
+            } else if (window.history.length > 1) {
+                window.history.back();
+            }
+        }
+
+        function handleTopBack() {
+            const resultModal = document.getElementById('result-modal');
+            const startScreen = document.getElementById('start-screen');
+            if (resultModal && resultModal.style.display === 'flex') {
+                resultModal.style.display = 'none';
+                return;
+            }
+            if (!isTestFinished && startScreen && startScreen.style.display === 'none' && currentIndex > 0) {
+                prevQuestion();
+                return;
+            }
+            cleanupTimersAndSpeech();
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                goToHomePage();
+            }
+        }
+
+        const CYCLING_INFRASTRUCTURE_PASSAGE = "Protected cycling lanes and bike-sharing stations encourage short-distance trips without traffic congestion. Wide physical barriers ...1... cyclists from fast-moving motor vehicles at intersections. Dockless and docked stations let commuters ...2... bicycles near metro stops and bus terminals. Regular lane sweeping and clear signage ...3... safe riding during evening commutes. Affordable rentals help lower-income workers ...4... daily transport costs on short routes. Overall, cycle-friendly streets reduce local emissions and foster healthier urban ...5...";
 
         const baseQuizData = [
             {
                 type: "Error Spotting",
-                q: "The following sentence has been split into four segments. Identify the segment that contains the error.\n'Neither of the / two candidates / have submitted / their application.'",
-                options: ["Neither of the", "two candidates", "have submitted", "their application"],
+                q: "The following sentence has been split into four segments. Identify the segment that contains the error.\n'A bouquet of / fresh roses / were placed / on the speaker's table.'",
+                options: ["A bouquet of", "fresh roses", "were placed", "on the speaker's table"],
                 ans: 2,
-                note: "'Neither of' के साथ क्रिया एकवचन (Singular) आती है, इसलिए 'have' के स्थान पर 'has' आएगा।"
+                note: "'A bouquet of fresh roses' एक एकवचन समूह (singular collective noun) है, इसलिए 'were' के स्थान पर 'was' आएगा।"
             },
             {
                 type: "Fill in the Blank",
-                q: "Select the most appropriate option to fill in the blank.\nThe teacher praised the student for his ______ response.",
-                options: ["eloquent", "reluctant", "ambiguous", "hesitant"],
+                q: "Select the most appropriate option to fill in the blank.\nThe researcher provided ______ data to back up every claim in the report.",
+                options: ["empirical", "anecdotal", "capricious", "arbitrary"],
                 ans: 0,
-                note: "'Eloquent' (स्पष्ट, प्रभावशाली और धाराप्रवाह) प्रशंसनीय उत्तर के लिए उपयुक्त है।"
+                note: "प्रयोगात्मक या अवलोकन पर आधारित ('empirical') आँकड़ों के संदर्भ में यह सही विशेषण है।"
             },
             {
                 type: "Idiom",
-                q: "Select the most appropriate meaning of the given idiom.\n'Bite the bullet'",
+                q: "Select the most appropriate meaning of the given idiom.\n'Spill the beans'",
                 options: [
-                    "Avoid a difficult situation",
-                    "Endure a painful or difficult situation bravely",
-                    "Make a hasty decision",
-                    "Argue unnecessarily"
+                    "Reveal a secret or disclose confidential information",
+                    "Drop a container of grains on the floor",
+                    "Prepare a meal in a hurry",
+                    "Forget an appointment completely"
                 ],
-                ans: 1,
-                note: "'Bite the bullet' का अर्थ है किसी कठिन या अप्रिय परिस्थिति का साहसपूर्वक सामना करना।"
+                ans: 0,
+                note: "'Spill the beans' का अर्थ है किसी रहस्य या गुप्त बात को उजागर कर देना।"
             },
             {
                 type: "Antonym",
-                q: "Select the most appropriate antonym of the given word.\nBenevolent",
-                options: ["Generous", "Cruel", "Kind", "Compassionate"],
-                ans: 1,
-                note: "'Benevolent' (दयालु / परोपकारी) का विलोम 'Cruel' (क्रूर) है।"
+                q: "Select the most appropriate antonym of the given word.\nVoracious",
+                options: ["Indifferent", "Insatiable", "Ravenous", "Gluttonous"],
+                ans: 0,
+                note: "'Voracious' (अत्यधिक लालायित / पेटू / अधिक पढ़ने या खाने वाला) का सही विलोम 'Indifferent' (उदासीन / बेरुखा) है।"
             },
             {
                 type: "Spelling",
                 q: "Select the correctly spelled word.",
-                options: ["Conscientious", "Conscentious", "Conscientous", "Consciensious"],
+                options: ["Entrepreneur", "Entreprenuer", "Entrepreneure", "Entreprenur"],
                 ans: 0,
-                note: "'Conscientious' (कर्तव्यनिष्ठ / ईमानदार) की सही वर्तनी विकल्प A में है।"
+                note: "'Entrepreneur' (उद्यमी / व्यवसाय स्थापित करने वाला) की शुद्ध वर्तनी विकल्प A में है ('en-tre-pre-neur')।"
             },
             {
                 type: "Passive Voice",
-                q: "Select the option that correctly expresses the given sentence in passive voice.\nThe chef prepared a delicious meal for the guests.",
+                q: "Select the option that correctly expresses the given sentence in passive voice.\nThe committee reviewed all applications before the deadline.",
                 options: [
-                    "A delicious meal was prepared by the chef for the guests.",
-                    "A delicious meal is prepared by the chef for the guests.",
-                    "A delicious meal has been prepared by the chef for the guests.",
-                    "A delicious meal had been prepared by the chef for the guests."
+                    "All applications were reviewed before the deadline by the committee.",
+                    "All applications are reviewed before the deadline by the committee.",
+                    "All applications have been reviewed before the deadline by the committee.",
+                    "All applications had been reviewed before the deadline by the committee."
                 ],
                 ans: 0,
-                note: "Simple Past ('prepared') का पैसिव 'was/were + V3' होता है।"
+                note: "Simple Past ('reviewed') का पैसिव 'was/were + V3' होता है।"
             },
             {
                 type: "Synonym",
-                q: "Select the most appropriate synonym of the given word.\nMitigate",
-                options: ["Aggravate", "Alleviate", "Intensify", "Prolong"],
-                ans: 1,
-                note: "'Mitigate' (तीव्रता कम करना / घटाना) का समानार्थी 'Alleviate' है।"
+                q: "Select the most appropriate synonym of the given word.\nDiligent",
+                options: ["Industrious", "Lethargic", "Torpid", "Sluggish"],
+                ans: 0,
+                note: "'Diligent' (मेहनती / परिश्रमी) का सही समानार्थी 'Industrious' है।"
             },
             {
                 type: "Error Spotting",
-                q: "The following sentence has been split into four segments. Identify the segment that contains a grammatical error.\n'He is one of / those players who / has won / the championship.'",
-                options: ["He is one of", "those players who", "has won", "the championship"],
-                ans: 2,
-                note: "'those players' बहुवचन है, इसलिए 'who' के बाद आने वाली क्रिया 'have won' होनी चाहिए।"
+                q: "The following sentence has been split into four segments. Identify the segment that contains a grammatical error.\n'Neither of the / candidates have / met the / minimum eligibility criteria.'",
+                options: ["Neither of the", "candidates have", "met the", "minimum eligibility criteria"],
+                ans: 1,
+                note: "'Neither of + plural noun' के साथ एकवचन क्रिया ('has') का प्रयोग होता है; इसलिए 'candidates have' के स्थान पर 'candidates has' आएगा।"
             },
             {
                 type: "Sentence Improvement",
-                q: "Select the most appropriate option to substitute the underlined segment in the given sentence.\nHardly I had reached the station when the train arrived.",
-                options: ["Hardly had I reached", "Hardly I reached", "Hardly did I reached", "No improvement"],
-                ans: 0,
-                note: "'Hardly' से वाक्य शुरू होने पर Inversion लागू होता है, इसलिए 'had + subject + V3' आता है।"
+                q: "Select the most appropriate option to substitute the underlined segment in the given sentence.\nHardly had she entered the room when the phone rang.",
+                options: ["Hardly had she entered the room when", "Hardly she had entered the room then", "Hardly did she entered the room when", "No improvement"],
+                ans: 3,
+                note: "दिया गया वाक्य ('Hardly had + subject + V3 ... when ...') व्याकरणिक रूप से सही है, इसलिए 'No improvement' उपयुक्त है।"
             },
             {
                 type: "Antonym",
-                q: "Select the most appropriate antonym of the given word.\nDiligent",
-                options: ["Industrious", "Lethargic", "Assiduous", "Persevering"],
-                ans: 1,
-                note: "'Diligent' (मेहनती / परिश्रमी) का विलोम 'Lethargic' (सुस्त / आलसी) है।"
+                q: "Select the most appropriate antonym of the given word.\nResilient",
+                options: ["Fragile", "Tenacious", "Hardy", "Sturdy"],
+                ans: 0,
+                note: "'Resilient' (लचीला / प्रतिकूलता से उबरने वाला) का सही विलोम 'Fragile' (नाज़ुक / भंगुर) है।"
             },
             {
                 type: "Indirect Speech",
-                q: "Select the option that correctly converts the given sentence into indirect speech.\nHe said to me, 'Where do you live?'",
+                q: "Select the option that correctly converts the given sentence into indirect speech.\nThe coach said to the players, 'Stay hydrated during the match.'",
                 options: [
-                    "He asked me where I lived.",
-                    "He asked me where did I live.",
-                    "He told me where I live.",
-                    "He asked me where I had lived."
+                    "The coach advised the players to stay hydrated during the match.",
+                    "The coach told to the players to stay hydrated during the match.",
+                    "The coach asked the players that stay hydrated during the match.",
+                    "The coach suggested that stay hydrated during the match."
                 ],
                 ans: 0,
-                note: "Indirect प्रश्नवाचक वाक्य में 'asked' आता है और वाक्य का क्रम Assertive ('where I lived') हो जाता है।"
+                note: "Imperative वाक्य में 'advised/told + object + to + V1' का प्रयोग होता है।"
             },
             {
                 type: "Synonym",
-                q: "Select the most appropriate synonym of the underlined word.\nThe manager's candid remarks cleared up the confusion.",
-                options: ["Frank", "Evasive", "Vague", "Dishonest"],
+                q: "Select the most appropriate synonym of the underlined word.\nThe agency launched a drive to curb plastic waste along the riverfront.",
+                options: ["Check", "Encourage", "Foster", "Promote"],
                 ans: 0,
-                note: "'Candid' (स्पष्टवादी / निष्कपट) का सटीक पर्यायवाची 'Frank' है।"
+                note: "'Curb' (रोकना / नियंत्रित करना) का सही समानार्थी 'Check' है।"
             },
             {
                 type: "Sentence Improvement",
-                q: "Select the most appropriate option to substitute the underlined segment in the given sentence.\nShe has been living here since five years.",
-                options: ["for five years", "from five years", "since five year", "No improvement"],
+                q: "Select the most appropriate option to substitute the underlined segment in the given sentence.\nHe is senior than me by three years in service.",
+                options: ["senior to me", "senior then me", "more senior than me", "No improvement"],
                 ans: 0,
-                note: "समय की अवधि (Period of time — 'five years') के लिए 'for' का प्रयोग होता है।"
+                note: "Latin comparative adjectives ('senior', 'junior', 'superior', 'inferior') के बाद 'than' के स्थान पर 'to' का प्रयोग होता है।"
             },
             {
                 type: "Antonym",
-                q: "Select the most appropriate antonym of the given word.\nTransient",
-                options: ["Temporary", "Permanent", "Brief", "Passing"],
-                ans: 1,
-                note: "'Transient' (अस्थायी / क्षणिक) का सही विलोम 'Permanent' (स्थायी) है।"
+                q: "Select the most appropriate antonym of the given word.\nLucid",
+                options: ["Obscure", "Clear", "Transparent", "Explicit"],
+                ans: 0,
+                note: "'Lucid' (स्पष्ट / सुबोध) का सही विलोम 'Obscure' (अस्पष्ट / धुँधला) है।"
             },
             {
                 type: "One-Word Substitution",
-                q: "Select the option that can be used as a one-word substitute for the given words.\nA speech delivered without any previous preparation.",
-                options: ["Extempore", "Soliloquy", "Monologue", "Eulogy"],
+                q: "Select the option that can be used as a one-word substitute for the given words.\nA person who draws or produces maps.",
+                options: ["Cartographer", "Calligrapher", "Lexicographer", "Biographer"],
                 ans: 0,
-                note: "बिना पूर्व तैयारी के दिए गए भाषण को 'Extempore' कहते हैं।"
+                note: "मानचित्र बनाने वाले विशेषज्ञ को 'Cartographer' (मानचित्रकार) कहते हैं।"
             },
             {
                 type: "One-Word Substitution",
-                q: "Select the option that can be used as a one-word substitute for the given words.\nOne who believes in fate.",
-                options: ["Fatalist", "Pessimist", "Optimist", "Cynic"],
+                q: "Select the option that can be used as a one-word substitute for the given words.\nA poem or song expressing sorrow, especially for someone who is dead.",
+                options: ["Elegy", "Sonnet", "Ode", "Limerick"],
                 ans: 0,
-                note: "भाग्य में विश्वास रखने वाले व्यक्ति को 'Fatalist' (भाग्यवादी) कहा जाता है।"
+                note: "शोक या किसी की मृत्यु पर लिखे गए गीत/कविता को 'Elegy' (शोकगीत) कहते हैं।"
             },
             {
                 type: "Fill in the Blank",
-                q: "Select the most appropriate option to fill in the blank.\nThe committee reached a ______ decision after hours of discussion.",
-                options: ["unanimous", "ambiguous", "superficial", "tentative"],
+                q: "Select the most appropriate option to fill in the blank.\nClear guidelines help ______ delays in project approvals.",
+                options: ["curtail", "prolong", "compound", "exacerbate"],
                 ans: 0,
-                note: "सबकी पूर्ण सहमति से लिए गए निर्णय को 'unanimous' (सर्वसम्मत) कहते हैं।"
+                note: "देरी को कम करने या सीमित करने ('curtail') के लिए यह सही क्रिया है।"
             },
             {
                 type: "Para-Jumble",
-                q: "Arrange the sentences in the correct order to form a meaningful and coherent paragraph.\nA. Renewable energy sources are becoming more affordable.\nB. Solar and wind power help reduce carbon emissions.\nC. Transitioning to clean energy is vital for climate stability.\nD. Governments worldwide are investing in green infrastructure.",
+                q: "Arrange the sentences in the correct order to form a meaningful and coherent paragraph.\nA. Community seed banks conserve traditional crop varieties suited to local climates.\nB. Saving diverse seeds protects farmers against pests and erratic rainfall.\nC. Shared seed exchanges lower input costs before sowing seasons.\nD. Seed conservation supports agricultural resilience across rural regions.",
                 options: ["ABCD", "ACBD", "ABDC", "BCDA"],
                 ans: 0,
                 note: "सही क्रम ABCD है।"
             },
             {
                 type: "Para-Jumble",
-                q: "Arrange the sentences in the correct order to form a meaningful and coherent paragraph.\nA. Reading books expands vocabulary and imagination.\nB. It also improves focus and analytical skills.\nC. Developing a daily reading habit pays off over time.\nD. Even twenty minutes a day can make a difference.",
-                options: ["ABCD", "CABD", "ACBD", "BCAD"],
-                ans: 1,
-                note: "सही क्रम CABD है।"
+                q: "Arrange the sentences in the correct order to form a meaningful and coherent paragraph.\nA. Rooftop solar systems generate clean electricity right where it is consumed.\nB. Net metering allows households to export surplus power to the grid.\nC. Lower monthly bills make solar adoption attractive for families.\nD. Distributed solar generation strengthens clean energy supply in towns.",
+                options: ["ABCD", "ACBD", "ABDC", "BCDA"],
+                ans: 0,
+                note: "सही क्रम ABCD है।"
             },
             {
                 type: "Idiom",
-                q: "Select the most appropriate meaning of the given idiom.\n'Once in a blue moon'",
-                options: ["Very frequently", "Very rarely", "Every month", "At midnight"],
-                ans: 1,
-                note: "'Once in a blue moon' का अर्थ है कभी-कभार या बहुत दुर्लभ रूप से।"
+                q: "Select the most appropriate meaning of the given idiom.\n'Under the weather'",
+                options: [
+                    "Feeling slightly unwell or low in energy",
+                    "Standing outside during a thunderstorm",
+                    "Checking a weather forecast app",
+                    "Working in an open field"
+                ],
+                ans: 0,
+                note: "'Under the weather' का अर्थ है थोड़ा अस्वस्थ या कम ऊर्जावान महसूस करना।"
             },
             {
                 type: "Cloze Test",
-                passage: WORKPLACE_COLLABORATION_PASSAGE,
+                clozeOrder: 1,
+                passage: CYCLING_INFRASTRUCTURE_PASSAGE,
                 q: "Select the most appropriate option to fill in blank 1.",
-                options: ["communicate", "hesitate", "conceal", "quarrel"],
+                options: ["shield", "expose", "jeopardize", "endanger"],
                 ans: 0,
-                note: "वाक्य के संदर्भ में टीम के सदस्यों द्वारा खुलकर संवाद करने के लिए 'communicate' सही है।"
+                note: "साइकिल चालकों को सुरक्षित रखने या बचाने ('shield') के लिए यह सही क्रिया है।"
             },
             {
                 type: "Cloze Test",
-                passage: WORKPLACE_COLLABORATION_PASSAGE,
+                clozeOrder: 2,
+                passage: CYCLING_INFRASTRUCTURE_PASSAGE,
                 q: "Select the most appropriate option to fill in blank 2.",
-                options: ["perspectives", "obstacles", "rumours", "restrictions"],
+                options: ["pick up", "give up", "put off", "throw away"],
                 ans: 0,
-                note: "निर्णय लेने से पहले विभिन्न दृष्टिकोणों (perspectives) को समझना महत्वपूर्ण है।"
+                note: "स्टेशन से साइकिल लेने या उठाने के लिए 'pick up' उपयुक्त वाक्यांश-क्रिया (phrasal verb) है।"
             },
             {
                 type: "Cloze Test",
-                passage: WORKPLACE_COLLABORATION_PASSAGE,
+                clozeOrder: 3,
+                passage: CYCLING_INFRASTRUCTURE_PASSAGE,
                 q: "Select the most appropriate option to fill in blank 3.",
-                options: ["recognise", "ignore", "conceal", "forfeit"],
+                options: ["promote", "hinder", "impede", "obstruct"],
                 ans: 0,
-                note: "नियमित फीडबैक कर्मचारियों को अपनी खूबियों को पहचानने (recognise) में मदद करता है।"
+                note: "सुरक्षित आवागमन को बढ़ावा देने ('promote') के लिए यह सही शब्द है।"
             },
             {
                 type: "Cloze Test",
-                passage: WORKPLACE_COLLABORATION_PASSAGE,
+                clozeOrder: 4,
+                passage: CYCLING_INFRASTRUCTURE_PASSAGE,
                 q: "Select the most appropriate option to fill in blank 4.",
-                options: ["collaboration", "isolation", "hostility", "apathy"],
+                options: ["trim", "inflate", "escalate", "compound"],
                 ans: 0,
-                note: "अपनापन और विश्वास बढ़ाने के लिए सहयोग (collaboration) को प्रोत्साहित करना आवश्यक है।"
+                note: "दैनिक परिवहन लागत को घटाने ('trim') के लिए यह सही क्रिया है।"
             },
             {
                 type: "Cloze Test",
-                passage: WORKPLACE_COLLABORATION_PASSAGE,
+                clozeOrder: 5,
+                passage: CYCLING_INFRASTRUCTURE_PASSAGE,
                 q: "Select the most appropriate option to fill in blank 5.",
-                options: ["harmonious", "hostile", "chaotic", "rigid"],
+                options: ["mobility", "stagnation", "congestion", "isolation"],
                 ans: 0,
-                note: "सौहार्दपूर्ण और सामंजस्यपूर्ण कार्य वातावरण के लिए 'harmonious' सबसे उपयुक्त शब्द है।"
+                note: "शहरी आवागमन ('urban mobility') के संदर्भ में 'mobility' उपयुक्त संज्ञा है।"
             }
         ];
 
         const labels = ["A", "B", "C", "D"];
-        const BEST_SCORE_KEY = "cgllife_redbook_ps3_25_best_v1";
+        const BEST_SCORE_KEY = "cgllife_redbook_ps25_25_best_v1";
         const TOTAL_SECONDS = 15 * 60; // 15 minutes
         let quizData = [];
         let userStates = [];
@@ -1224,16 +1358,22 @@
             }
         }
 
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
         function prepareRandomizedQuiz() {
-            const cloned = baseQuizData.map(item => {
+            const formatted = baseQuizData.map(item => {
                 const correctText = item.options[item.ans];
-                const shuffledOpts = [...item.options];
-                for (let i = shuffledOpts.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
-                }
+                const shuffledOpts = shuffleArray(item.options);
                 return {
                     type: item.type,
+                    clozeOrder: item.clozeOrder || 0,
                     passage: item.passage || "",
                     q: cleanQuestionBody(item.q),
                     options: shuffledOpts,
@@ -1241,11 +1381,20 @@
                     note: item.note || ""
                 };
             });
-            for (let i = cloned.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
-            }
-            quizData = cloned;
+
+            // Keep Cloze Test items serial (1 -> 2 -> 3 -> 4 -> 5) and shuffle non-Cloze items
+            const clozeItems = formatted
+                .filter(item => item.type === "Cloze Test")
+                .sort((a, b) => a.clozeOrder - b.clozeOrder);
+            const nonClozeItems = shuffleArray(formatted.filter(item => item.type !== "Cloze Test"));
+
+            const insertPos = Math.floor(Math.random() * (nonClozeItems.length + 1));
+            quizData = [
+                ...nonClozeItems.slice(0, insertPos),
+                ...clozeItems,
+                ...nonClozeItems.slice(insertPos)
+            ];
+
             userStates = quizData.map(() => ({
                 status: 'unanswered',
                 selected: null,
@@ -1403,7 +1552,7 @@
             }
 
             const passageHTML = item.passage
-                ? `<div class="passage-box"><strong>Passage:</strong> ${item.passage}</div>`
+                ? `<div class="passage-box"><strong>Passage (Serial ${item.clozeOrder}/5):</strong> ${item.passage}</div>`
                 : '';
 
             const isFirst = (currentIndex === 0);
@@ -1496,10 +1645,7 @@
         }
 
         function restartTestRandomly() {
-            clearInterval(mainTimerInterval);
-            activeSubTimers.forEach(t => clearInterval(t));
-            activeSubTimers = [];
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            cleanupTimersAndSpeech();
             document.getElementById('result-modal').style.display = 'none';
             startTest();
         }
