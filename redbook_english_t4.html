@@ -28,10 +28,65 @@
             display: flex;
             flex-direction: column;
         }
+        /* Always-On Top Utility Bar (Back & Home Page) */
+        .global-top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 4000;
+            background: #081242;
+            color: #ffffff;
+            padding: 6px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255, 235, 59, 0.35);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+        }
+        .global-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .top-action-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 8px;
+            padding: 5px 11px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            text-decoration: none;
+            transition: 0.15s;
+            white-space: nowrap;
+        }
+        .top-action-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        .top-action-btn.home-btn {
+            background: #ffeb3b;
+            color: #0d47a1;
+            border-color: #ffeb3b;
+        }
+        .top-action-btn.home-btn:hover {
+            background: #fdd835;
+        }
+        .global-set-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #bbdefb;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
         /* Sticky Header */
         .sticky-header {
             position: sticky;
-            top: 0;
+            top: 39px;
             z-index: 1000;
             background: linear-gradient(135deg, #0d47a1, #1a237e);
             color: white;
@@ -171,16 +226,20 @@
             background: linear-gradient(90deg, #00c853, #64dd17);
             transition: width 0.3s ease;
         }
-        /* Start Screen Overlay */
+        /* Start Screen Overlay (below global-top-bar) */
         #start-screen {
             position: fixed;
-            inset: 0;
+            top: 39px;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: rgba(13, 71, 161, 0.96);
             z-index: 2000;
             display: flex;
             justify-content: center;
             align-items: center;
             padding: 15px;
+            overflow-y: auto;
         }
         .start-card {
             background: white;
@@ -542,9 +601,23 @@
             color: white;
         }
         @media (max-width: 480px) {
+            .global-top-bar {
+                padding: 5px 8px;
+            }
+            .top-action-btn {
+                padding: 4px 8px;
+                font-size: 0.74rem;
+            }
+            .global-set-label {
+                font-size: 0.7rem;
+            }
             .sticky-header {
+                top: 35px;
                 padding: 6px 8px;
                 gap: 5px;
+            }
+            #start-screen {
+                top: 35px;
             }
             .header-left {
                 font-size: 0.7rem;
@@ -591,10 +664,13 @@
                 gap: 3px;
             }
         }
-        /* Full-Screen Result & Answer Key View */
+        /* Full-Screen Result & Answer Key View (below global-top-bar) */
         #result-modal {
             position: fixed;
-            inset: 0;
+            top: 39px;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background: var(--light);
             z-index: 3000;
             display: none;
@@ -832,10 +908,6 @@
             color: #ffffff;
             border-color: #1a237e;
         }
-        .btn-mini-speak.correct-ans-ak {
-            border-color: #81c784;
-            color: #1b5e20;
-        }
         .btn-mini-speak.correct-ans-ak:hover {
             background: #2e7d32;
             color: #ffffff;
@@ -844,16 +916,25 @@
     </style>
 </head>
 <body>
+    <!-- Always-Visible Top Back & Home Page Bar -->
+    <div class="global-top-bar">
+        <div class="global-nav-actions">
+            <button type="button" class="top-action-btn" onclick="handleTopBack()">⬅️ Back</button>
+            <button type="button" class="top-action-btn home-btn" onclick="goToHomePage()">🏠 Home Page</button>
+        </div>
+        <div class="global-set-label">CGL Life • Practice Set 4 (PDF)</div>
+    </div>
+
     <!-- Start Screen -->
     <div id="start-screen">
         <div class="start-card">
             <div class="start-coaching-badge">🏫 CGL Life</div>
             <h2>📘 The Red Book Series - Practice Set 4 (25 MCQs)</h2>
-            <p><strong>कुल प्रश्न:</strong> 25 | <strong>कुल समय:</strong> 15 मिनट</p>
+            <p><strong>कुल प्रश्न:</strong> 25 (Q.76–Q.100) | <strong>कुल समय:</strong> 15 मिनट</p>
             <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
             <ul>
-                <li>इस टेस्ट में <strong>The Red Book Series (SSC CGL) – Practice Set 4</strong> के <strong>25 MCQs</strong> शामिल हैं (हर बार <strong>Random</strong> क्रम में, लेकिन <strong>Serial Numbering 1–25</strong> के साथ)।</li>
-                <li>टेस्ट देते समय केवल <strong>🔊 प्रश्न सुनें</strong> बटन से प्रश्न सुना जा सकता है; सबमिट करने के बाद Answer Key में <strong>प्रश्न</strong> और <strong>सही उत्तर</strong> के लिए दो अलग-अलग साउंड बटन मिलेंगे।</li>
+                <li>इस टेस्ट में आपकी PDF के <strong>Practice Set 4 (Book Page - 31)</strong> के <strong>25 MCQs</strong> शामिल हैं।</li>
+                <li><strong>Comprehension Passage (Q.96–Q.100)</strong> के प्रश्न <strong>Serial Wise (`1 → 2 → 3 → 4 → 5`)</strong> आते हैं, जबकि बाकी प्रश्न <strong>Random</strong> क्रम में शफल होते हैं (<strong>Serial Numbering 1–25</strong> के साथ)।</li>
                 <li>ऑप्शन चुनते ही <strong>3 सेकंड का सस्पेंस काउंटडाउन</strong> चलेगा और <strong>आखिरी 10 सेकंड</strong> में ब्लिंक व बीप साउंड आएगी।</li>
             </ul>
             <button class="btn-start" onclick="startTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
@@ -961,213 +1042,292 @@
     </div>
 
     <script>
-        const DIGITAL_LITERACY_PASSAGE = "Digital literacy has become a fundamental skill in today's connected world. It enables citizens to ...1... essential services, online learning, and economic opportunities. However, rapid reliance on digital platforms also exposes users to ...2... such as misinformation and cyber fraud. Educators and institutions are working to ...3... safe and responsible online behaviour. Developing critical evaluation skills helps people ...4... credible sources from misleading claims. With proper guidance, technology can become a powerful tool for ...5... development.";
+        const HOME_PAGE_URL = "https://cgllife2026-nks.github.io/CGLLife/#v1";
+
+        function cleanupTimersAndSpeech() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function goToHomePage() {
+            cleanupTimersAndSpeech();
+            if (HOME_PAGE_URL && HOME_PAGE_URL.trim() !== "") {
+                window.location.href = HOME_PAGE_URL;
+            } else if (window.history.length > 1) {
+                window.history.back();
+            }
+        }
+
+        function handleTopBack() {
+            const resultModal = document.getElementById('result-modal');
+            const startScreen = document.getElementById('start-screen');
+            if (resultModal && resultModal.style.display === 'flex') {
+                resultModal.style.display = 'none';
+                return;
+            }
+            if (!isTestFinished && startScreen && startScreen.style.display === 'none' && currentIndex > 0) {
+                prevQuestion();
+                return;
+            }
+            cleanupTimersAndSpeech();
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                goToHomePage();
+            }
+        }
+
+        const TECH_21ST_PASSAGE = "In the 21st century, technology has become both a boon and a bane. While advancements in artificial intelligence and automation have streamlined efficiency in various sectors, they have also led to concerns over job displacement. Many argue that the Fourth Industrial Revolution, characterised by rapid technological innovation, is widening the economic divide. Those with access to education and digital skills thrive, while others struggle to keep pace. Moreover, the ethical implications of automation-such as algorithmic biases and data privacy concerns-pose significant challenges. Thus, while technology offers immense potential, its unchecked proliferation can exacerbate socioeconomic inequalities if not managed judiciously.";
 
         const baseQuizData = [
             {
-                type: "Error Spotting",
-                q: "The following sentence has been split into four segments. Identify the segment that contains the error.\n'Each of the / participants were / given a / certificate.'",
-                options: ["Each of the", "participants were", "given a", "certificate"],
+                type: "Spelling",
+                q: "Select the correctly spelled word.",
+                options: ["Indispensible", "Indispensable", "Indespensible", "Indispenable"],
                 ans: 1,
-                note: "'Each of' के साथ क्रिया एकवचन (Singular) आती है, इसलिए 'were' के स्थान पर 'was' आएगा।"
-            },
-            {
-                type: "Fill in the Blank",
-                q: "Select the most appropriate option to fill in the blank.\nThe diplomat's ______ approach helped resolve the border dispute peacefully.",
-                options: ["conciliatory", "provocative", "hostile", "stubborn"],
-                ans: 0,
-                note: "'Conciliatory' (सुलह कराने वाला / सामंजस्यपूर्ण) शांतिपूर्ण समाधान के संदर्भ में उपयुक्त है।"
-            },
-            {
-                type: "Idiom",
-                q: "Select the most appropriate meaning of the given idiom.\n'Break the ice'",
-                options: [
-                    "Initiate conversation in a tense or unfamiliar situation",
-                    "Cancel an event suddenly",
-                    "Reveal a secret",
-                    "Start a quarrel"
-                ],
-                ans: 0,
-                note: "'Break the ice' का अर्थ है संकोच या तनाव तोड़कर बातचीत की शुरुआत करना।"
+                note: "'Indispensable' (अपरिहार्य / अति आवश्यक) की सही वर्तनी में अंत में '-able' आता है।"
             },
             {
                 type: "Antonym",
-                q: "Select the most appropriate antonym of the given word.\nAdverse",
-                options: ["Favourable", "Harmful", "Unfavourable", "Detrimental"],
-                ans: 0,
-                note: "'Adverse' (प्रतिकूल / हानिकारक) का सही विलोम 'Favourable' (अनुकूल) है।"
+                q: "Select the most appropriate antonym of the underlined word.\nThe lawyer provided credible evidence to support the case.",
+                options: ["Reliable", "Trustworthy", "Doubtful", "Believable"],
+                ans: 2,
+                note: "'Credible' (विश्वसनीय) का विलोम 'Doubtful' (संदिग्ध) है।"
             },
             {
-                type: "Spelling",
-                q: "Identify the incorrectly spelled word.",
-                options: ["Perseverance", "Maintenance", "Committee", "Priviledge"],
-                ans: 3,
-                note: "सही वर्तनी 'Privilege' होती है ('d' नहीं आता)।"
+                type: "Fill in the Blank",
+                q: "Select the most appropriate option to fill in the blank.\nThe lawyer had to ______ the documents before submission.",
+                options: ["censor", "sensor", "censure", "sensible"],
+                ans: 0,
+                note: "दस्तावेजों से आपत्तिजनक हिस्सों की जाँच/हटाने के संदर्भ में 'censor' सही है।"
+            },
+            {
+                type: "Active Voice",
+                q: "Select the option that correctly expresses the given sentence in active voice.\nA new smartphone model has been launched by the company.",
+                options: [
+                    "The company has launched a new smartphone model.",
+                    "The company had launched a new smartphone model.",
+                    "The company was launching a new smartphone model.",
+                    "The company launches a new smartphone model."
+                ],
+                ans: 0,
+                note: "Present Perfect Passive ('has been launched') का एक्टिव रूप 'has/have + V3' होता है।"
+            },
+            {
+                type: "Sentence Improvement",
+                q: "Select the most appropriate option to substitute the underlined segment in the given sentence.\nThe old man is too weak to walk hardly.",
+                options: [
+                    "too weak to walk at all",
+                    "too weak to walk properly",
+                    "too weak to walk any further",
+                    "No improvement"
+                ],
+                ans: 0,
+                note: "'too... to' के साथ 'hardly' का प्रयोग गलत है; 'too weak to walk at all' उपयुक्त है।"
             },
             {
                 type: "Passive Voice",
-                q: "Select the option that correctly expresses the given sentence in passive voice.\nThe police caught the burglar red-handed.",
+                q: "Select the option that correctly expresses the given sentence in passive voice.\nThey are building a new shopping mall in the city.",
                 options: [
-                    "The burglar was caught red-handed by the police.",
-                    "The burglar is caught red-handed by the police.",
-                    "The burglar has been caught red-handed by the police.",
-                    "The burglar had been caught red-handed by the police."
+                    "A new shopping mall has been built in the city.",
+                    "A new shopping mall is built in the city.",
+                    "A new shopping mall is being built in the city.",
+                    "A new shopping mall was being built in the city."
                 ],
-                ans: 0,
-                note: "Simple Past ('caught') का पैसिव 'was/were + V3' होता है।"
+                ans: 2,
+                note: "Present Continuous ('are building') का पैसिव स्ट्रक्चर 'is/am/are + being + V3' होता है।"
+            },
+            {
+                type: "Idiom / Phrase",
+                q: "Select the most appropriate meaning of the underlined segment in the given sentence.\nThe scientist's discovery was a blessing in disguise.",
+                options: [
+                    "A miracle",
+                    "A disaster",
+                    "A good thing in an unexpected way",
+                    "A false hope"
+                ],
+                ans: 2,
+                note: "'A blessing in disguise' का अर्थ है ऐसी अच्छी बात जो अप्रत्याशित रूप से सामने आए।"
             },
             {
                 type: "Synonym",
-                q: "Select the most appropriate synonym of the given word.\nLucid",
-                options: ["Obscure", "Clear", "Confusing", "Ambiguous"],
+                q: "Select the most appropriate synonym of the underlined word.\nThe manager's meticulous planning ensured the success of the project.",
+                options: ["Careless", "Detailed", "Rushed", "Negligent"],
                 ans: 1,
-                note: "'Lucid' (स्पष्ट / सुबोध) का सही समानार्थी 'Clear' है।"
+                note: "'Meticulous' (अति सूक्ष्म / बेहद सावधानीपूर्ण) का समानार्थी 'Detailed' है।"
             },
             {
                 type: "Error Spotting",
-                q: "The following sentence has been split into four segments. Identify the segment that contains a grammatical error.\n'Scarcely had / we stepped out / when it / starts raining.'",
-                options: ["Scarcely had", "we stepped out", "when it", "starts raining"],
-                ans: 3,
-                note: "वाक्य भूतकाल में है, इसलिए 'starts raining' के स्थान पर 'started raining' आएगा।"
-            },
-            {
-                type: "Sentence Improvement",
-                q: "Select the most appropriate option to substitute the underlined segment in the given sentence.\nHe is senior than me by two years.",
-                options: ["senior to me", "senior than I", "more senior than me", "No improvement"],
-                ans: 0,
-                note: "'Senior', 'junior', 'superior', 'inferior' आदि के बाद 'than' के बजाय 'to' आता है।"
-            },
-            {
-                type: "Antonym",
-                q: "Select the most appropriate antonym of the given word.\nFrugal",
-                options: ["Economical", "Extravagant", "Thrifty", "Prudent"],
+                q: "The following sentence has been split into four segments. Identify the segment that contains a grammatical error.\nNo sooner did the show / starts than / the audience / burst into applause.",
+                options: ["No sooner did the show", "starts than", "the audience", "burst into applause"],
                 ans: 1,
-                note: "'Frugal' (मितव्ययी / कम खर्च करने वाला) का विलोम 'Extravagant' (फिजूलखर्च) है।"
-            },
-            {
-                type: "Indirect Speech",
-                q: "Select the option that correctly converts the given sentence into indirect speech.\nThe doctor said to the patient, 'Take the medicine regularly.'",
-                options: [
-                    "The doctor advised the patient to take the medicine regularly.",
-                    "The doctor told the patient that take the medicine regularly.",
-                    "The doctor asked the patient taking the medicine regularly.",
-                    "The doctor suggested the patient took the medicine regularly."
-                ],
-                ans: 0,
-                note: "Imperative सलाह वाले वाक्य में 'advised + object + to + V1' का प्रयोग होता है।"
+                note: "'did' के साथ क्रिया की पहली फॉर्म (V1) आती है; 'starts' के स्थान पर 'start' आएगा।"
             },
             {
                 type: "Synonym",
-                q: "Select the most appropriate synonym of the underlined word.\nThe scientist's meticulous notes helped others replicate the study.",
-                options: ["Careless", "Painstaking", "Hasty", "Superficial"],
+                q: "Select the most appropriate synonym of the underlined word.\nHis actions were completely inexplicable, leaving everyone confused.",
+                options: ["Understandable", "Mysterious", "Obvious", "Clear"],
                 ans: 1,
-                note: "'Meticulous' (अति सावधान / सूक्ष्म रूप से सटीक) का समानार्थी 'Painstaking' है।"
+                note: "'Inexplicable' (अस्पष्ट / जिसकी व्याख्या न हो सके) का समानार्थी 'Mysterious' है।"
             },
             {
                 type: "Sentence Improvement",
-                q: "Select the most appropriate option to substitute the underlined segment in the given sentence.\nUnless you will work hard, you cannot pass the exam.",
-                options: ["Unless you work hard", "Unless you are working hard", "Unless you worked hard", "No improvement"],
+                q: "Select the most appropriate option to substitute the underlined segment in the given sentence.\nI congratulated him for his success.",
+                options: ["on his success", "about his success", "for his good success", "No improvement"],
                 ans: 0,
-                note: "'Unless' से शुरू होने वाले शर्ती उपवाक्य में भविष्यकाल ('will') का प्रयोग नहीं होता।"
+                note: "'Congratulate' के साथ निश्चित प्रीपोजिशन 'on' का प्रयोग होता है ('congratulate someone on something')।"
             },
             {
                 type: "Antonym",
-                q: "Select the most appropriate antonym of the given word.\nCulprit",
-                options: ["Offender", "Innocent", "Guilty", "Defaulter"],
+                q: "Select the most appropriate antonym of the given word to fill in the blank.\nDiminish\nRather than allowing their enthusiasm to ______, the coach motivated them even more.",
+                options: ["Decrease", "Shrink", "Increase", "Fade"],
+                ans: 2,
+                note: "'Diminish' (कम होना) का सही विलोम 'Increase' (बढ़ना) है।"
+            },
+            {
+                type: "Word Replacement",
+                q: "Select the most appropriate option to replace the underlined word.\nThe company's profits have been dwindling for the past two years.",
+                options: ["Increasing", "Decreasing", "Stagnant", "Booming"],
                 ans: 1,
-                note: "'Culprit' (अपराधी / दोषी) का सही विलोम 'Innocent' (निर्दोष) है।"
+                note: "'Dwindling' (घटता हुआ / कम होता हुआ) का समानार्थी 'Decreasing' है।"
+            },
+            {
+                type: "Indirect Speech",
+                q: "Select the option that correctly converts the given sentence into indirect speech.\nShe said, 'I have finished my project'.",
+                options: [
+                    "She said that she finished her project.",
+                    "She said that she had finished her project.",
+                    "She said that she has finished her project.",
+                    "She said that she was finishing her project."
+                ],
+                ans: 1,
+                note: "Reporting verb पास्ट में होने पर Present Perfect ('have finished') बदलकर Past Perfect ('had finished') हो जाता है।"
+            },
+            {
+                type: "Error Spotting",
+                q: "Parts of the following sentence have been given as options. Select the option that contains an error.\nThe government is committed for improving the healthcare system.",
+                options: ["committed for improving", "The government is", "the healthcare system", "No error"],
+                ans: 0,
+                note: "'Committed' के साथ निश्चित प्रीपोजिशन 'to' आता है ('committed to improving'), 'for' नहीं।"
             },
             {
                 type: "One-Word Substitution",
-                q: "Select the option that can be used as a one-word substitute for the given words.\nA place where coins and medals are made.",
-                options: ["Mint", "Arsenal", "Granary", "Archives"],
-                ans: 0,
-                note: "जहाँ सिक्के और पदक ढाले जाते हैं, उस स्थान को 'Mint' (टकसाल) कहते हैं।"
-            },
-            {
-                type: "One-Word Substitution",
-                q: "Select the option that can be used as a one-word substitute for the given words.\nA remedy for all diseases.",
-                options: ["Panacea", "Antidote", "Tonic", "Sedative"],
-                ans: 0,
-                note: "सभी रोगों की रामबाण औषधि को 'Panacea' कहा जाता है।"
-            },
-            {
-                type: "Fill in the Blank",
-                q: "Select the most appropriate option to fill in the blank.\nThe bridge was closed for repairs due to ______ damage.",
-                options: ["structural", "musical", "verbal", "fictional"],
-                ans: 0,
-                note: "पुल की मरम्मत के संदर्भ में 'structural' (संरचनात्मक) damage उपयुक्त है।"
+                q: "Select the option that can be used as a one-word substitute for the given words.\nA speech or piece of writing that praises someone highly.",
+                options: ["Monologue", "Parody", "Criticism", "Eulogy"],
+                ans: 3,
+                note: "किसी की अत्यधिक प्रशंसा में दिए गए भाषण या लेख को 'Eulogy' कहते हैं।"
             },
             {
                 type: "Para-Jumble",
-                q: "Arrange the sentences in the correct order to form a meaningful and coherent paragraph.\nA. Urban green spaces improve air quality and cool city temperatures.\nB. Parks also offer residents places for exercise and relaxation.\nC. Rapid construction often shrinks these vital areas.\nD. Protecting open spaces is crucial for liveable cities.",
-                options: ["ABCD", "ACBD", "ABDC", "BCDA"],
+                q: "Arrange the sentences in the correct order to form a meaningful and coherent paragraph.\nA. Renewable energy is gaining popularity.\nB. It helps in reducing carbon emissions.\nC. Governments are promoting clean energy alternatives.\nD. Solar and wind power are major sources of renewable energy.",
+                options: ["ABCD", "ACBD", "ADBC", "BACD"],
                 ans: 1,
                 note: "सही क्रम ACBD है।"
             },
             {
                 type: "Para-Jumble",
-                q: "Arrange the sentences in the correct order to form a meaningful and coherent paragraph.\nA. Time management helps students balance studies and rest.\nB. Setting clear priorities prevents last-minute stress.\nC. A simple weekly schedule can keep goals on track.\nD. Consistent planning leads to steady academic progress.",
-                options: ["ABCD", "ACBD", "ABDC", "DBAC"],
-                ans: 0,
-                note: "सही क्रम ABCD है।"
+                q: "Arrange the sentences in the correct order to form a meaningful and coherent paragraph.\nA. It reduces the risk of chronic diseases.\nB. Exercise is essential for a healthy lifestyle.\nC. Physical activity improves mental well-being.\nD. People should include exercise in their daily routine.",
+                options: ["BDAC", "ACBD", "ADBC", "BCDA"],
+                ans: 3,
+                note: "विकल्पों में दिया गया सही क्रम BCDA है।"
             },
             {
-                type: "Idiom",
-                q: "Select the most appropriate meaning of the given idiom.\n'Burn the midnight oil'",
+                type: "Para-Jumble",
+                q: "Arrange the sentences in the correct order to form a meaningful and coherent paragraph.\nThe ancient city had once been a center of trade and culture, ...... / ...... / ...... / ...... but now, it stood in ruins, telling tales of a glorious past.",
                 options: [
-                    "Work or study late into the night",
-                    "Waste fuel unnecessarily",
-                    "Sleep very early",
-                    "Celebrate a festival"
+                    "where merchants from different lands / came to exchange goods and ideas / its bustling markets were filled with treasures / and scholars gathered to discuss philosophy",
+                    "and scholars gathered to discuss philosophy / its bustling markets were filled with treasures / came to exchange goods and ideas / where merchants from different lands",
+                    "its bustling markets were filled with treasures / and scholars gathered to discuss philosophy / where merchants from different lands / came to exchange goods and ideas",
+                    "where merchants from different lands / its bustling markets were filled with treasures / came to exchange goods and ideas / and scholars gathered to discuss philosophy"
                 ],
                 ans: 0,
-                note: "'Burn the midnight oil' का अर्थ है देर रात तक परिश्रम या पढ़ाई करना।"
+                note: "सही क्रम विकल्प (a) में दिया गया है।"
             },
             {
-                type: "Cloze Test",
-                passage: DIGITAL_LITERACY_PASSAGE,
-                q: "Select the most appropriate option to fill in blank 1.",
-                options: ["access", "restrict", "avoid", "suspend"],
+                type: "Para-Jumble",
+                q: "Arrange the sentences in the correct order to form a meaningful and coherent paragraph.\nA. Reading helps in improving vocabulary.\nB. A person who reads regularly has better comprehension abilities.\nC. It also enhances cognitive skills.\nD. Developing a reading habit is beneficial.",
+                options: ["ADCB", "ACBD", "ADBC", "BACD"],
                 ans: 0,
-                note: "डिजिटल साक्षरता नागरिकों को आवश्यक सेवाओं और अवसरों तक पहुँच (access) दिलाती है।"
+                note: "विकल्पों में सबसे उपयुक्त क्रम ADCB है।"
             },
             {
-                type: "Cloze Test",
-                passage: DIGITAL_LITERACY_PASSAGE,
-                q: "Select the most appropriate option to fill in blank 2.",
-                options: ["hazards", "benefits", "rewards", "comforts"],
-                ans: 0,
-                note: "साइबर फ्रॉड और गलत सूचना जैसी समस्याओं को 'hazards' (जोखिम/खतरे) कहा जाता है।"
+                type: "Reading Comprehension",
+                clozeOrder: 1,
+                passage: TECH_21ST_PASSAGE,
+                q: "What is the primary concern associated with technological advancements in the passage?",
+                options: [
+                    "Decrease in innovation",
+                    "Overpopulation",
+                    "Job displacement and economic inequality",
+                    "Lack of investment in research"
+                ],
+                ans: 2,
+                note: "गद्यांश में नौकरी जाने (job displacement) और बढ़ती आर्थिक खाई/असमानता का उल्लेख है।"
             },
             {
-                type: "Cloze Test",
-                passage: DIGITAL_LITERACY_PASSAGE,
-                q: "Select the most appropriate option to fill in blank 3.",
-                options: ["promote", "hinder", "conceal", "diminish"],
+                type: "Reading Comprehension",
+                clozeOrder: 2,
+                passage: TECH_21ST_PASSAGE,
+                q: "What does the phrase 'unchecked proliferation' in the passage imply?",
+                options: [
+                    "Rapid technological advancement without control",
+                    "Governmental regulation of technology",
+                    "A decline in technological research",
+                    "Slower growth in the IT sector"
+                ],
                 ans: 0,
-                note: "सुरक्षित और जिम्मेदार ऑनलाइन व्यवहार को बढ़ावा देने के लिए 'promote' सही शब्द है।"
+                note: "'Unchecked proliferation' का अर्थ बिना नियंत्रण के तेजी से प्रसार या वृद्धि है।"
             },
             {
-                type: "Cloze Test",
-                passage: DIGITAL_LITERACY_PASSAGE,
-                q: "Select the most appropriate option to fill in blank 4.",
-                options: ["distinguish", "confuse", "blend", "overlook"],
-                ans: 0,
-                note: "विश्वसनीय स्रोतों और भ्रामक दावों में अंतर करने के लिए 'distinguish' सही है।"
+                type: "Reading Comprehension",
+                clozeOrder: 3,
+                passage: TECH_21ST_PASSAGE,
+                q: "According to the passage, what factor determines who benefits from technological advancements?",
+                options: [
+                    "Government subsidies",
+                    "Access to education and digital skills",
+                    "Political affiliations",
+                    "Personal wealth"
+                ],
+                ans: 1,
+                note: "गद्यांश के अनुसार शिक्षा और डिजिटल कौशल तक पहुँच वाले लोग आगे बढ़ रहे हैं।"
             },
             {
-                type: "Cloze Test",
-                passage: DIGITAL_LITERACY_PASSAGE,
-                q: "Select the most appropriate option to fill in blank 5.",
-                options: ["inclusive", "exclusive", "stagnant", "regressive"],
-                ans: 0,
-                note: "समावेशी विकास के संदर्भ में 'inclusive' सबसे उपयुक्त शब्द है।"
+                type: "Reading Comprehension",
+                clozeOrder: 4,
+                passage: TECH_21ST_PASSAGE,
+                q: "Which of the following best describes the tone of the passage?",
+                options: [
+                    "Pessimistic",
+                    "Overly enthusiastic",
+                    "Indifferent",
+                    "Cautiously analytical"
+                ],
+                ans: 3,
+                note: "गद्यांश लाभ और चुनौतियों दोनों का संतुलित व सतर्क विश्लेषण करता है ('Cautiously analytical')।"
+            },
+            {
+                type: "Reading Comprehension",
+                clozeOrder: 5,
+                passage: TECH_21ST_PASSAGE,
+                q: "The term 'algorithmic biases' refers to",
+                options: [
+                    "The preference for manual labor over automation",
+                    "Errors in decision-making due to flawed data or coding",
+                    "The increased cost of technology",
+                    "The efficiency of artificial intelligence"
+                ],
+                ans: 1,
+                note: "'Algorithmic biases' दोषपूर्ण डेटा या कोडिंग के कारण निर्णय लेने में आने वाली त्रुटियों/पूर्वाग्रहों को दर्शाता है।"
             }
         ];
 
         const labels = ["A", "B", "C", "D"];
-        const BEST_SCORE_KEY = "cgllife_redbook_ps4_25_best_v1";
+        const BEST_SCORE_KEY = "cgllife_redbook_ps4_pdf_25_best_v1";
         const TOTAL_SECONDS = 15 * 60; // 15 minutes
         let quizData = [];
         let userStates = [];
@@ -1229,16 +1389,22 @@
             }
         }
 
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
         function prepareRandomizedQuiz() {
-            const cloned = baseQuizData.map(item => {
+            const formatted = baseQuizData.map(item => {
                 const correctText = item.options[item.ans];
-                const shuffledOpts = [...item.options];
-                for (let i = shuffledOpts.length - 1; i > 0; i--) {
-                    const j = Math.floor(Math.random() * (i + 1));
-                    [shuffledOpts[i], shuffledOpts[j]] = [shuffledOpts[j], shuffledOpts[i]];
-                }
+                const shuffledOpts = shuffleArray(item.options);
                 return {
                     type: item.type,
+                    clozeOrder: item.clozeOrder || 0,
                     passage: item.passage || "",
                     q: cleanQuestionBody(item.q),
                     options: shuffledOpts,
@@ -1246,11 +1412,20 @@
                     note: item.note || ""
                 };
             });
-            for (let i = cloned.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
-            }
-            quizData = cloned;
+
+            // Keep Reading Comprehension items serial (1 -> 2 -> 3 -> 4 -> 5) and shuffle other items
+            const passageItems = formatted
+                .filter(item => item.type === "Reading Comprehension")
+                .sort((a, b) => a.clozeOrder - b.clozeOrder);
+            const otherItems = shuffleArray(formatted.filter(item => item.type !== "Reading Comprehension"));
+
+            const insertPos = Math.floor(Math.random() * (otherItems.length + 1));
+            quizData = [
+                ...otherItems.slice(0, insertPos),
+                ...passageItems,
+                ...otherItems.slice(insertPos)
+            ];
+
             userStates = quizData.map(() => ({
                 status: 'unanswered',
                 selected: null,
@@ -1408,7 +1583,7 @@
             }
 
             const passageHTML = item.passage
-                ? `<div class="passage-box"><strong>Passage:</strong> ${item.passage}</div>`
+                ? `<div class="passage-box"><strong>Passage (Question ${item.clozeOrder}/5):</strong> ${item.passage}</div>`
                 : '';
 
             const isFirst = (currentIndex === 0);
@@ -1501,10 +1676,7 @@
         }
 
         function restartTestRandomly() {
-            clearInterval(mainTimerInterval);
-            activeSubTimers.forEach(t => clearInterval(t));
-            activeSubTimers = [];
-            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            cleanupTimersAndSpeech();
             document.getElementById('result-modal').style.display = 'none';
             startTest();
         }
