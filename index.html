@@ -14,6 +14,8 @@
   --red-book-dark: #b91c1c;
   --ntpc: #0d9488;
   --ntpc-dark: #0f766e;
+  --chsl: #ea580c;
+  --chsl-dark: #c2410c;
   --success: #16a34a;
   --bg: #f1f5f9;
   --card: #ffffff;
@@ -25,7 +27,7 @@
 body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 84px; }
 .container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
 
-/* Scrollable Top Quick Action Bar (Upar scroll ho jayega) */
+/* Scrollable Top Quick Action Bar */
 .sticky-bar {
   position: relative;
   background: #0b3960;
@@ -58,6 +60,9 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 .q-btn.gold:hover { background: var(--accent-dark); }
 .q-btn.ntpc-nav { background: var(--ntpc); border-color: #5eead4; color: #fff; }
 .q-btn.ntpc-nav:hover { background: var(--ntpc-dark); }
+.q-btn.chsl-nav { background: var(--chsl); border-color: #fdba74; color: #fff; box-shadow: 0 0 10px rgba(234, 88, 12, 0.6); }
+.q-btn.chsl-nav:hover { background: var(--chsl-dark); }
+
 .status-pill {
   font-size: 0.78rem;
   background: rgba(255,255,255,0.14);
@@ -127,7 +132,7 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-  gap: 14px;
+  gap: 16px;
   margin-top: 14px;
 }
 .card {
@@ -142,8 +147,90 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
   flex-direction: column;
   justify-content: space-between;
   transition: transform 0.16s ease, box-shadow 0.16s ease;
+  position: relative;
 }
 .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); }
+
+/* =========================================================
+   CORNER ANIMATION & GLOW EFFECTS FOR SSC CHSL 2026 CHAKSHU
+   ========================================================= */
+@keyframes rotateCornerGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes pulseCardGlow {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(234, 88, 12, 0.35), 0 0 24px rgba(245, 158, 11, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(234, 88, 12, 0.75), 0 0 38px rgba(245, 158, 11, 0.45);
+  }
+}
+
+.glow-slab {
+  position: relative;
+  overflow: hidden;
+  border: none !important;
+  z-index: 1;
+  animation: pulseCardGlow 2.6s infinite ease-in-out;
+}
+
+/* Rotating Animated Corner Beam */
+.glow-slab::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 70deg,
+    #ff6b00 110deg,
+    #fbbf24 140deg,
+    transparent 180deg,
+    transparent 250deg,
+    #f97316 290deg,
+    #fde047 320deg,
+    transparent 360deg
+  );
+  animation: rotateCornerGlow 3.2s linear infinite;
+  z-index: -2;
+}
+
+/* Inner Card Surface to keep text crisp */
+.glow-slab::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  background: linear-gradient(180deg, #fff7ed 0%, #ffffff 45%);
+  border-radius: 10px;
+  z-index: -1;
+}
+
+/* Corner Sparkle Dots */
+.corner-spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 10px #ea580c, 0 0 18px #fbbf24;
+  z-index: 2;
+  pointer-events: none;
+}
+.corner-spark.tl { top: 6px; left: 6px; }
+.corner-spark.br { bottom: 6px; right: 6px; }
+
+.chsl-card h3 { color: #c2410c; font-size: 1.15rem; }
+.chsl-badge { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+.btn-chsl {
+  background: linear-gradient(135deg, #ea580c, #d97706);
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(234, 88, 12, 0.35);
+}
+.btn-chsl:hover { background: linear-gradient(135deg, #c2410c, #b45309); }
 
 /* Book / Exam Theme Cards */
 .red-card { border-top-color: var(--red-book); background: linear-gradient(180deg, #fef2f2 0%, #ffffff 40%); }
@@ -226,7 +313,7 @@ button:active { transform: scale(0.98); }
   margin-bottom: 14px;
 }
 
-/* Always Fixed Bottom Mobile/Desktop Floating Bar (Sthir Rahega) */
+/* Always Fixed Bottom Mobile/Desktop Floating Bar */
 .bottom-dock {
   position: fixed;
   bottom: 0;
@@ -242,12 +329,12 @@ button:active { transform: scale(0.98); }
   max-width: 1120px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 6px;
 }
 .dock-btn {
-  padding: 8px 5px;
-  font-size: 0.78rem;
+  padding: 8px 4px;
+  font-size: 0.75rem;
   border-radius: 8px;
   background: #f1f5f9;
   color: var(--text);
@@ -257,6 +344,7 @@ button:active { transform: scale(0.98); }
 .dock-btn.red-dock { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
 .dock-btn.cgl-dock { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
 .dock-btn.ntpc-dock { background: #ccfbf1; color: #0f766e; border-color: #5eead4; }
+.dock-btn.chsl-dock { background: #ffedd5; color: #9a3412; border-color: #fdba74; font-weight: 700; }
 
 .hidden { display: none !important; }
 footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size: 0.85rem; }
@@ -274,12 +362,13 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
 </head>
 <body>
 
-<!-- Scrollable Top Bar (Page scroll karne par upar chala jayega) -->
+<!-- Scrollable Top Bar -->
 <div class="sticky-bar">
   <div class="container sticky-inner">
     <div class="nav-btns">
       <button class="q-btn" onclick="goBack()">← Back</button>
       <button class="q-btn" onclick="goHome()">🏠 Home</button>
+      <button class="q-btn chsl-nav" onclick="openBook('ssc_chsl_2026')">✨ SSC CHSL 2026 Chakshu</button>
       <button class="q-btn red-nav" onclick="openBook('red_book')">📕 The Red Book Series</button>
       <button class="q-btn gold" onclick="openBook('ssc_cgl_2024')">📘 SSC CGL 2024 Book</button>
       <button class="q-btn ntpc-nav" onclick="openBook('ntpc_cbt1_2026_27')">🚆 NTPC CBT-1 2026-27</button>
@@ -294,21 +383,21 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     <div class="hero-top">
       <div>
         <h1>SSC & Railway Exam with NKS</h1>
-        <p>The Red Book Series, SSC CGL 2024 Book एवं NTPC CBT-1 2026-27 ऑनलाइन मॉक टेस्ट पोर्टल</p>
+        <p>SSC CHSL 2026 Chakshu, The Red Book Series, SSC CGL 2024 एवं NTPC CBT-1 2026-27 ऑनलाइन मॉक टेस्ट पोर्टल</p>
       </div>
     </div>
     <div class="stats-row">
       <div class="stat-box">
-        <strong>3 Sections</strong>
-        <span>Red Book, CGL 2024 & NTPC CBT-1</span>
+        <strong>4 Sections</strong>
+        <span>CHSL 2026, Red Book, CGL & NTPC</span>
       </div>
       <div class="stat-box">
         <strong>3 to 5 Subjects</strong>
-        <span>Reasoning, Math, GK & more</span>
+        <span>Math, English, Vocab, Reasoning & GK</span>
       </div>
       <div class="stat-box">
-        <strong>25–30 Sets / Sub</strong>
-        <span>कुल 340 प्रैक्टिस टेस्ट स्लैब</span>
+        <strong>20–30 Sets / Sub</strong>
+        <span>कुल 440 प्रैक्टिस टेस्ट स्लैब</span>
       </div>
       <div class="stat-box">
         <strong>Mobile + PC</strong>
@@ -361,11 +450,12 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
   </section>
 </main>
 
-<!-- Always Fixed Bottom Action Dock (Sthir rahega) -->
+<!-- Always Fixed Bottom Action Dock -->
 <div class="bottom-dock">
   <div class="bottom-dock-inner">
     <button class="dock-btn" onclick="goBack()">← Back</button>
     <button class="dock-btn primary" onclick="goHome()">🏠 Home</button>
+    <button class="dock-btn chsl-dock" onclick="openBook('ssc_chsl_2026')">✨ CHSL 2026</button>
     <button class="dock-btn red-dock" onclick="openBook('red_book')">📕 Red Book</button>
     <button class="dock-btn cgl-dock" onclick="openBook('ssc_cgl_2024')">📘 CGL 2024</button>
     <button class="dock-btn ntpc-dock" onclick="openBook('ntpc_cbt1_2026_27')">🚆 NTPC CBT-1</button>
@@ -378,6 +468,27 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
 
 <script>
 const booksData = {
+  "ssc_chsl_2026": {
+    title: "SSC CHSL 2026 Chakshu",
+    subtitle: "Chakshu प्रकाशन पर आधारित सभी 5 विषयों के 20-20 प्रैक्टिस सेट (Practice Set 1–20)",
+    prefix: "chsl2026",
+    setPrefix: "ps",
+    setLabel: "Practice Set",
+    setCount: 20,
+    isGlowing: true,
+    cardClass: "card chsl-card glow-slab",
+    badgeClass: "badge chsl-badge",
+    btnClass: "btn-chsl",
+    badgeText: "✨ 5 Subjects • 100 Practice Sets",
+    searchExtra: "ssc chsl 2026 chakshu math english word meaning reasoning gk",
+    subjects: [
+      { name: "Math", code: "math", desc: "अंकगणित एवं एडवांस मैथ्स (Practice Set 1–20)", cardClass: "card sub-math glow-slab", btnClass: "btn-p" },
+      { name: "English", code: "english", desc: "Grammar, Comprehension & Cloze Test (Practice Set 1–20)", cardClass: "card sub-eng glow-slab", btnClass: "btn-eng" },
+      { name: "English Word Meaning", code: "vocab", desc: "Synonyms, Antonyms, One Word & Idioms (Practice Set 1–20)", cardClass: "card sub-vocab glow-slab", btnClass: "btn-vocab" },
+      { name: "Reasoning", code: "reasoning", desc: "तर्कशक्ति एवं मानसिक योग्यता (Practice Set 1–20)", cardClass: "card sub-reason glow-slab", btnClass: "btn-w" },
+      { name: "GK", code: "gk", desc: "सामान्य ज्ञान एवं करंट अफेयर्स (Practice Set 1–20)", cardClass: "card sub-gk glow-slab", btnClass: "btn-gk" }
+    ]
+  },
   "red_book": {
     title: "The Red Book Series",
     subtitle: "सभी 5 विषयों के लिए Test 1 से Test 25 तक प्रैक्टिस सेट",
@@ -438,14 +549,17 @@ const booksData = {
   }
 };
 
+// यहाँ अपनी नई अपलोड की गई HTML फ़ाइलों के नाम जोड़ें:
+// उदाहरण: "chsl2026_math_ps1.html", "chsl2026_english_ps1.html"
 const uploaded = [
   "redbook_english_t1.html", "redbook_english_t2.html", "redbook_english_t3.html", "redbook_english_t4.html",
-  "redbook_english_t5.html", "redbook_english_t6.html", "redbook_english_t7.html", "redbook_english_t8.html", "redbook_english_t9.html", "redbook_english_t10.html", "redbook_english_t11.html", "redbook_english_t12.html", "redbook_english_t13.html", "redbook_english_t14.html", 
-"ntpc2026_gk_ps1.html",
+  "redbook_english_t5.html", "redbook_english_t6.html", "redbook_english_t7.html", "redbook_english_t8.html",
+  "redbook_english_t9.html", "redbook_english_t10.html", "redbook_english_t11.html", "redbook_english_t12.html",
+  "redbook_english_t13.html", "redbook_english_t14.html",
+  "ntpc2026_gk_ps1.html"
 ];
 
 const STORAGE_KEY = "ssc_nks_portal_nav_stack_v2";
-
 function loadSavedStack() {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY) || localStorage.getItem(STORAGE_KEY);
@@ -456,7 +570,6 @@ function loadSavedStack() {
   } catch (e) {}
   return [{ view: "v1" }];
 }
-
 let navStack = loadSavedStack();
 
 function saveStack() {
@@ -559,8 +672,10 @@ function renderHomeGrid() {
   Object.keys(booksData).forEach(key => {
     const book = booksData[key];
     const subCount = book.subjects.length;
+    const cornerHTML = book.isGlowing ? `<span class="corner-spark tl"></span><span class="corner-spark br"></span>` : "";
     cg.innerHTML += `
       <div class="${book.cardClass}" data-search="${book.title.toLowerCase()} ${book.searchExtra}">
+        ${cornerHTML}
         <div>
           <h3>${book.title}</h3>
           <span class="${book.badgeClass}">${book.badgeText}</span>
@@ -597,8 +712,10 @@ function buildSubjects(bookKey) {
   sg.innerHTML = "";
   book.subjects.forEach(sub => {
     const safeSubName = sub.name.replace(/'/g, "\\'");
+    const cornerHTML = book.isGlowing ? `<span class="corner-spark tl"></span><span class="corner-spark br"></span>` : "";
     sg.innerHTML += `
       <div class="${sub.cardClass}">
+        ${cornerHTML}
         <div>
           <h3>${sub.name}</h3>
           <span class="badge">${book.setLabel} 1 – ${book.setCount} (${book.setCount} Sets)</span>
@@ -617,11 +734,15 @@ function buildTests(bookKey, subCode, subName) {
   document.getElementById("sub-subtitle").innerText = `कुल ${book.setCount} प्रैक्टिस सेट उपलब्ध (${book.setLabel} 1 से ${book.setLabel} ${book.setCount})`;
   const tg = document.getElementById("t-grid");
   tg.innerHTML = "";
+  const extraGlowClass = book.isGlowing ? " glow-slab" : "";
+  const cornerHTML = book.isGlowing ? `<span class="corner-spark tl"></span><span class="corner-spark br"></span>` : "";
+
   for (let t = 1; t <= book.setCount; t++) {
     const fileName = `${book.prefix}_${subCode}_${book.setPrefix}${t}.html`;
     const ok = uploaded.includes(fileName);
     tg.innerHTML += `
-      <div class="card">
+      <div class="card${extraGlowClass}">
+        ${cornerHTML}
         <div>
           <h3>${book.setLabel} ${t}</h3>
           <span class="${ok ? "live" : "soon"}">${ok ? "● उपलब्ध (Live)" : "फ़ाइल: " + fileName}</span>
