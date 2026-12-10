@@ -16,6 +16,10 @@
   --ntpc-dark: #0f766e;
   --chsl: #ea580c;
   --chsl-dark: #c2410c;
+  --math-top: #0284c7;
+  --math-top-dark: #0369a1;
+  --math-spec: #7c3aed;
+  --math-spec-dark: #6d28d9;
   --success: #16a34a;
   --bg: #f1f5f9;
   --card: #ffffff;
@@ -26,7 +30,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
 body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 84px; }
 .container { max-width: 1120px; margin: 0 auto; padding: 0 14px; }
-/* Scrollable Top Quick Action Bar (Upar scroll ho jayega) */
+/* Scrollable Top Quick Action Bar */
 .sticky-bar {
   position: relative;
   background: #0b3960;
@@ -154,6 +158,11 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 .cgl-card h3 { color: var(--primary); font-size: 1.15rem; }
 .ntpc-card { border-top-color: var(--ntpc); background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 40%); }
 .ntpc-card h3 { color: #0f766e; font-size: 1.15rem; }
+.math-top-card { border-top-color: var(--math-top); background: linear-gradient(180deg, #f0f9ff 0%, #ffffff 40%); }
+.math-top-card h3 { color: #0369a1; font-size: 1.15rem; }
+.math-spec-card { border-top-color: var(--math-spec); background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 40%); }
+.math-spec-card h3 { color: #5b21b6; font-size: 1.15rem; }
+
 /* Subject Theme Cards */
 .sub-gk { border-top-color: #7c3aed; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 35%); }
 .sub-gk h3 { color: #5b21b6; }
@@ -180,6 +189,9 @@ body { background: var(--bg); color: var(--text); line-height: 1.5; padding-bott
 .red-badge { background: #fee2e2; color: #991b1b; }
 .cgl-badge { background: #dbeafe; color: #1e40af; }
 .ntpc-badge { background: #ccfbf1; color: #0f766e; }
+.math-top-badge { background: #e0f2fe; color: #075985; }
+.math-spec-badge { background: #ede9fe; color: #5b21b6; }
+
 .live { color: var(--success); font-size: 0.8rem; font-weight: 700; display: block; margin-bottom: 8px; }
 .soon { color: var(--muted); font-size: 0.8rem; display: block; margin-bottom: 8px; word-break: break-all; }
 button {
@@ -201,6 +213,10 @@ button:active { transform: scale(0.98); }
 .btn-red:hover { background: var(--red-book-dark); }
 .btn-ntpc { background: var(--ntpc); color: #fff; }
 .btn-ntpc:hover { background: var(--ntpc-dark); }
+.btn-math-top { background: var(--math-top); color: #fff; }
+.btn-math-top:hover { background: var(--math-top-dark); }
+.btn-math-spec { background: var(--math-spec); color: #fff; }
+.btn-math-spec:hover { background: var(--math-spec-dark); }
 .btn-w { background: var(--accent); color: #fff; }
 .btn-w:hover { background: var(--accent-dark); }
 .btn-gk { background: #7c3aed; color: #fff; }
@@ -226,7 +242,7 @@ button:active { transform: scale(0.98); }
   flex-wrap: wrap;
   margin-bottom: 14px;
 }
-/* Always Fixed Bottom Mobile/Desktop Floating Bar (Sthir Rahega) */
+/* Always Fixed Bottom Mobile/Desktop Floating Bar */
 .bottom-dock {
   position: fixed;
   bottom: 0;
@@ -272,7 +288,7 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
 </style>
 </head>
 <body>
-<!-- Scrollable Top Bar (Page scroll karne par upar chala jayega) -->
+<!-- Scrollable Top Bar -->
 <div class="sticky-bar">
   <div class="container sticky-inner">
     <div class="nav-btns">
@@ -292,21 +308,21 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     <div class="hero-top">
       <div>
         <h1>SSC & Railway Exam with NKS</h1>
-        <p>SSC CHSL 2026 Chakshu, The Red Book Series, SSC CGL 2024 Book एवं NTPC CBT-1 2026-27 ऑनलाइन मॉक टेस्ट पोर्टल</p>
+        <p>SSC CHSL 2026 Chakshu, Gaurav Sir Math Series, The Red Book Series, SSC CGL 2024 Book एवं NTPC CBT-1 2026-27 ऑनलाइन मॉक टेस्ट पोर्टल</p>
       </div>
     </div>
     <div class="stats-row">
       <div class="stat-box">
-        <strong>4 Sections</strong>
-        <span>CHSL 2026, Red Book, CGL & NTPC</span>
+        <strong>6 Sections</strong>
+        <span>CHSL, Gaurav Sir Math, Red Book & more</span>
       </div>
       <div class="stat-box">
         <strong>3 to 5 Subjects</strong>
         <span>Reasoning, Math, GK & more</span>
       </div>
       <div class="stat-box">
-        <strong>20–30 Sets / Sub</strong>
-        <span>कुल 440 प्रैक्टिस टेस्ट स्लैब</span>
+        <strong>Video 1–12 & 1–5</strong>
+        <span>नए CHSL Math Video टेस्ट स्लैब</span>
       </div>
       <div class="stat-box">
         <strong>Mobile + PC</strong>
@@ -343,9 +359,9 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
   <section id="v3" class="hidden">
     <div class="card-box">
       <div class="section-toolbar">
-        <button class="btn-b" onclick="goBack()">← विषयों पर वापस जाएँ</button>
+        <button class="btn-b" onclick="goBack()">← वापस जाएँ</button>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          <input type="text" id="test-search" class="search-input" placeholder="Practice Set खोजें (जैसे 5 या Set 12)..." oninput="filterTestCards()">
+          <input type="text" id="test-search" class="search-input" placeholder="Video या Test खोजें (जैसे 1 या Video 5)..." oninput="filterTestCards()">
           <button class="btn-b" style="background:#475569" onclick="goHome()">🏠 Home</button>
         </div>
       </div>
@@ -355,7 +371,7 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
     </div>
   </section>
 </main>
-<!-- Always Fixed Bottom Action Dock (Sthir rahega) -->
+<!-- Always Fixed Bottom Action Dock -->
 <div class="bottom-dock">
   <div class="bottom-dock-inner">
     <button class="dock-btn" onclick="goBack()">← Back</button>
@@ -371,6 +387,42 @@ footer { text-align: center; padding: 20px 10px; color: var(--muted); font-size:
 </footer>
 <script>
 const booksData = {
+  "chsl_math_top_gaurav_2026": {
+    title: "SSC CHSL Math  2026 Top Question Garurav Sir Video",
+    subtitle: "Video 1 से Video 12 तक कुल 12 प्रैक्टिस टेस्ट स्लैब",
+    prefix: "chsl2026",
+    setPrefix: "v",
+    setLabel: "Video",
+    setCount: 12,
+    directToTests: true,
+    cardClass: "card math-top-card",
+    badgeClass: "badge math-top-badge",
+    btnClass: "btn-math-top",
+    badgeText: "12 Tests • Video 1–12",
+    btnLabel: "12 Video Test देखें →",
+    searchExtra: "ssc chsl math 2026 top question gaurav garurav sir video 1 to 12",
+    subjects: [
+      { name: "Top Question Video", code: "mathtop", desc: "Video 1 से Video 12 तक टेस्ट", cardClass: "card sub-math", btnClass: "btn-p" }
+    ]
+  },
+  "chsl_math_special_gaurav_2026": {
+    title: "SSC CHSL Math Exam Special 2026 Gaurav Sir",
+    subtitle: "Video 1 से Video 5 तक कुल 5 प्रैक्टिस टेस्ट स्लैब",
+    prefix: "chsl2026",
+    setPrefix: "v",
+    setLabel: "Video",
+    setCount: 5,
+    directToTests: true,
+    cardClass: "card math-spec-card",
+    badgeClass: "badge math-spec-badge",
+    btnClass: "btn-math-spec",
+    badgeText: "5 Tests • Video 1–5",
+    btnLabel: "5 Video Test देखें →",
+    searchExtra: "ssc chsl math exam special 2026 gaurav sir video 1 to 5",
+    subjects: [
+      { name: "Exam Special Video", code: "mathspecial", desc: "Video 1 से Video 5 तक टेस्ट", cardClass: "card sub-math", btnClass: "btn-p" }
+    ]
+  },
   "ssc_chsl_2026": {
     title: "SSC CHSL 2026 Chakshu",
     subtitle: "सभी 5 विषयों के लिए Practice Set 1 से Practice Set 20 तक प्रैक्टिस सेट",
@@ -450,17 +502,18 @@ const booksData = {
     ]
   }
 };
+
 const uploaded = [
   "redbook_english_t1.html", "redbook_english_t2.html", "redbook_english_t3.html", "redbook_english_t4.html",
   "redbook_english_t5.html", "redbook_english_t6.html", "redbook_english_t7.html", "redbook_english_t8.html", "redbook_english_t9.html", "redbook_english_t10.html", "redbook_english_t11.html", "redbook_english_t12.html", "redbook_english_t13.html", "redbook_english_t14.html",
-  "ntpc2026_gk_ps1.html",   "chsl2026_gk_ps1.html", "chsl2026_gk_ps2.html", "chsl2026_gk_ps3.html", "chsl2026_gk_ps4.html", "chsl2026_gk_ps5.html", "chsl2026_gk_ps6.html", "chsl2026_gk_ps7.html", "chsl2026_gk_ps8.html", "chsl2026_gk_ps9.html", "chsl2026_gk_ps10.html", "chsl2026_gk_ps11.html", "chsl2026_gk_ps12.html", "chsl2026_gk_ps13.html", "chsl2026_gk_ps14.html", "chsl2026_gk_ps15.html", "chsl2026_gk_ps16.html", "chsl2026_gk_ps17.html", "chsl2026_gk_ps18.html", "chsl2026_gk_ps19.html", "chsl2026_gk_ps20.html", 
-
+  "ntpc2026_gk_ps1.html", "chsl2026_gk_ps1.html", "chsl2026_gk_ps2.html", "chsl2026_gk_ps3.html", "chsl2026_gk_ps4.html", "chsl2026_gk_ps5.html", "chsl2026_gk_ps6.html", "chsl2026_gk_ps7.html", "chsl2026_gk_ps8.html", "chsl2026_gk_ps9.html", "chsl2026_gk_ps10.html", "chsl2026_gk_ps11.html", "chsl2026_gk_ps12.html", "chsl2026_gk_ps13.html", "chsl2026_gk_ps14.html", "chsl2026_gk_ps15.html", "chsl2026_gk_ps16.html", "chsl2026_gk_ps17.html", "chsl2026_gk_ps18.html", "chsl2026_gk_ps19.html", "chsl2026_gk_ps20.html",
   "chsl2026_english_ps1.html", "chsl2026_english_ps2.html", "chsl2026_english_ps3.html", "chsl2026_english_ps4.html",
   "chsl2026_english_ps5.html", "chsl2026_english_ps6.html", "chsl2026_english_ps7.html", "chsl2026_english_ps8.html",
   "chsl2026_english_ps9.html", "chsl2026_english_ps10.html", "chsl2026_english_ps11.html", "chsl2026_english_ps12.html",
   "chsl2026_english_ps13.html", "chsl2026_english_ps14.html", "chsl2026_english_ps15.html", "chsl2026_english_ps16.html",
-  "chsl2026_english_ps17.html", "chsl2026_english_ps18.html", "chsl2026_english_ps19.html", "chsl2026_english_ps20.html",
+  "chsl2026_english_ps17.html", "chsl2026_english_ps18.html", "chsl2026_english_ps19.html", "chsl2026_english_ps20.html"
 ];
+
 const STORAGE_KEY = "ssc_nks_portal_nav_stack_v2";
 function loadSavedStack() {
   try {
@@ -565,6 +618,7 @@ function renderHomeGrid() {
   Object.keys(booksData).forEach(key => {
     const book = booksData[key];
     const subCount = book.subjects.length;
+    const actionText = book.btnLabel || `विषय चुनें (${subCount} Subjects) →`;
     cg.innerHTML += `
       <div class="${book.cardClass}" data-search="${book.title.toLowerCase()} ${book.searchExtra}">
         <div>
@@ -572,7 +626,7 @@ function renderHomeGrid() {
           <span class="${book.badgeClass}">${book.badgeText}</span>
           <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">${book.subtitle}</p>
         </div>
-        <button class="${book.btnClass}" onclick="openBook('${key}')">विषय चुनें (${subCount} Subjects) →</button>
+        <button class="${book.btnClass}" onclick="openBook('${key}')">${actionText}</button>
       </div>
     `;
   });
@@ -616,7 +670,7 @@ function buildTests(bookKey, subCode, subName) {
   const book = booksData[bookKey];
   if (!book) return;
   document.getElementById("sub-title").innerText = `${book.title} — ${subName}`;
-  document.getElementById("sub-subtitle").innerText = `कुल ${book.setCount} प्रैक्टिस सेट उपलब्ध (${book.setLabel} 1 से ${book.setLabel} ${book.setCount})`;
+  document.getElementById("sub-subtitle").innerText = `कुल ${book.setCount} टेस्ट स्लैब उपलब्ध (${book.setLabel} 1 से ${book.setLabel} ${book.setCount})`;
   const tg = document.getElementById("t-grid");
   tg.innerHTML = "";
   for (let t = 1; t <= book.setCount; t++) {
@@ -637,6 +691,12 @@ function buildTests(bookKey, subCode, subName) {
   }
 }
 function openBook(bookKey) {
+  const book = booksData[bookKey];
+  if (book && book.directToTests && Array.isArray(book.subjects) && book.subjects.length === 1) {
+    const onlySub = book.subjects[0];
+    navigateTo({ view: "v3", bookKey: bookKey, subCode: onlySub.code, subName: onlySub.name });
+    return;
+  }
   navigateTo({ view: "v2", bookKey: bookKey });
 }
 function openSubject(bookKey, subCode, subName) {
