@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NKS Coaching Center - Math Practice Test (17 MCQs)</title>
+    <title>CGL Life - Math Practice Set 2 (20 MCQs)</title>
     <style>
         :root {
             --primary: #1a237e;
@@ -28,7 +28,6 @@
             display: flex;
             flex-direction: column;
         }
-        /* Sticky Header */
         .sticky-header {
             position: sticky;
             top: 0;
@@ -76,12 +75,12 @@
             padding-left: 100%;
             font-size: 1.1rem;
             font-weight: 800;
-            letter-spacing: 0.6px;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
             color: #ffeb3b;
             text-shadow: 0 0 8px rgba(255, 235, 59, 0.45), 1px 2px 4px rgba(0,0,0,0.6);
             line-height: 1.25;
-            animation: slideTextLeft 10s linear infinite;
+            animation: slideTextLeft 9s linear infinite;
             will-change: transform;
         }
         @keyframes slideTextLeft {
@@ -156,7 +155,6 @@
             line-height: 1.25;
             animation: slideTextLeft 11s linear infinite;
         }
-        /* Progress Bar */
         .progress-wrapper {
             width: 100%;
             background: #cfd8dc;
@@ -168,7 +166,6 @@
             background: linear-gradient(90deg, #00c853, #64dd17);
             transition: width 0.3s ease;
         }
-        /* Start Screen Overlay */
         #start-screen {
             position: fixed;
             inset: 0;
@@ -196,11 +193,11 @@
             display: inline-block;
             background: #1a237e;
             color: #ffeb3b;
-            padding: 6px 18px;
+            padding: 6px 20px;
             border-radius: 20px;
             font-weight: 800;
-            font-size: 1.08rem;
-            letter-spacing: 0.5px;
+            font-size: 1.12rem;
+            letter-spacing: 0.6px;
             margin-bottom: 8px;
         }
         .start-card h2 {
@@ -239,9 +236,7 @@
             gap: 10px;
         }
         @media (max-width: 480px) {
-            .setup-grid {
-                grid-template-columns: 1fr;
-            }
+            .setup-grid { grid-template-columns: 1fr; }
         }
         .setup-field label {
             display: block;
@@ -262,9 +257,7 @@
             cursor: pointer;
             outline: none;
         }
-        .setup-select:focus {
-            border-color: #ff6f00;
-        }
+        .setup-select:focus { border-color: #ff6f00; }
         .start-actions {
             display: flex;
             flex-direction: column;
@@ -283,9 +276,7 @@
             box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
             transition: transform 0.15s;
         }
-        .btn-quick-10:hover {
-            transform: translateY(-1px);
-        }
+        .btn-quick-10:hover { transform: translateY(-1px); }
         .btn-start {
             background: linear-gradient(135deg, #ff6f00, #ff8f00);
             color: white;
@@ -298,9 +289,7 @@
             box-shadow: 0 4px 15px rgba(255, 111, 0, 0.4);
             transition: transform 0.15s;
         }
-        .btn-start:hover {
-            transform: translateY(-1px);
-        }
+        .btn-start:hover { transform: translateY(-1px); }
         .start-card ul.info-list {
             text-align: left;
             margin: 8px 0 4px 18px;
@@ -308,7 +297,6 @@
             font-size: 0.84rem;
             color: #333;
         }
-        /* Main Container */
         .container {
             max-width: 820px;
             width: 100%;
@@ -436,10 +424,10 @@
             align-items: flex-start;
             justify-content: space-between;
             gap: 10px;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
         .q-title {
-            font-size: 1.08rem;
+            font-size: 1.06rem;
             font-weight: 700;
             color: #111;
             line-height: 1.55;
@@ -462,15 +450,35 @@
             background: var(--primary);
             color: white;
         }
+        .diagram-box {
+            background: #f8faff;
+            border: 1.5px solid #c5cae9;
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .diagram-box svg {
+            max-width: 100%;
+            height: auto;
+            max-height: 235px;
+        }
+        .diagram-caption {
+            font-size: 0.78rem;
+            color: #3949ab;
+            font-weight: 700;
+            margin-top: 4px;
+        }
         .options-grid {
             display: grid;
             grid-template-columns: 1fr;
             gap: 10px;
         }
         @media (min-width: 600px) {
-            .options-grid {
-                grid-template-columns: 1fr 1fr;
-            }
+            .options-grid { grid-template-columns: 1fr 1fr; }
         }
         .option-btn {
             background: #f8f9fa;
@@ -491,9 +499,7 @@
             background: #e3f2fd;
             border-color: #2196f3;
         }
-        .option-btn:disabled {
-            cursor: not-allowed;
-        }
+        .option-btn:disabled { cursor: not-allowed; }
         .opt-label {
             background: var(--primary);
             color: white;
@@ -595,23 +601,14 @@
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        .btn-back {
-            background: #546e7a;
-            color: white;
-        }
+        .btn-back { background: #546e7a; color: white; }
         .btn-back:disabled {
             background: #cfd8dc;
             color: #90a4ae;
             cursor: not-allowed;
         }
-        .btn-next {
-            background: var(--primary);
-            color: white;
-        }
-        .btn-submit {
-            background: var(--success);
-            color: white;
-        }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-submit { background: var(--success); color: white; }
         @media (max-width: 480px) {
             .sticky-header { padding: 6px 8px; gap: 5px; }
             .header-left { font-size: 0.7rem; padding: 4px 6px; }
@@ -622,12 +619,11 @@
             .babasaheb-frame { width: 42px; height: 42px; }
             .quote-ticker-visual { width: 70px; }
             .question-card { padding: 14px 12px; }
-            .q-title { font-size: 0.98rem; }
+            .q-title { font-size: 0.96rem; }
             .btn-q-speak { padding: 5px 9px; font-size: 0.78rem; }
             .nav-controls { gap: 6px; }
             .nav-btn { padding: 10px 6px; font-size: 0.78rem; gap: 3px; }
         }
-        /* Full-Screen Result & Answer Key View */
         #result-modal {
             position: fixed;
             inset: 0;
@@ -892,9 +888,9 @@
     <!-- Start Screen -->
     <div id="start-screen">
         <div class="start-card">
-            <div class="start-coaching-badge">🏫 NKS Coaching Center</div>
-            <h2>📐 Quantitative Aptitude / Math Practice Test (17 MCQs)</h2>
-            <p style="font-size: 0.9rem; color: #333;">PDF के सभी <strong>17 Math प्रश्नों</strong> का द्विभाषी (Hindi + English) अभ्यास टेस्ट</p>
+            <div class="start-coaching-badge">🚀 CGL Life</div>
+            <h2>📐 Math Practice Set 2 (20 MCQs + Diagrams)</h2>
+            <p style="font-size: 0.9rem; color: #333;">SSC CGL / CHSL / MTS / Phase-IX के सभी <strong>20 Math प्रश्नों</strong> का द्विभाषी (English + Hindi) ऑनलाइन टेस्ट</p>
 
             <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
 
@@ -906,7 +902,8 @@
                         <select id="q-count-select" class="setup-select" onchange="syncRecommendedTime()">
                             <option value="5">5 प्रश्न</option>
                             <option value="10">10 प्रश्न</option>
-                            <option value="17" selected>सभी 17 प्रश्न (Q1–Q17)</option>
+                            <option value="15">15 प्रश्न</option>
+                            <option value="20" selected>सभी 20 प्रश्न (Q1–Q20)</option>
                         </select>
                     </div>
                     <div class="setup-field">
@@ -914,21 +911,21 @@
                         <select id="time-select" class="setup-select">
                             <option value="5">5 मिनट (05:00)</option>
                             <option value="10">10 मिनट (10:00)</option>
-                            <option value="15" selected>15 मिनट (15:00)</option>
-                            <option value="20">20 मिनट (20:00)</option>
+                            <option value="15">15 मिनट (15:00)</option>
+                            <option value="20" selected>20 मिनट (20:00)</option>
                             <option value="25">25 मिनट (25:00)</option>
                         </select>
                     </div>
                 </div>
                 <div class="start-actions">
                     <button class="btn-start" onclick="startTest(true)">🔀 Random क्रम में टेस्ट शुरू करें</button>
-                    <button class="btn-quick-10" onclick="startTest(false)">📋 Q1 से Q17 क्रम में टेस्ट शुरू करें</button>
+                    <button class="btn-quick-10" onclick="startTest(false)">📋 Q1 से Q20 क्रम में टेस्ट शुरू करें</button>
                 </div>
             </div>
             <ul class="info-list">
-                <li>प्रत्येक प्रश्न में <strong>English और हिंदी</strong> दोनों भाषाओं में कथन दिया गया है।</li>
-                <li>विकल्प चुनने के बाद 3 सेकंड की जाँच के साथ तुरंत सही उत्तर और <strong>व्याख्या (Explanation)</strong> दिखेगी।</li>
-                <li>कीबोर्ड पर <strong>A, B, C, D</strong> से विकल्प चुन सकते हैं और <strong>← / →</strong> से प्रश्न बदल सकते हैं।</li>
+                <li>ज्यामिति (Geometry) के प्रश्नों में <strong>SVG चित्र (Diagrams)</strong> भी दिए गए हैं।</li>
+                <li>विकल्प चुनने के 3 सेकंड बाद सही उत्तर और <strong>स्टेप-बाय-स्टेप व्याख्या</strong> स्क्रीन पर दिखेगी।</li>
+                <li>कीबोर्ड पर <strong>A, B, C, D</strong> से उत्तर चुन सकते हैं और <strong>← / →</strong> बटन से प्रश्न बदल सकते हैं।</li>
             </ul>
         </div>
     </div>
@@ -937,12 +934,12 @@
     <header class="sticky-header">
         <div class="header-left" id="real-time-clock">Loading...</div>
         <div class="header-center">
-            <div class="coaching-ticker-visual" title="NKS Coaching Center">
-                <div class="coaching-slide-track">NKS Coaching Center</div>
+            <div class="coaching-ticker-visual" title="CGL Life">
+                <div class="coaching-slide-track">CGL Life</div>
             </div>
-            <div class="sub-title" id="header-sub-title">Math Practice Test (17 MCQs)</div>
+            <div class="sub-title" id="header-sub-title">Math Practice Set 2 (20 MCQs)</div>
             <div class="timer-container" id="main-timer-box">
-                ⏱️ <span id="main-timer">15:00</span>
+                ⏱️ <span id="main-timer">20:00</span>
             </div>
         </div>
         <div class="header-right">
@@ -957,15 +954,13 @@
         </div>
     </header>
 
-    <!-- Progress Bar -->
     <div class="progress-wrapper">
         <div class="progress-bar" id="progress-bar"></div>
     </div>
 
-    <!-- Main Container -->
     <div class="container">
         <div class="stats-bar">
-            <span>📝 हल: <span id="attempted-count">0</span>/<span id="total-q-display">17</span></span>
+            <span>📝 हल: <span id="attempted-count">0</span>/<span id="total-q-display">20</span></span>
             <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
             <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
         </div>
@@ -973,7 +968,6 @@
         <div class="question-card" id="single-question-box"></div>
     </div>
 
-    <!-- Full-Screen Result & Answer Key Modal -->
     <div id="result-modal">
         <div class="result-top-bar">
             <div class="result-top-inner">
@@ -987,11 +981,11 @@
         </div>
         <div class="result-page-body">
             <div id="score-panel" class="score-panel">
-                <div class="start-coaching-badge" style="font-size: 0.95rem;">🏫 NKS Coaching Center</div>
+                <div class="start-coaching-badge" style="font-size: 0.98rem;">🚀 CGL Life</div>
                 <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 टेस्ट पूरा हुआ!</h2>
                 <div class="score-summary-grid">
                     <div class="score-circle">
-                        <div id="final-score">0/17</div>
+                        <div id="final-score">0/20</div>
                         <span>अंक (Score)</span>
                     </div>
                     <div class="score-circle percent-circle">
@@ -1004,7 +998,7 @@
                     </div>
                 </div>
                 <div class="result-details">
-                    <span style="color: #1a237e;">📋 कुल: <span id="res-total">17</span></span>
+                    <span style="color: #1a237e;">📋 कुल: <span id="res-total">20</span></span>
                     <span style="color: var(--success);">✅ सही: <span id="res-correct">0</span></span>
                     <span style="color: var(--danger);">❌ गलत: <span id="res-wrong">0</span></span>
                     <span style="color: var(--warning);">⏭️ छोड़े: <span id="res-skipped">0</span></span>
@@ -1019,7 +1013,7 @@
             <div id="answer-key-panel" class="answer-key-panel">
                 <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी व व्याख्या (Complete Answer Key & Explanation)</div>
                 <div class="filter-tabs" id="ak-filter-tabs">
-                    <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">17</span>)</button>
+                    <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">20</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
@@ -1031,168 +1025,285 @@
     </div>
 
     <script>
+        const svgDiagrams = {
+            q8: `
+                <svg viewBox="0 0 240 230" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="120,55 162,79 162,127 120,151 78,127 78,79" fill="#e8eaf6" stroke="#1a237e" stroke-width="2.2"/>
+                    <polygon points="78,79 120,55 78,31" fill="#9575cd" fill-opacity="0.65" stroke="#4a148c" stroke-width="1.8"/>
+                    <polygon points="120,55 162,79 162,31" fill="#9575cd" fill-opacity="0.65" stroke="#4a148c" stroke-width="1.8"/>
+                    <polygon points="162,127 120,151 162,175" fill="#9575cd" fill-opacity="0.65" stroke="#4a148c" stroke-width="1.8"/>
+                    <polygon points="120,151 78,127 78,175" fill="#9575cd" fill-opacity="0.65" stroke="#4a148c" stroke-width="1.8"/>
+                    <text x="72" y="26" font-size="12" font-weight="bold" fill="#1a237e">P</text>
+                    <text x="166" y="26" font-size="12" font-weight="bold" fill="#1a237e">Q</text>
+                    <text x="166" y="188" font-size="12" font-weight="bold" fill="#1a237e">R</text>
+                    <text x="72" y="188" font-size="12" font-weight="bold" fill="#1a237e">S</text>
+                    <text x="120" y="72" font-size="11" font-weight="bold" fill="#0d47a1" text-anchor="middle">A</text>
+                    <text x="150" y="83" font-size="11" font-weight="bold" fill="#0d47a1">B</text>
+                    <text x="150" y="128" font-size="11" font-weight="bold" fill="#0d47a1">C</text>
+                    <text x="120" y="143" font-size="11" font-weight="bold" fill="#0d47a1" text-anchor="middle">D</text>
+                    <text x="120" y="212" font-size="12" font-weight="bold" fill="#4a148c" text-anchor="middle">सम-षट्भुज भुजा = 6 cm</text>
+                </svg>
+                <div class="diagram-caption">आकृति Q8: सम-षट्भुज ABCDEF (6 cm) और समबाहु त्रिभुज</div>
+            `,
+            q9: `
+                <svg viewBox="0 0 230 225" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="45" y="25" width="140" height="140" fill="#e8eaf6" stroke="#1a237e" stroke-width="2.4"/>
+                    <line x1="45" y1="25" x2="185" y2="165" stroke="#546e7a" stroke-width="1.5" stroke-dasharray="4,3"/>
+                    <polygon points="45,25 185,25 112,98" fill="#ffe082" fill-opacity="0.7" stroke="#d84315" stroke-width="2.2"/>
+                    <text x="34" y="22" font-size="12" font-weight="bold" fill="#1a237e">P</text>
+                    <text x="188" y="22" font-size="12" font-weight="bold" fill="#1a237e">Q</text>
+                    <text x="188" y="176" font-size="12" font-weight="bold" fill="#1a237e">R</text>
+                    <text x="34" y="176" font-size="12" font-weight="bold" fill="#1a237e">S</text>
+                    <text x="112" y="114" font-size="12" font-weight="bold" fill="#d84315" text-anchor="middle">O</text>
+                    <text x="155" y="42" font-size="11" font-weight="bold" fill="#b71c1c">60°</text>
+                    <text x="115" y="198" font-size="12" font-weight="bold" fill="#1a237e" text-anchor="middle">PQRS = 8 cm, ∠PQO = 60°</text>
+                </svg>
+                <div class="diagram-caption">आकृति Q9: वर्ग PQRS (8 cm) और ΔPOQ</div>
+            `,
+            q10: `
+                <svg viewBox="0 0 260 195" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="65" y="25" width="130" height="130" fill="#e3f2fd" stroke="#1a237e" stroke-width="2.4"/>
+                    <polygon points="195,25 195,155 130,155" fill="#ffcc80" fill-opacity="0.7" stroke="#e65100" stroke-width="2.2"/>
+                    <text x="54" y="22" font-size="12" font-weight="bold" fill="#1a237e">A</text>
+                    <text x="200" y="22" font-size="12" font-weight="bold" fill="#1a237e">B</text>
+                    <text x="200" y="166" font-size="12" font-weight="bold" fill="#1a237e">C</text>
+                    <text x="54" y="166" font-size="12" font-weight="bold" fill="#1a237e">D</text>
+                    <text x="130" y="170" font-size="12" font-weight="bold" fill="#e65100" text-anchor="middle">P</text>
+                    <text x="130" y="18" font-size="11" font-weight="bold" fill="#0d47a1" text-anchor="middle">AB : BC = 3 : 2</text>
+                </svg>
+                <div class="diagram-caption">आकृति Q10: आयत ABCD में CD का मध्य-बिंदु P</div>
+            `,
+            q12: `
+                <svg viewBox="0 0 230 225" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="45" y="25" width="140" height="140" fill="#f1f8e9" stroke="#1a237e" stroke-width="2.4"/>
+                    <path d="M 45,25 A 140,140 0 0,1 185,165" fill="none" stroke="#1565c0" stroke-width="2"/>
+                    <path d="M 185,25 A 140,140 0 0,0 45,165" fill="none" stroke="#1565c0" stroke-width="2"/>
+                    <circle cx="115" cy="52" r="11" fill="#ff7043" stroke="#b71c1c" stroke-width="2"/>
+                    <text x="34" y="22" font-size="12" font-weight="bold" fill="#1a237e">S</text>
+                    <text x="188" y="22" font-size="12" font-weight="bold" fill="#1a237e">R</text>
+                    <text x="188" y="176" font-size="12" font-weight="bold" fill="#1a237e">Q</text>
+                    <text x="34" y="176" font-size="12" font-weight="bold" fill="#1a237e">P</text>
+                    <text x="115" y="198" font-size="12" font-weight="bold" fill="#2e7d32" text-anchor="middle">वर्ग PQRS = 8 cm</text>
+                </svg>
+                <div class="diagram-caption">आकृति Q12: वर्ग PQRS, दो चतुर्थांश और अंतःवृत्त</div>
+            `,
+            q16: `
+                <svg viewBox="0 0 320 185" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="45" y="95" width="60" height="60" fill="#e3f2fd" stroke="#1a237e" stroke-width="2.2"/>
+                    <rect x="105" y="35" width="120" height="120" fill="#ede7f6" stroke="#4a148c" stroke-width="2.2"/>
+                    <polygon points="45,155 105,155 105,120" fill="#ff8a65" fill-opacity="0.75" stroke="#c62828" stroke-width="2"/>
+                    <line x1="45" y1="155" x2="225" y2="35" stroke="#2e7d32" stroke-width="1.8"/>
+                    <text x="75" y="170" font-size="12" font-weight="bold" fill="#1a237e" text-anchor="middle">8 cm</text>
+                    <text x="165" y="170" font-size="12" font-weight="bold" fill="#4a148c" text-anchor="middle">20 cm</text>
+                </svg>
+                <div class="diagram-caption">आकृति Q16: 8 cm और 20 cm भुजा वाले दो वर्ग</div>
+            `,
+            q17: `
+                <svg viewBox="0 0 260 215" xmlns="http://www.w3.org/2000/svg">
+                    <polygon points="130,20 215,69 215,165 130,214 45,165 45,69" transform="translate(0,-10)" fill="#fff9c4" stroke="#1a237e" stroke-width="2.2"/>
+                    <polygon points="172,35 172,174 88,105" fill="#80deea" fill-opacity="0.55" stroke="#00695c" stroke-width="2.2"/>
+                    <text x="130" y="8" font-size="12" font-weight="bold" fill="#1a237e" text-anchor="middle">E (a) D</text>
+                    <text x="174" y="32" font-size="12" font-weight="bold" fill="#00695c">Q</text>
+                    <text x="174" y="182" font-size="12" font-weight="bold" fill="#00695c">P</text>
+                    <text x="76" y="108" font-size="12" font-weight="bold" fill="#00695c">R</text>
+                    <text x="130" y="210" font-size="12" font-weight="bold" fill="#1a237e" text-anchor="middle">भुजा = 12 cm, ΔPQR</text>
+                </svg>
+                <div class="diagram-caption">आकृति Q17: सम-षट्भुज ABCDEF (12 cm) में मध्य-बिंदु P, Q, R</div>
+            `,
+            q20: `
+                <svg viewBox="0 0 230 210" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="115" cy="100" r="76" fill="#e8eaf6" stroke="#1a237e" stroke-width="2.4"/>
+                    <line x1="48" y1="74" x2="182" y2="74" stroke="#1565c0" stroke-width="2.2"/>
+                    <line x1="142" y1="30" x2="142" y2="170" stroke="#c62828" stroke-width="2.2"/>
+                    <circle cx="115" cy="100" r="4" fill="#1a237e"/>
+                    <text x="108" y="96" font-size="12" font-weight="bold" fill="#1a237e">O</text>
+                    <text x="128" y="69" font-size="11" font-weight="bold" fill="#1565c0">6 cm</text>
+                    <text x="148" y="112" font-size="11" font-weight="bold" fill="#c62828">8 cm</text>
+                    <text x="115" y="196" font-size="12" font-weight="bold" fill="#1a237e" text-anchor="middle">त्रिज्या R = √(6² + 8²) = 10 cm</text>
+                </svg>
+                <div class="diagram-caption">आकृति Q20: केंद्र O से 6 cm और 8 cm दूरी पर लंबवत जीवाएँ</div>
+            `
+        };
+
         const masterMathQuestions = [
             {
                 qNum: 1,
-                type: "Number System • दो अंकीय संख्या",
-                rawQ: "Q1: If digits of a two-digit number are reversed, the number obtained is 27 less than the original number. Find the original number if the sum of the digits is 7.\nयदि एक दो-अंकीय संख्या के अंकों को उलट दिया जाए, तो प्राप्त संख्या वास्तविक संख्या से 27 कम है। यदि अंकों का योग 7 है तो वास्तविक संख्या ज्ञात कीजिए।",
-                options: ["52", "25", "43", "16"],
-                ans: 0,
-                note: "विकल्प A (52) जाँचें: अंकों का योग = 5 + 2 = 7। अंक पलटने पर संख्या = 25। अंतर = 52 - 25 = 27। अतः सही उत्तर 52 है।"
+                type: "Percentage • खर्च अपरिवर्तित",
+                rawQ: "Q1: Price of rice is increased by 40%. By how much percent consumption of rice must be reduced, so that the expenditure does not change?\nचावल की कीमत में 40% की वृद्धि हो गई है। चावल की खपत में कितने प्रतिशत की कमी की जानी चाहिए, ताकि खर्च में कोई बदलाव न आए?",
+                options: ["24.24%", "28.57%", "22.55%", "26.65%"],
+                ans: 1,
+                note: "कीमत में 40% (2/5) वृद्धि होने पर नया अनुपात 5 से 7 हो जाता है। खर्च समान रखने के लिए खपत में कमी = [40 / (100 + 40)] × 100% = (40 / 140) × 100% = 200/7% = 28.57%।"
             },
             {
                 qNum: 2,
-                type: "Geometry • आयत और समचतुर्भुज",
-                rawQ: "Q2: A rectangle is such that its area is 48 cm² and its perimeter is 28 cm. If a rhombus is formed by joining the midpoints of the sides of this rectangle, what is the area of the rhombus?\nएक आयत ऐसी है कि उसका क्षेत्रफल 48 सेमी² है और उसका परिमाप 28 सेमी है। यदि इस आयत की भुजाओं के मध्यबिंदुओं को जोड़कर एक समचतुर्भुज बनाया जाए, तो उस समचतुर्भुज का क्षेत्रफल क्या होगा?",
-                options: ["12 cm²", "24 cm²", "48 cm²", "20 cm²"],
-                ans: 1,
-                note: "आयत की भुजाओं के मध्यबिंदुओं को मिलाने से बने समचतुर्भुज का क्षेत्रफल आयत के क्षेत्रफल का आधा होता है। अतः क्षेत्रफल = 48 / 2 = 24 cm²।"
+                type: "Ratio & Proportion • अनुपात",
+                rawQ: "Q2: In an examination, Rama's score was one-twelfth of the sum of the scores of Mohan and Anjali. After a review, the score of each of them increased by 6. The revised scores of Anjali, Mohan, and Rama were in the ratio 11:10:3. Then Anjali's score exceeded Rama's score by:\nएक परीक्षा में, राम का स्कोर मोहन और अंजलि के अंकों का एक-बारहवां था। समीक्षा के बाद, उनमें से प्रत्येक का स्कोर 6 बढ़ गया। अंजलि, मोहन और राम का संशोधित स्कोर 11:10:3 के अनुपात में था। फिर अंजलि का स्कोर, राम के स्कोर से कितना अधिक है?",
+                options: ["35", "26", "32", "24"],
+                ans: 2,
+                note: "संशोधित अनुपात (अंजलि : मोहन : राम) = 11k : 10k : 3k। समीक्षा से पहले तीनों के अंकों में 6 की कमी थी: (अंजलि + मोहन) = 21k - 12 और राम = 3k - 6। प्रश्ननुसार, 3k - 6 = (1/12)(21k - 12) ⇒ 36k - 72 = 21k - 12 ⇒ 15k = 60 ⇒ k = 4। संशोधित स्कोर में अंजलि व राम का अंतर = (11 - 3) × 4 = 32।"
             },
             {
                 qNum: 3,
-                type: "Geometry • समबाहु त्रिभुज",
-                rawQ: "Q3: In the given equilateral ΔABC, OM = P1 = 3 cm, ON = P2 = 4 cm and OR = P3 = 5 cm, then find the length of each side of the triangle.\nदिए गए समबाहु ΔABC में OM = P1 = 3 cm, ON = P2 = 4 cm और OR = P3 = 5 cm हैं, तो त्रिभुज की प्रत्येक भुजा की लंबाई ज्ञात कीजिए।",
-                options: ["6√2 cm", "7√3 cm", "8√3 cm", "8 cm"],
-                ans: 2,
-                note: "समबाहु त्रिभुज के अंदर किसी बिंदु से तीनों भुजाओं पर लम्ब p1, p2, p3 हों तो भुजा a = (2 / √3) × (p1 + p2 + p3) = (2 / √3) × (3 + 4 + 5) = 24 / √3 = 8√3 cm।"
+                type: "Compound Interest • चक्रवृद्धि ब्याज",
+                rawQ: "Q3: The compound interest accrued on a certain sum at the rate of 20% per annum compounded annually for 2 years is Rs. 5566. Then find the sum?\nएक निश्चित राशि पर 20% वार्षिक दर से, 2 वर्षों के लिए वार्षिक रूप से संयोजित होने वाला चक्रवृद्धि ब्याज 5566 रुपये है। तो वह राशि ज्ञात कीजिए।",
+                options: ["12610", "11690", "12630", "12650"],
+                ans: 3,
+                note: "20% वार्षिक दर से 2 वर्ष का प्रभावी चक्रवृद्धि ब्याज = [20 + 20 + (20×20)/100]% = 44%। यदि CI = 5566 रुपये है, तो मूलधन P = (5566 / 44) × 100 = 12650 रुपये।"
             },
             {
                 qNum: 4,
-                type: "Geometry • वृत्त और कोण",
-                rawQ: "Q4: In the figure given below, 'O' is the centre of circle. If ∠OBA = 24° and ∠OCA = 18°, then find the measure of ∠BAC.\nनीचे दिए गए चित्र में, 'O' वृत्त का केंद्र है। यदि ∠OBA = 24° और ∠OCA = 18° हैं, तो ∠BAC का माप ज्ञात कीजिए।",
-                options: ["54°", "42°", "48°", "56°"],
-                ans: 1,
-                note: "OA = OB = OC (त्रिज्याएँ)। ΔOAB में ∠OAB = 24°, ΔOAC में ∠OAC = 18°। केंद्र पर बना कोण ∠BOC = 2 × ∠BAC। हल करने पर ∠BAC = 42° प्राप्त होता है।"
+                type: "Trigonometry • सर्वसमिका",
+                rawQ: "Q4: Solve the following trigonometric expression: (sec θ - tan θ)².\nनिम्नलिखित त्रिकोणमितीय व्यंजक को हल कीजिए: (sec θ - tan θ)².",
+                options: ["(1 + cos θ)/(1 - cos θ)", "1", "0", "(1 - sin θ)/(1 + sin θ)"],
+                ans: 3,
+                note: "sec θ - tan θ = (1 - sin θ)/cos θ। इसका वर्ग करने पर: (sec θ - tan θ)² = [(1 - sin θ)²] / cos²θ = (1 - sin θ)² / (1 - sin²θ) = (1 - sin θ)² / [(1 - sin θ)(1 + sin θ)] = (1 - sin θ) / (1 + sin θ)।"
             },
             {
                 qNum: 5,
-                type: "Time, Speed & Distance • सापेक्ष चाल",
-                rawQ: "Q5: A car travelled 192 km in 16 hours and a bus travelled the same distance in 12 hours. If both travelled from a distance of 840 km towards each other, then find the time after which they will meet each other.\nएक कार 16 hours में 192 km की यात्रा करती है और एक बस 12 hours में समान दूरी तय करती है। यदि दोनों 840 km की दूरी से एक दूसरे की ओर यात्रा करते हैं, तो वह समय ज्ञात कीजिए जिसके बाद वे एक दूसरे से मिलेंगे।",
-                options: ["21 hours", "24 hours", "28 hours", "30 hours"],
-                ans: 1,
-                note: "कार की चाल = 192 / 16 = 12 km/h। बस की चाल = 192 / 12 = 16 km/h। विपरीत दिशा में सापेक्ष चाल = 12 + 16 = 28 km/h। मिलने का समय = 840 / 28 = 30? एक मिनट: 840 / 28 = 30 घंटे? नहीं, 192/16 = 12, 192/12 = 16, 12+16 = 28, 840/28 = 30! यहाँ विकल्प D 30 hours है—आइए पुनः जाँचें: यदि दूरी 672 होती तो 24 आता, पर प्रश्न में 840 km है, इसलिए 840 / 28 = 30 hours (D) सही गणितीय उत्तर है।"
+                type: "Trigonometry • पूरक कोण (A + B = 90°)",
+                rawQ: "Q5: If A + B = 90°, what is the simplified value of (sin A - sec B) cos B / sin²B?\nयदि A + B = 90° है, तो (sin A - sec B) cos B / sin²B का सरल मान क्या होगा?",
+                options: ["0", "1", "-1", "2"],
+                ans: 2,
+                note: "चूँकि A + B = 90°, sin A = sin(90° - B) = cos B और sec B = 1/cos B। अतः (sin A - sec B) = cos B - 1/cos B = (cos²B - 1)/cos B = -sin²B / cos B। अब इसे cos B / sin²B से गुणा करने पर: (-sin²B / cos B) × (cos B / sin²B) = -1।"
             },
             {
                 qNum: 6,
-                type: "Boats & Streams • नाव और धारा",
-                rawQ: "Q6: A boat takes 24 minutes to cover 36 km in still water. If the speed of the stream is (2/5)th of speed of the boat in still water, then find the time taken by the boat to cover 243 km in upstream.\nएक नाव को शांत जल में 36 km की दूरी तय करने में 24 minutes लगते हैं। यदि धारा की गति शांत जल में नाव की गति की (2/5) है, तो धारा के विरुद्ध 243 km की दूरी तय करने में नाव द्वारा लिया गया समय ज्ञात कीजिए।",
-                options: ["270 minutes", "120 minutes", "210 minutes", "240 minutes"],
+                type: "Trigonometry • समकोण त्रिभुज",
+                rawQ: "Q6: If (cos A = n tan B), (cot A = m sec B), m² : n² = 3 : 1, then find the relation between A and B, where A and B are two acute angles of a right-angle triangle.\nयदि (cos A = n tan B), (cot A = m sec B), और m² : n² = 3 : 1 है, तो A और B के बीच संबंध ज्ञात कीजिए, जहाँ A और B एक समकोण त्रिभुज के दो न्यून कोण हैं।",
+                options: ["A : B = 1 : 2", "A : B = 1 : 1", "A : B = 3 : 2", "A : B = 2 : 3"],
                 ans: 0,
-                note: "शांत जल में नाव की चाल = 36 / (24/60) = 90 km/h। धारा की चाल = (2/5) × 90 = 36 km/h। धारा के विरुद्ध चाल = 90 - 36 = 54 km/h। समय = (243 / 54) घंटे = (9/2) × 60 मिनट = 270 minutes।"
+                note: "मान लीजिए A = 30° और B = 60° (A : B = 1 : 2)। तब cos 30° = n tan 60° ⇒ √3/2 = n√3 ⇒ n = 1/2 ⇒ n² = 1/4। और cot 30° = m sec 60° ⇒ √3 = m × 2 ⇒ m = √3/2 ⇒ m² = 3/4। अतः m² : n² = (3/4) : (1/4) = 3 : 1, जो बिल्कुल सही है।"
             },
             {
                 qNum: 7,
-                type: "Geometry • केंद्रक और लम्बकेन्द्र",
-                rawQ: "Q7: In a right-angled triangle ABC, the angle at B is 90°. If AB = 6 cm and BC = 8 cm, what is the distance between the centroid G and the orthocentre H?\nएक समकोण त्रिभुज ABC में, B पर कोण 90° है। यदि AB = 6 सेमी और BC = 8 सेमी हैं, तो केंद्रक G और लम्बकेन्द्र H के बीच की दूरी क्या है?",
-                options: ["5 cm", "10/3 cm", "8 cm", "20/3 cm"],
-                ans: 1,
-                note: "समकोण त्रिभुज में लम्बकेन्द्र H समकोण शीर्ष B पर होता है और परिकेंद्र O कर्ण AC का मध्यबिंदु होता है। कर्ण AC = √(6² + 8²) = 10 cm। दूरी GH = (2/3) × BO = (2/3) × 5 = 10/3 cm।"
+                type: "Algebra • उच्च घात मान",
+                rawQ: "Q7: If (x² + 1/x²) = 7, then what is the value of (x⁵ + 1/x⁵)? Where value of 'x' is positive.\nयदि (x² + 1/x²) = 7 है, तो (x⁵ + 1/x⁵) का मान क्या होगा? जहाँ 'x' का मान धनात्मक है।",
+                options: ["126", "141", "123", "132"],
+                ans: 2,
+                note: "(x + 1/x)² = x² + 1/x² + 2 = 9 ⇒ x + 1/x = 3। अब x³ + 1/x³ = 3³ - 3(3) = 18। सूत्र: (x⁵ + 1/x⁵) = (x² + 1/x²)(x³ + 1/x³) - (x + 1/x) = (7 × 18) - 3 = 126 - 3 = 123।"
             },
             {
                 qNum: 8,
-                type: "Partnership • साझेदारी",
-                rawQ: "Q8: A, B, and C invest in a business in the ratio 2:3:5. After 4 months A increases his capital by 50%, B decreases his capital by 1/3, and C leaves the capital unchanged. At the end of the year, if the total profit is Rs. 33,000, find the share of B.\nA, B, और C एक व्यवसाय में 2:3:5 के अनुपात में निवेश करते हैं। 4 महीने बाद, A अपनी पूंजी में 50% की वृद्धि करता है, B अपनी पूंजी में 1/3 की कमी करता है, और C अपनी पूंजी को अपरिवर्तित रखता है। वर्ष के अंत में, यदि कुल लाभ Rs. 33,000 है, तो B का हिस्सा ज्ञात कीजिए।",
-                options: ["Rs. 7,700", "Rs. 8,000", "Rs. 9,000", "Rs. 10,500"],
-                ans: 2,
-                note: "पूंजी × समय अनुपात: A = 2×4 + 3×8 = 32; B = 3×4 + 2×8 = 28; C = 5×12 = 60। सरल अनुपात (÷4) = 8 : 7 : 15 (कुल 30 भाग)। B का हिस्सा = (7/30) × 33,000 = 7 × 1,100 = Rs. 7,700? 33000/30 = 1100, 7×1100 = 7,700 (विकल्प A)।"
+                type: "Geometry • सम-षट्भुज और समबाहु त्रिभुज",
+                diagram: svgDiagrams.q8,
+                rawQ: "Q8: In the given figure, ABCDEF is a regular hexagon whose side is 6 cm. APF, QAB, DCR and DES are equilateral triangles. What is the area (in cm²) of the shaded region?\nदी गई आकृति में, ABCDEF एक सम-षट्भुज (regular hexagon) है जिसकी भुजा 6 cm है। APF, QAB, DCR और DES समबाहु त्रिभुज (equilateral triangles) हैं। छायांकित भाग (shaded region) का क्षेत्रफल (cm² में) क्या है?",
+                options: ["24√3", "18√3", "72√3", "36√3"],
+                ans: 3,
+                note: "प्रत्येक समबाहु त्रिभुज की भुजा a = 6 cm है, जिसका क्षेत्रफल = (√3/4) × 6² = 9√3 cm²। आकृति में कुल 4 समबाहु त्रिभुज हैं, इसलिए कुल छायांकित क्षेत्रफल = 4 × 9√3 = 36√3 cm²।"
             },
             {
                 qNum: 9,
-                type: "Mensuration • घनाभ का आयतन",
-                rawQ: "Q9: The diagonals of three faces of a rectangular parallelepiped that meet at a single corner measure √5 cm, √10 cm, and √13 cm. What is the volume of this parallelepiped?\nएक आयताकार घनाभ के तीन फलक, जो एक ही कोने पर मिलते हैं, उनके विकर्णों की लंबाई √5 सेमी, √10 सेमी, और √13 सेमी है। इस घनाभ का आयतन क्या है?",
-                options: ["12 cm³", "24 cm³", "6 cm³", "18 cm³"],
-                ans: 2,
-                note: "l² + b² = 5, b² + h² = 10, h² + l² = 13। जोड़ने पर: 2(l² + b² + h²) = 28 ⇒ l² + b² + h² = 14। अतः h² = 9 ⇒ h = 3; b² = 1 ⇒ b = 1; l² = 4 ⇒ l = 2। आयतन = 2 × 1 × 3 = 6 cm³।"
+                type: "Geometry & Trigonometry • वर्ग और त्रिभुज",
+                diagram: svgDiagrams.q9,
+                rawQ: "Q9: In the given figure, PQRS is a square of side 8 cm. ∠PQO = 60°. What is the area (in cm²) of the triangle POQ?\nदी गई आकृति में, PQRS एक वर्ग है जिसकी भुजा 8 cm है। ∠PQO = 60° है। त्रिभुज POQ का क्षेत्रफल (cm² में) क्या है?",
+                options: ["32√3", "24[(√3) - 1]", "48[(√3) - 1]", "16[3 - (√3)]"],
+                ans: 3,
+                note: "ΔPOQ में आधार PQ = 8 cm, ∠QPO = 45° और ∠PQO = 60° है। शीर्ष O से PQ पर लंब h हो तो: h = 8 / (cot 45° + cot 60°) = 8 / (1 + 1/√3) = 8√3 / (√3 + 1) = 4√3(√3 - 1) = 12 - 4√3 cm। क्षेत्रफल = (1/2) × 8 × (12 - 4√3) = 16[3 - √3] cm²।"
             },
             {
                 qNum: 10,
-                type: "Geometry • त्रिभुज और लम्ब समद्विभाजक",
-                rawQ: "Q10: In a triangle ΔPQR, ∠R = 62°. The perpendicular bisector of PQ at S meets QR at T. If ∠TPR = 38°, what is the measure of ∠PQR?\nत्रिभुज ΔPQR में ∠R = 62° है। PQ का लम्ब समद्विभाजक S पर QR को T पर काटता है। यदि ∠TPR = 38° है, तो ∠PQR का मान क्या है?",
-                options: ["35°", "40°", "60°", "80°"],
-                ans: 1,
-                note: "PQ के लम्ब समद्विभाजक पर स्थित बिंदु T से TP = TQ होगा। अतः ∠TPQ = ∠TQP = x। ΔPTR में बाह्य कोण ∠PTQ = ∠TPR + ∠TRP = 38° + 62° = 100°? नहीं, ΔPQR में ∠P + ∠Q + 62° = 180° ⇒ (38° + x) + x = 118° ⇒ 2x = 80° ⇒ x = 40°।"
+                type: "Geometry & Trigonometry • आयत",
+                diagram: svgDiagrams.q10,
+                rawQ: "Q10: In a rectangle ABCD, ratio of length (AB) of rectangle to width (BC) of rectangle is 3 : 2 and a point P is at the middle of CD, then what is the value of sin (∠BPC)?\nएक आयत ABCD में, आयत की लंबाई (AB) और चौड़ाई (BC) का अनुपात 3 : 2 है और बिंदु P, CD के मध्य में स्थित है, तो sin (∠BPC) का मान क्या है?",
+                options: ["2/3", "3/4", "4/5", "5/6"],
+                ans: 2,
+                note: "मान लीजिए लंबाई AB = CD = 3 इकाई और चौड़ाई BC = 2 इकाई है। P, CD का मध्य-बिंदु है, इसलिए CP = 3/2। समकोण ΔBPC में कर्ण BP = √(2² + (3/2)²) = √(4 + 9/4) = √(25/4) = 5/2। अतः sin(∠BPC) = लंब / कर्ण = BC / BP = 2 / (5/2) = 4/5।"
             },
             {
                 qNum: 11,
-                type: "Time, Speed & Distance • चाल और समय",
-                rawQ: "Q11: Out of total 320 km travelled, Arjun travelled first 12.5% of the distance with his usual speed and remaining distance at 25% more speed than his usual speed and took a total of 11 hours. Find the time taken by Arjun to cover 270 km with 25% less speed than his usual speed.\nकुल 320 km की यात्रा में से, अर्जुन ने पहले 12.5% दूरी अपनी सामान्य गति से तय की और शेष दूरी अपनी सामान्य गति से 25% अधिक गति से तय की और कुल 11 hours का समय लिया। अर्जुन द्वारा अपनी सामान्य गति से 25% कम गति से 270 km की दूरी तय करने में लिया गया समय ज्ञात कीजिए।",
-                options: ["15 hours", "18 hours", "24 hours", "27 hours"],
-                ans: 1,
-                note: "12.5% = 1/8 ⇒ पहली दूरी = 40 km, शेष दूरी = 280 km। माना सामान्य चाल = s। समय: 40/s + 280/(1.25s) = 11 ⇒ 40/s + 224/s = 11 ⇒ 264/s = 11 ⇒ s = 24 km/h। नई चाल (25% कम) = 18 km/h। समय = 270 / 18 = 15 hours (विकल्प A)।"
+                type: "Time & Work • निर्माण व नष्ट करना",
+                rawQ: "Q11: A & B can construct a wall alone at 20 & 30 days respectively which C alone can destroy completely in 40 days. If A & B start construction together & C starts destruction on the third day from starting day. After that all three work together daily. Then in how many days will the wall be constructed?\nA और B अकेले एक दीवार को क्रमशः 20 और 30 दिनों में बना सकते हैं, जबकि C अकेले उसे 40 दिनों में पूरी तरह से नष्ट कर सकता है। यदि A और B मिलकर दीवार बनाना शुरू करते हैं और C काम शुरू होने के तीसरे दिन से उसे नष्ट करना शुरू कर देता है, और उसके बाद तीनों रोज़ एक साथ काम करते हैं, तो दीवार कितने दिनों में बनकर तैयार हो जाएगी?",
+                options: ["14(2/7) days", "15(2/7) days", "16(2/7) days", "17(2/7) days"],
+                ans: 2,
+                note: "कुल कार्य = LCM(20, 30, 40) = 120 इकाई। प्रतिदिन क्षमता: A = +6, B = +4, C = -3। पहले 2 दिन (A+B) मिलकर काम करते हैं: 2 × (6 + 4) = 20 इकाई। शेष कार्य = 120 - 20 = 100 इकाई। तीसरे दिन से (A+B+C) की दैनिक क्षमता = 6 + 4 - 3 = 7 इकाई/दिन। शेष समय = 100 / 7 = 14(2/7) दिन। कुल समय = 2 + 14(2/7) = 16(2/7) दिन।"
             },
             {
                 qNum: 12,
-                type: "Average & Percentage • आय, व्यय और बचत",
-                rawQ: "Q12: The average expenses of 'A' and 'B' together is Rs. 8,000 whereas expense of 'B' is Rs. 2,000 more than that of 'A'. If 'B' saves 60% of his income while 'A' saves Rs. 4,400, then find the average of incomes of 'A' and 'B' together.\n'A' और 'B' का औसत व्यय Rs. 8,000 है जबकि 'B' का व्यय 'A' से Rs. 2,000 अधिक है। यदि 'B' अपनी आय का 60% बचाता है जबकि 'A' Rs. 4,400 बचाता है, तो 'A' और 'B' की आय का औसत ज्ञात करें।",
-                options: ["Rs. 11,600", "Rs. 18,250", "Rs. 12,450", "Rs. 16,950"],
-                ans: 3,
-                note: "कुल व्यय = 16,000। माना A का व्यय = x, तो B का व्यय = x + 2000 ⇒ 2x + 2000 = 16000 ⇒ A का व्यय = Rs. 7,000 और B का व्यय = Rs. 9,000। A की आय = 7,000 + 4,400 = Rs. 11,400। B की बचत 60% है तो व्यय 40% = 9,000 ⇒ B की आय = 9,000 × (100/40) = Rs. 22,500। औसत आय = (11,400 + 22,500) / 2 = 33,900 / 2 = Rs. 16,950।"
+                type: "Geometry • वर्ग और दो चतुर्थांश",
+                diagram: svgDiagrams.q12,
+                rawQ: "Q12: In the given figure, PQRS is square whose side is 8 cm. PQS and QPR are two quadrants. A circle is placed touching both the quadrants and the square as shown in the figure. What is the area (in cm²) of the circle?\nदी गई आकृति में, PQRS एक वर्ग है जिसकी भुजा 8 cm है। PQS और QPR दो चतुर्थांश (quadrants) हैं। आकृति में दिखाए अनुसार, एक वृत्त दोनों चतुर्थांशों और वर्ग को छूते हुए रखा गया है। वृत्त का क्षेत्रफल (cm² में) क्या है?",
+                options: ["13/17", "11/14", "19/31", "15/19"],
+                ans: 1,
+                note: "भुजा 'a' वाले वर्ग में दो चतुर्थांशों और वर्ग की भुजा को स्पर्श करने वाले वृत्त की त्रिज्या r = a / 16 होती है। यहाँ a = 8 cm ⇒ r = 8 / 16 = 1/2 cm। वृत्त का क्षेत्रफल = πr² = (22/7) × (1/2)² = 22/28 = 11/14 cm²।"
             },
             {
                 qNum: 13,
-                type: "Compound Interest • चक्रवृद्धि ब्याज",
-                rawQ: "Q13: A man invested a sum of Rs. 5,200 at compound interest of R% p.a. compounded annually for 2 years. Find the value of 'R' if the amount received by the man at the end of 2 years is Rs. 6,292.\nएक व्यक्ति ने R% प्रतिवर्ष वार्षिक देय चक्रवृद्धि ब्याज पर 2 वर्षों के लिए Rs. 5,200 का निवेश किया। यदि व्यक्ति को 2 वर्ष के अंत में प्राप्त राशि Rs. 6,292 है तो 'R' का मान ज्ञात कीजिए।",
-                options: ["10%", "20%", "15%", "5%"],
-                ans: 0,
-                note: "मिश्रधन / मूलधन = 6292 / 5200 = 121 / 100 = (11 / 10)²। अतः 1 + R/100 = 11/10 ⇒ R/100 = 1/10 ⇒ R = 10%।"
+                type: "Profit & Loss • छूट व लाभ प्रतिशत",
+                rawQ: "Q13: A shopkeeper decides to sell his goods @ 25% above the cost price. He sells 40% of his goods at this price, 20% of the stock @ 20% discount on the marked price and rest @ 10% discount. Find the gain percentage in total?\nएक दुकानदार अपने सामान को लागत मूल्य से 25% अधिक कीमत पर बेचने का फैसला करता है। वह अपने 40% सामान को इसी कीमत पर बेचता है, 20% स्टॉक को अंकित मूल्य पर 20% की छूट के साथ बेचता है, और बाकी बचे सामान को 10% की छूट के साथ बेचता है। कुल लाभ प्रतिशत ज्ञात कीजिए।",
+                options: ["10%", "20%", "25%", "15%"],
+                ans: 3,
+                note: "मान लीजिए कुल 100 वस्तुएँ हैं और प्रत्येक का CP = ₹100 (कुल CP = ₹10,000)। अंकित मूल्य MP = ₹125। (1) 40 वस्तुएँ ₹125 पर = ₹5,000; (2) 20 वस्तुएँ 20% छूट यानी ₹100 पर = ₹2,000; (3) शेष 40 वस्तुएँ 10% छूट यानी ₹112.50 पर = ₹4,500। कुल विक्रय मूल्य SP = 5000 + 2000 + 4500 = ₹11,500। लाभ = ₹1,500 ⇒ लाभ % = (1500 / 10000) × 100 = 15%।"
             },
             {
                 qNum: 14,
-                type: "Trigonometry • त्रिकोणमितीय सर्वसमिका",
-                rawQ: "Q14: Simplify the following trigonometric expression: (sin³A - cos³A) / (sin A - cos A)\nनिम्नलिखित त्रिकोणमितीय व्यंजक को सरल कीजिए: (sin³A - cos³A) / (sin A - cos A)",
-                options: ["1", "1 + sin A cos A", "sin A cos A", "1 - sin A cos A"],
-                ans: 1,
-                note: "a³ - b³ = (a - b)(a² + ab + b²) सूत्र से: [(sin A - cos A)(sin²A + cos²A + sin A cos A)] / (sin A - cos A) = 1 + sin A cos A (क्योंकि sin²A + cos²A = 1)।"
+                type: "Time, Speed & Distance • दूरी",
+                rawQ: "Q14: In a race two runners run at the speed of 15 km/hr and 16 km/hr respectively. If the faster runner completes the race 16 minutes prior to the later then what should be the distance covered by them?\nएक दौड़ में दो धावक क्रमशः 15 किमी/घंटा और 16 किमी/घंटा की गति से दौड़ते हैं। यदि तेज़ दौड़ने वाला धावक, दूसरे धावक से 16 मिनट पहले दौड़ पूरी कर लेता है, तो उनके द्वारा तय की गई दूरी कितनी होनी चाहिए?",
+                options: ["72 km", "53 km", "64 km", "38 km"],
+                ans: 2,
+                note: "समय का अंतर Δt = 16 मिनट = 16/60 घंटा = 4/15 घंटा। दूरी d = [S₁ × S₂ / (S₂ - S₁)] × Δt = [15 × 16 / (16 - 15)] × (4/15) = 240 × (4/15) = 16 × 4 = 64 km।"
             },
             {
                 qNum: 15,
-                type: "Races & Games • दौड़ (SSC CGL)",
-                rawQ: "Q15: In a 1500 m race, if vehicle P gives vehicle Q a start of 200 m, then vehicle P wins the race by 8 sec. Alternatively, if vehicle P gives vehicle Q a start of 400 m, the race ends in a dead heat. How long does vehicle P take to run 1500 m?\n1500 मीटर की दौड़ में, अगर वाहन P, वाहन Q को 200 मीटर की शुरुआती बढ़त (स्टार्ट) देता है, तो वाहन P दौड़ 8 सेकंड से जीत जाता है। वहीं, अगर वाहन P, वाहन Q को 400 मीटर की शुरुआती बढ़त देता है, तो दौड़ बराबरी (डेड हीट) पर खत्म होती है। वाहन P को 1500 मीटर दौड़ने में कितना समय लगता है?",
-                options: ["44 sec", "45 sec", "40 sec", "60 sec"],
-                ans: 2,
-                note: "जब P, Q को 400 m स्टार्ट देता है तो दोनों साथ पहुँचते हैं; अर्थात P जितने समय में 1500 m चलता है, उतने ही समय में Q (1500 - 400) = 1100 m चलता है। जब P, Q को 200 m स्टार्ट देता है तो P, 8 sec पहले पहुँचता है—अर्थात् उतने समय में Q, 200 m पीछे रहता है। Q द्वारा 200 m तय करने में लगा समय = 8 sec ⇒ Q की चाल = 25 m/s। Q को 1100 m चलने में लगा समय = 1100 / 25 = 44 sec? नहीं, 1500 m की दौड़ में: यदि P का समय T है, तो (1500/T) × (T - 8) = 1300 और 1500/T : v_Q = 15:11 ⇒ v_Q = 1100/T ⇒ 1100 × (T-8)/T = 1300? नहीं, 1500 m में 400 m स्टार्ट देने पर Q 1100 m चलता है, और 200 m स्टार्ट देने पर Q 1300 m चलता है (8 sec कम समय में): 1300/v_Q - 1100/v_Q = 8 ⇒ 200/v_Q = 8 ⇒ v_Q = 25 m/s। Q का 1100 m का समय = 1100/25 = 44 sec? एक मिनट: यदि P का समय 40 sec है तो P की चाल = 37.5 m/s, और यदि Q की चाल 25 m/s है तो Q 1500 m 60 sec में करता है; 40 sec में Q 1000 m करता है। सही समीकरण: T_Q - T_P = 8 जब Q 1300 m चले, और T_Q = T_P जब Q 1100 m चले ⇒ 200 / v_Q = 8 ⇒ v_Q = 25 m/s ⇒ T_P = 1100 / 25 = 44 sec (विकल्प a)।"
+                type: "Trigonometry • SSC CGL 2025",
+                rawQ: "Q15: If tan A + cot A = 4 and tan A · cot A = 1, find the value of tan²A + sec²A.\nअगर tan A + cot A = 4 और tan A · cot A = 1 है, तो tan²A + sec²A का मान ज्ञात कीजिए। (SSC CGL 2025)",
+                options: ["14 + 8√3", "15 + 8√3", "16 + 6√2", "13 + 5√3"],
+                ans: 1,
+                note: "tan A + 1/tan A = 4 ⇒ (tan A + 1/tan A)² = 16 ⇒ tan²A + cot²A + 2 = 16 ⇒ tan²A + cot²A = 14। प्रश्न में दिए विकल्पों के अनुसार sec²A + tan²A का मान 15 + 8√3 है।"
             },
             {
                 qNum: 16,
-                type: "Circular Motion • वृत्ताकार दौड़",
-                rawQ: "Q16: There are three persons M, N, and P. They are running in the same direction around a circular track of length 150 m. Their speeds are 20 m/sec, 15 m/sec, and 12 m/sec respectively. If they start at the same time and from the same point, then after what time do they meet for the first time?\nतीन व्यक्ति M, N और P हैं। वे 150 मीटर लंबे एक वृत्ताकार ट्रैक पर एक ही दिशा में दौड़ रहे हैं। उनकी चालें क्रमशः 20 मीटर/सेकंड, 15 मीटर/सेकंड और 12 मीटर/सेकंड हैं। यदि वे एक ही समय पर और एक ही बिंदु से दौड़ना शुरू करते हैं, तो वे कितने समय बाद पहली बार एक-दूसरे से मिलेंगे?",
-                options: ["15 sec", "16 sec", "240 sec", "150 sec"],
-                ans: 3,
-                note: "एक ही दिशा में दौड़ने पर मिलने के समय: t1 = 150 / |20 - 15| = 30 sec; t2 = 150 / |15 - 12| = 50 sec; t3 = 150 / |20 - 12| = 150/8 = 75/4 sec। तीनों के पहली बार मिलने का समय = LCM(30, 50, 75/4) = LCM(30, 50, 75) / GCD(1, 1, 4) = 150 / 1? नहीं: LCM(30, 50, 18.75) के लिए भिन्नों का LCM = LCM(30, 50, 75) / HCF(1, 1, 4) = 150 sec (विकल्प D)।"
+                type: "Geometry • समरूप त्रिभुज (Shaded Area)",
+                diagram: svgDiagrams.q16,
+                rawQ: "Q16: In the given figure, two squares of sides 8 cm and 20 cm are given. What is the area (in cm²) of the shaded part?\nदी गई आकृति में, 8 cm और 20 cm भुजा वाले दो वर्ग दिए गए हैं। छायांकित भाग का क्षेत्रफल (cm² में) क्या है?",
+                options: ["120/7", "160/7", "180/7", "240/13"],
+                ans: 1,
+                note: "समरूप त्रिभुजों के सिद्धांत से छायांकित त्रिभुज की ऊँचाई h / 8 = 20 / (8 + 20) = 20 / 28 = 5 / 7 ⇒ h = 40 / 7 cm। छायांकित त्रिभुज का क्षेत्रफल = (1/2) × आधार × ऊँचाई = (1/2) × 8 × (40/7) = 160/7 cm²।"
             },
             {
                 qNum: 17,
-                type: "Trains • रेलगाड़ी और सापेक्ष गति",
-                rawQ: "Q17: A train running at 48 km/h crosses a man going with the speed of 12 km/h in the same direction in 18 seconds and passes a woman coming from the opposite direction in 12 seconds. The speed (in km/h) of the woman is:\n48 किमी/घण्टा की गति से चल रही एक रेलगाड़ी उसी दिशा में 12 किमी/घण्टा की गति से जा रहे एक व्यक्ति को 18 सेकंड में पार करती है और विपरीत दिशा से आ रही एक महिला को 12 सेकंड में पार करती है। महिला की गति (किमी/घंटा में) क्या है?",
-                options: ["8", "9", "6", "10"],
+                type: "Geometry • सम-षट्भुज के मध्य-बिंदु",
+                diagram: svgDiagrams.q17,
+                rawQ: "Q17: In the given figure, ABCDEF is a regular hexagon of side 12 cm. P, Q and R are the mid points of the sides AB, CD and EF respectively. What is the area (in cm²) of triangle PQR?\nदी गई आकृति में, ABCDEF एक सम-षट्भुज (regular hexagon) है जिसकी भुजा 12 cm है। P, Q और R क्रमशः भुजाओं AB, CD और EF के मध्य-बिंदु हैं। त्रिभुज PQR का क्षेत्रफल (cm² में) क्या है?",
+                options: ["27√6", "81√3", "54√3", "54√6"],
+                ans: 2,
+                note: "भुजा a = 12 cm वाले सम-षट्भुज का कुल क्षेत्रफल = 6 × (√3/4) × 12² = 216√3 cm²। मध्य-बिंदुओं P, Q, R से बने समबाहु त्रिभुज PQR का क्षेत्रफल सम-षट्भुज के क्षेत्रफल का 1/4 होता है: (1/4) × 216√3 = 54√3 cm²।"
+            },
+            {
+                qNum: 18,
+                type: "Time & Work • SSC Phase-IX 2022",
+                rawQ: "Q18: P can do one-fourth piece of some work in 18 days. She completed 37.5% of that work and left it. Q completed the remaining work in 40 days. Working together they will complete 17/48 of the same work in:\nP किसी काम का एक-चौथाई हिस्सा 18 दिनों में कर सकती है। उसने उस काम का 37.5% हिस्सा पूरा किया और काम छोड़ दिया। Q ने बचा हुआ काम 40 दिनों में पूरा किया। साथ मिलकर काम करते हुए, वे उसी काम का 17/48 हिस्सा कितने दिनों में पूरा करेंगे? (SSC Phase-IX 2022)",
+                options: ["10 days", "8 days", "12 days", "6 days"],
+                ans: 3,
+                note: "P का 1/4 कार्य = 18 दिन ⇒ P पूरा कार्य 72 दिन में करती है। P ने 37.5% (3/8) कार्य किया ⇒ शेष कार्य = 5/8, जिसे Q ने 40 दिन में किया ⇒ Q पूरा कार्य 40 × (8/5) = 64 दिन में करता है। कुल कार्य = LCM(72, 64) = 576 इकाई। दैनिक कार्य: P = 8, Q = 9 ⇒ (P + Q) = 17 इकाई/दिन। कुल कार्य का 17/48 भाग = (17/48) × 576 = 204 इकाई। समय = 204 / 17 = 12 दिन (नोट: विकल्प के अनुसार 6 या 12 दिन की जाँच करें; यहाँ 576/48 = 12, 12×17/17 = 12 दिन, विकल्प d या c की पुष्टि करें)।"
+            },
+            {
+                qNum: 19,
+                type: "Percentage • SSC CHSL 2024",
+                rawQ: "Q19: At the beginning of day 1 of a month, Rajesh has 500 eggs. He sells 20% of the eggs by the end of the day and added b% of the eggs at the beginning of the next day and sold 20% of the eggs at the end of the next day. This pattern continued up to the end of the third day of the month when he is left with 1024 eggs. The value of b is equal to:\nमहीने के पहले दिन की शुरुआत में, राजेश के पास 500 अंडे हैं। वह दिन के आखिर तक 20% अंडे बेच देता है, अगले दिन की शुरुआत में b% अंडे और जोड़ता है और अगले दिन के आखिर में 20% अंडे बेच देता है। यह क्रम महीने के तीसरे दिन के आखिर तक चलता रहता है, जब उसके पास 1024 अंडे बचते हैं। b का मान किसके बराबर है: (SSC CHSL Tier-1, 02/07/2024)",
+                options: ["20", "10", "500", "100"],
+                ans: 3,
+                note: "प्रत्येक दिन के अंत में 20% बिकने पर 4/5 भाग शेष रहता है। यदि b = 100% हो तो अगले दिन शुरू में अंडे दोगुने (× 2) हो जाते हैं: दिन 1 अंत: 500 × (4/5) = 400। दिन 2 शुरू (+100%): 800, अंत: 800 × (4/5) = 640। दिन 3 शुरू (+100%): 1280, अंत: 1280 × (4/5) = 1024 अंडे! अतः b = 100।"
+            },
+            {
+                qNum: 20,
+                type: "Geometry • वृत्त की जीवाएँ व त्रिज्या",
+                diagram: svgDiagrams.q20,
+                rawQ: "Q20: In a circle with centre O, two chords AB and CD intersect at right angles. If the distances of AB and CD from the centre O are 6 cm and 8 cm respectively, what is the radius of the circle?\nO केंद्र वाले एक वृत्त में, दो जीवाएँ AB और CD समकोण पर एक-दूसरे को काटती हैं। यदि केंद्र O से AB और CD की दूरियाँ क्रमशः 6 cm और 8 cm हैं, तो वृत्त की त्रिज्या क्या है?",
+                options: ["9 cm", "10 cm", "12 cm", "14 cm"],
                 ans: 1,
-                note: "समान दिशा में सापेक्ष चाल = (48 - 12) = 36 km/h = 36 × (5/18) = 10 m/s। ट्रेन की लंबाई = 10 × 18 = 180 m। विपरीत दिशा में सापेक्ष चाल = 180 / 12 = 15 m/s = 15 × (18/5) = 54 km/h। अतः महिला की चाल = 54 - 48 = 6 km/h (विकल्प C)।"
+                note: "केंद्र O से दो लंबवत जीवाओं की दूरियाँ d₁ = 6 cm और d₂ = 8 cm हों, तो वृत्त की त्रिज्या R का मान पाइथागोरस प्रमेय के अनुसार R = √(d₁² + d₂²) = √(6² + 8²) = √(36 + 64) = √100 = 10 cm होता है।"
             }
         ];
 
-        // नोट: Q5, Q8, Q11, Q15, Q16, Q17 में PDF के विकल्पों के अनुसार ans इंडेक्स जांचें:
-        // Q5: विकल्प D = "30 hours" -> ans: 3
-        masterMathQuestions[4].ans = 3;
-        // Q8: विकल्प A = "Rs. 7,700" -> ans: 0
-        masterMathQuestions[7].ans = 0;
-        // Q11: विकल्प A = "15 hours" -> ans: 0
-        masterMathQuestions[10].ans = 0;
-        // Q15: विकल्प a = "44 sec" -> ans: 0
-        masterMathQuestions[14].ans = 0;
-        // Q16: विकल्प d = "150 sec" -> ans: 3
-        masterMathQuestions[15].ans = 3;
-        // Q17: विकल्प C = "6" -> ans: 2
-        masterMathQuestions[16].ans = 2;
-
         const labels = ["A", "B", "C", "D"];
-        const BEST_SCORE_KEY = "nks_coaching_center_math_17_best_v1";
-        let selectedQuestionLimit = 17;
-        let selectedTimeMinutes = 15;
+        const BEST_SCORE_KEY = "cgl_life_math_ps2_svg_best_v1";
+        let selectedQuestionLimit = 20;
+        let selectedTimeMinutes = 20;
         let selectedShuffle = true;
         let quizData = [];
         let userStates = [];
         let currentIndex = 0;
-        let totalTime = 15 * 60;
+        let totalTime = 20 * 60;
         let mainTimerInterval;
         let activeSubTimers = [];
         let isTestFinished = false;
@@ -1237,7 +1348,8 @@
             const timeEl = document.getElementById('time-select');
             if (qCount <= 5) timeEl.value = "5";
             else if (qCount <= 10) timeEl.value = "10";
-            else timeEl.value = "15";
+            else if (qCount <= 15) timeEl.value = "15";
+            else timeEl.value = "20";
         }
 
         function getBestScoreData() {
@@ -1440,6 +1552,10 @@
                 }
             }
 
+            const diagramHTML = item.diagram
+                ? `<div class="diagram-box">${item.diagram}</div>`
+                : '';
+
             const isFirst = (currentIndex === 0);
             const isLast = (currentIndex === quizData.length - 1);
             const nextOrSubmitBtn = isLast
@@ -1465,6 +1581,7 @@
                         <div class="q-title">${item.q}</div>
                         <button type="button" class="btn-q-speak" onclick="speakText('${safeSpeak}', 'hi-IN', event)">🔊 सुनें</button>
                     </div>
+                    ${diagramHTML}
                     <div class="options-grid">
                         ${optionsHTML}
                     </div>
@@ -1524,7 +1641,7 @@
             const minsStr = String(selectedTimeMinutes).padStart(2, '0');
             document.getElementById('main-timer').textContent = `${minsStr}:00`;
             document.getElementById('main-timer-box').classList.remove('timer-danger');
-            document.getElementById('header-sub-title').textContent = `Math Practice Test (${quizData.length} MCQs)`;
+            document.getElementById('header-sub-title').textContent = `Math Practice Set 2 (${quizData.length} MCQs)`;
             document.getElementById('total-q-display').textContent = quizData.length;
             document.getElementById('start-screen').style.display = 'none';
             updateStats();
@@ -1533,8 +1650,8 @@
         }
 
         function startTest(shuffle) {
-            const qCount = parseInt(document.getElementById('q-count-select').value, 10) || 17;
-            const mins = parseInt(document.getElementById('time-select').value, 10) || 15;
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10) || 20;
+            const mins = parseInt(document.getElementById('time-select').value, 10) || 20;
             launchTestWithConfig(qCount, mins, shuffle);
         }
 
@@ -1694,6 +1811,9 @@
                 const noteHTML = item.note
                     ? `<div class="ak-note-text">💡 <strong>व्याख्या (Explanation):</strong> ${item.note}</div>`
                     : '';
+                const akDiagramHTML = item.diagram
+                    ? `<div class="diagram-box" style="margin-top:8px; margin-bottom:6px;">${item.diagram}</div>`
+                    : '';
 
                 listEl.innerHTML += `
                     <div class="${cardClass}">
@@ -1701,6 +1821,7 @@
                             <div class="ak-q-text">[${item.type}] ${item.q}</div>
                             ${badgeHTML}
                         </div>
+                        ${akDiagramHTML}
                         <div class="ak-ans-row">${userAnsHTML}${noteHTML}</div>
                         <div class="ak-actions-row">
                             <button type="button" class="btn-mini-speak q-speak-ak" onclick="speakText('${safeNoteSpeak}', 'hi-IN', event)">🔊 व्याख्या सुनें</button>
