@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NKS Galaxy - GK Practice Set 12 (Q.26–50) & Revision</title>
+    <title>NKS Galaxy - Practice Set 12 (25 MCQs • Randomized Anti-Cheat)</title>
     <style>
         :root {
             --primary: #1a237e;
@@ -206,7 +206,18 @@
         .start-card h2 {
             color: var(--primary);
             margin-bottom: 6px;
-            font-size: 1.16rem;
+            font-size: 1.18rem;
+        }
+        .anti-cheat-pill {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1.5px solid #81c784;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            margin: 6px 0;
         }
         .best-record-banner {
             background: #fff8e1;
@@ -218,7 +229,7 @@
             font-size: 0.88rem;
             margin: 8px 0;
         }
-        /* Revision Button & Full Revision Modal */
+        /* Revision Button & Modal */
         .btn-open-revision {
             width: 100%;
             background: linear-gradient(135deg, #00695c, #00897b);
@@ -226,7 +237,7 @@
             border: 2px solid #a7ffeb;
             padding: 11px 16px;
             border-radius: 12px;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 800;
             cursor: pointer;
             margin: 8px 0;
@@ -326,7 +337,7 @@
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 9px;
             background: #f5f9f8;
         }
         .rev-card {
@@ -334,83 +345,37 @@
             border: 1px solid #cfd8dc;
             border-left: 5px solid #00695c;
             border-radius: 10px;
-            padding: 12px 14px;
+            padding: 11px 14px;
             display: flex;
             flex-direction: column;
-            gap: 6px;
-        }
-        .rev-top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
+            gap: 5px;
         }
         .rev-num {
             font-size: 0.78rem;
             font-weight: 800;
             color: #00695c;
-            margin-bottom: 2px;
         }
         .rev-question {
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             font-weight: 800;
             color: #1a237e;
-            line-height: 1.4;
         }
         .rev-answer {
             font-size: 0.94rem;
             font-weight: 800;
             color: #2e7d32;
-            background: #e8f5e9;
-            padding: 5px 10px;
-            border-radius: 6px;
-            display: inline-block;
-            width: fit-content;
         }
-        .rev-answer.hidden-ans {
+        .rev-answer.hidden-meaning {
             background: #eceff1;
             color: #eceff1;
+            border-radius: 5px;
+            padding: 1px 6px;
             user-select: none;
         }
-        .rev-exp {
-            font-size: 0.86rem;
+        .rev-note {
+            font-size: 0.84rem;
             color: #37474f;
             line-height: 1.45;
-            background: #f8fafc;
-            padding: 7px 10px;
-            border-radius: 6px;
-            border-left: 3px solid #3949ab;
-        }
-        .rev-actions {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-top: 2px;
-        }
-        .btn-rev-speak {
-            background: #e8eaf6;
-            color: #1a237e;
-            border: 1.5px solid #3949ab;
-            border-radius: 16px;
-            padding: 4px 10px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .btn-rev-speak:hover {
-            background: #1a237e;
-            color: white;
-        }
-        .btn-rev-peek {
-            background: #fff8e1;
-            color: #e65100;
-            border: 1.5px solid #ffb300;
-            border-radius: 16px;
-            padding: 4px 10px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            cursor: pointer;
         }
         .revision-modal-footer {
             padding: 11px 18px;
@@ -422,7 +387,7 @@
             gap: 10px;
             flex-wrap: wrap;
         }
-        /* Custom Test Setup Box */
+        /* Setup Box */
         .setup-box {
             background: #f5f7ff;
             border: 2px solid #c5cae9;
@@ -481,7 +446,7 @@
             color: white;
             border: none;
             padding: 12px 20px;
-            font-size: 1.01rem;
+            font-size: 1rem;
             font-weight: 800;
             border-radius: 30px;
             cursor: pointer;
@@ -496,7 +461,7 @@
             color: white;
             border: none;
             padding: 12px 24px;
-            font-size: 1.01rem;
+            font-size: 1rem;
             font-weight: bold;
             border-radius: 30px;
             cursor: pointer;
@@ -534,7 +499,15 @@
             margin-bottom: 12px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.06);
             font-weight: bold;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
+        }
+        .session-code-badge {
+            background: #e8eaf6;
+            color: #1a237e;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            border: 1px solid #9fa8da;
         }
         .question-palette {
             display: flex;
@@ -647,7 +620,7 @@
             font-size: 1.12rem;
             font-weight: 700;
             color: #111;
-            line-height: 1.48;
+            line-height: 1.5;
         }
         .btn-q-speak {
             background: #e8eaf6;
@@ -682,13 +655,14 @@
             border-radius: 10px;
             padding: 12px 14px;
             text-align: left;
-            font-size: 1rem;
+            font-size: 0.98rem;
             cursor: pointer;
             transition: background-color 0.2s, border-color 0.2s, color 0.2s;
             display: flex;
             align-items: center;
             gap: 10px;
             font-weight: 700;
+            line-height: 1.35;
         }
         .option-btn:hover:not(:disabled) {
             background: #e3f2fd;
@@ -726,7 +700,7 @@
             text-align: left;
             font-weight: 600;
             color: #e65100;
-            font-size: 0.93rem;
+            font-size: 0.92rem;
             line-height: 1.5;
             display: flex;
             flex-direction: column;
@@ -830,7 +804,7 @@
             .nav-controls { gap: 6px; }
             .nav-btn { padding: 10px 6px; font-size: 0.78rem; gap: 3px; }
         }
-        /* Full-Screen Result & Answer Key View */
+        /* Result & Answer Key View */
         #result-modal {
             position: fixed;
             inset: 0;
@@ -873,7 +847,7 @@
             background: rgba(255,255,255,0.12);
             color: white;
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             cursor: pointer;
             transition: 0.2s;
         }
@@ -889,7 +863,7 @@
             padding: 10px 14px;
             border-radius: 10px;
             font-weight: 800;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
         }
         .btn-home-small {
@@ -899,7 +873,7 @@
             padding: 10px 14px;
             border-radius: 10px;
             font-weight: 800;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
         }
         .result-page-body {
@@ -958,7 +932,7 @@
             border-radius: 10px;
             margin: 14px 0;
             font-weight: bold;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
         }
         .best-score-box {
             background: #e8f5e9;
@@ -985,7 +959,7 @@
             border-top: 6px solid #2e7d32;
         }
         .ak-header-title {
-            font-size: 1.15rem;
+            font-size: 1.12rem;
             font-weight: 800;
             color: var(--primary);
             margin-bottom: 12px;
@@ -1037,7 +1011,7 @@
         }
         .ak-q-text {
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.98rem;
             color: #111;
         }
         .ak-badge {
@@ -1095,16 +1069,16 @@
     <div id="revision-modal">
         <div class="revision-modal-card">
             <div class="revision-modal-header">
-                <h3>📚 Practice Set 12 (Q.26–50) — Revision & व्याख्या</h3>
+                <h3>📚 Practice Set 12 — संपूर्ण Revision (25 प्रश्न व व्याख्या)</h3>
                 <button type="button" class="btn-close-rev" onclick="closeRevisionModal()">✖ बंद करें</button>
             </div>
             <div class="revision-toolbar">
-                <input type="text" id="rev-search" class="rev-search-input" placeholder="🔍 प्रश्न, उत्तर या टॉपिक खोजें..." oninput="renderRevisionList()">
+                <input type="text" id="rev-search" class="rev-search-input" placeholder="🔍 प्रश्न या विषय खोजें..." oninput="renderRevisionList()">
                 <button type="button" id="rev-hide-btn" class="rev-toggle-btn" onclick="toggleHideAnswers()">🙈 उत्तर छुपाएँ / दिखाएँ</button>
             </div>
             <div class="revision-modal-body" id="revision-list-container"></div>
             <div class="revision-modal-footer">
-                <span id="rev-count-label" style="font-size: 0.85rem; font-weight: 700; color: #004d40;">कुल 25 प्रश्न (Q.26–50)</span>
+                <span id="rev-count-label" style="font-size: 0.85rem; font-weight: 700; color: #004d40;">कुल 25 प्रश्न</span>
                 <button type="button" class="btn-start" style="padding: 9px 18px; font-size: 0.92rem;" onclick="closeRevisionModal(); startCustomTest();">✅ Revision पूरा, टेस्ट शुरू करें</button>
             </div>
         </div>
@@ -1114,13 +1088,11 @@
     <div id="start-screen">
         <div class="start-card">
             <div class="start-coaching-badge">🌌 NKS Galaxy</div>
-            <h2>📘 GK Practice Set 12 (प्रश्न 26 से 50) — Online Test</h2>
-            <p style="font-size: 0.9rem; color: #333;">इतिहास, संस्कृति, भक्ति-सूफी आंदोलन व समाजशास्त्र के <strong>25 महत्वपूर्ण प्रश्न</strong> (व्याख्या सहित)</p>
-
+            <h2>📘 Practice Set 12 — GK & Current Affairs (25 MCQs)</h2>
+            <div class="anti-cheat-pill">🛡️ Anti-Cheat Mode: हर बार नए क्रम में प्रश्न और बदले हुए विकल्प (A/B/C/D)</div>
             <button type="button" class="btn-open-revision" onclick="openRevisionModal()">
-                📚 टेस्ट से पहले Practice Set 12 (Q.26–50) का Revision करें
+                📚 टेस्ट शुरू करने से पहले Practice Set 12 के सभी 25 प्रश्नों का Revision करें
             </button>
-
             <div id="start-best-record" class="best-record-banner" style="display: none;"></div>
 
             <div class="setup-box">
@@ -1129,32 +1101,30 @@
                     <div class="setup-field">
                         <label for="q-count-select">📝 प्रश्नों की संख्या:</label>
                         <select id="q-count-select" class="setup-select" onchange="syncRecommendedTime()">
-                            <option value="10">10 प्रश्न</option>
-                            <option value="15">15 प्रश्न</option>
-                            <option value="20">20 प्रश्न</option>
-                            <option value="25" selected>25 प्रश्न (सभी Q.26–50)</option>
+                            <option value="25" selected>25 प्रश्न (पूरा Practice Set 12)</option>
+                            <option value="15">15 प्रश्न (Random)</option>
+                            <option value="10">10 प्रश्न (Quick Practice)</option>
                         </select>
                     </div>
                     <div class="setup-field">
-                        <label for="time-select">⏱️ Timer चुनें (2 से 10 मिनट):</label>
+                        <label for="time-select">⏱️ Timer चुनें:</label>
                         <select id="time-select" class="setup-select">
-                            <option value="2">2 मिनट (02:00)</option>
-                            <option value="4">4 मिनट (04:00)</option>
+                            <option value="10" selected>10 मिनट (10:00)</option>
+                            <option value="8">8 मिनट (08:00)</option>
                             <option value="6">6 मिनट (06:00)</option>
-                            <option value="8" selected>8 मिनट (08:00)</option>
-                            <option value="10">10 मिनट (10:00)</option>
+                            <option value="4">4 मिनट (04:00)</option>
+                            <option value="2">2 मिनट (02:00)</option>
                         </select>
                     </div>
                 </div>
                 <div class="start-actions">
-                    <button class="btn-start" onclick="startCustomTest()">🚀 टेस्ट शुरू करें (Start Test)</button>
-                    <button class="btn-quick-10" onclick="startFull25Test()">⚡ Full Set: सभी 25 प्रश्न (8 मिनट)</button>
+                    <button class="btn-start" onclick="startCustomTest()">🚀 Practice Set 12 शुरू करें (New Shuffled Order)</button>
+                    <button class="btn-quick-10" onclick="startFullSet25()">⚡ पूरा सेट दें: 25 प्रश्न (10 मिनट)</button>
                 </div>
             </div>
-
             <ul class="info-list">
-                <li>हर रीटेस्ट पर प्रश्नों और विकल्पों का क्रम <strong>स्वतः बदल (Shuffle)</strong> जाएगा।</li>
-                <li>अंतिम 10 सेकंड में लाल चेतावनी व बीप सुनाई देगी और समय समाप्त होने पर टेस्ट स्वतः सबमिट होगा।</li>
+                <li><strong>नकल-रोधी प्रणाली (Anti-Cheat):</strong> हर बार टेस्ट शुरू करने या <strong>"फिर से दें"</strong> दबाने पर प्रश्नों की नंबरिंग (1 से 25) और उनके चारों विकल्प (A, B, C, D) पूरी तरह नए क्रम में बदल जाएंगे।</li>
+                <li>हर प्रश्न का उत्तर चुनने के 3 सेकंड बाद सही उत्तर और विस्तृत व्याख्या दिखाई जाएगी।</li>
             </ul>
         </div>
     </div>
@@ -1168,7 +1138,7 @@
             </div>
             <div class="sub-title" id="header-sub-title">Practice Set 12 (25 MCQs)</div>
             <div class="timer-container" id="main-timer-box">
-                ⏱️ <span id="main-timer">08:00</span>
+                ⏱️ <span id="main-timer">10:00</span>
             </div>
         </div>
         <div class="header-right">
@@ -1194,12 +1164,13 @@
             <span>📝 हल: <span id="attempted-count">0</span>/<span id="total-q-display">25</span></span>
             <span style="color: var(--success);">✅ सही: <span id="correct-count">0</span></span>
             <span style="color: var(--danger);">❌ गलत: <span id="wrong-count">0</span></span>
+            <span class="session-code-badge" id="attempt-badge">Attempt #1</span>
         </div>
         <div class="question-palette" id="question-palette"></div>
         <div class="question-card" id="single-question-box"></div>
     </div>
 
-    <!-- Full-Screen Result & Answer Key Modal -->
+    <!-- Result & Answer Key Modal -->
     <div id="result-modal">
         <div class="result-top-bar">
             <div class="result-top-inner">
@@ -1207,13 +1178,13 @@
                     <button id="tab-btn-score" class="main-tab-btn active" onclick="switchResultView('score')">📊 Score & %</button>
                     <button id="tab-btn-key" class="main-tab-btn" onclick="switchResultView('key')">📑 Answer Key & व्याख्या</button>
                 </div>
-                <button class="btn-retry-small" onclick="restartSameSettings()">🔄 फिर से दें</button>
+                <button class="btn-retry-small" onclick="restartSameSettings()">🔄 फिर से दें (New Order)</button>
                 <button class="btn-home-small" onclick="openSetupScreen()">⚙️ सेटिंग / Revision</button>
             </div>
         </div>
         <div class="result-page-body">
             <div id="score-panel" class="score-panel">
-                <div class="start-coaching-badge" style="font-size: 0.95rem;">🌌 NKS Galaxy</div>
+                <div class="start-coaching-badge" style="font-size: 0.95rem;">🌌 NKS Galaxy • Practice Set 12</div>
                 <h2 id="result-heading" style="color: var(--primary); margin-top: 6px;">🎉 टेस्ट पूरा हुआ!</h2>
                 <div class="score-summary-grid">
                     <div class="score-circle">
@@ -1238,18 +1209,18 @@
                 <div id="result-best-record" class="best-score-box"></div>
                 <p id="result-remark" style="margin-bottom: 18px; font-weight: 700; color: #1a237e;"></p>
                 <div class="result-btn-row">
-                    <button class="btn-start" onclick="restartSameSettings()">🔄 इसी सेटिंग से फिर टेस्ट दें</button>
+                    <button class="btn-start" onclick="restartSameSettings()">🔄 नए क्रम (New Numbering) से फिर टेस्ट दें</button>
                     <button class="btn-quick-10" onclick="openSetupScreen()">⚙️ प्रश्न व Timer बदलें / Revision</button>
                 </div>
             </div>
             <div id="answer-key-panel" class="answer-key-panel">
-                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी व व्याख्या (Complete Answer Key & Explanation)</div>
+                <div class="ak-header-title">📑 संपूर्ण उत्तर कुंजी व व्याख्या (Practice Set 12)</div>
                 <div class="filter-tabs" id="ak-filter-tabs">
                     <button class="filter-btn active-all" onclick="filterAnswerKey('all', this)">सभी (<span id="tab-all-count">25</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('correct', this)">✅ सही (<span id="tab-correct-count">0</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('wrong', this)">❌ गलत (<span id="tab-wrong-count">0</span>)</button>
                     <button class="filter-btn" onclick="filterAnswerKey('skipped', this)">⏭️ छोड़े (<span id="tab-skipped-count">0</span>)</button>
-                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak (<span id="tab-weak-count">0</span>)</button>
+                    <button class="filter-btn" onclick="filterAnswerKey('weak', this)">⚠️ Weak Questions (<span id="tab-weak-count">0</span>)</button>
                 </div>
                 <div class="ak-list" id="answer-key-list"></div>
             </div>
@@ -1257,220 +1228,882 @@
     </div>
 
     <script>
-        const practiceSet12Data = [
+        // Practice Set 12 (25 Questions: Q26 to Q50)
+        const practiceSet12Questions = [
             {
-                origNum: 26,
-                topic: "मुगल काल • समाज व्यवस्था",
+                id: "PS12-Q26",
+                topic: "मध्यकालीन इतिहास • मुगल समाज व महिलाएं",
                 q: "मुगल काल में स्त्रियों की दशा थी—",
                 options: ["सल्तनत काल के समान ही", "अधिक अवनत", "आंशिक उन्नत", "बहुत सम्मानजनक"],
                 ans: 0,
-                note: "मध्यकालीन भारतीय समाज में सल्तनत काल और मुगल काल के दौरान सामान्य सामाजिक ढाँचे, पर्दा प्रथा और पितृसत्तात्मक परंपराओं के संदर्भ में स्त्रियों की स्थिति में मौलिक रूप से सल्तनत काल के समान निरंतरता देखी जाती है, जबकि अभिजात वर्ग की कुछ महिलाओं (जैसे नूरजहाँ, गुलबदन बेगम, जहाँआरा) को प्रशासन, कला या साहित्य में विशिष्ट प्रभाव प्राप्त हुआ।"
+                note: "मध्यकालीन भारतीय समाज में सल्तनत काल और मुगल काल के दौरान सामान्य सामाजिक ढाँचे, पर्दा प्रथा और पितृसत्तात्मक परंपराओं के संदर्भ में स्त्रियों की स्थिति में मौलिक रूप से सल्तनत काल के समान निरंतरता देखी जाती है, जबकि अभिजात वर्ग की कुछ महिलाओं को प्रशासन, कला या साहित्य में विशिष्ट प्रभाव प्राप्त हुआ। नूरजहाँ, गुलबदन बेगम, जहाँआरा और मुमताज महल मुगल काल की उल्लेखनीय ऐतिहासिक महिलाएँ रही हैं।"
             },
             {
-                origNum: 27,
-                topic: "सिंधु घाटी सभ्यता",
+                id: "PS12-Q27",
+                topic: "प्राचीन इतिहास • सिंधु घाटी सभ्यता",
                 q: "सिन्धु घाटी सभ्यता के लोगों द्वारा व्यापक रूप से उपयोग की जाने वाली धातु थी—",
                 options: ["सोना", "चाँदी", "काँसा", "टिन"],
                 ans: 2,
-                note: "सिंधु घाटी सभ्यता (हड़प्पा सभ्यता) को 'कांस्ययुगीन सभ्यता' कहा जाता है, क्योंकि यहाँ तांबे और टिन की मिश्रधातु 'काँसा' के उपकरणों व कलाकृतियों (जैसे मोहनजोदड़ो की नर्तकी की मूर्ति) का व्यापक उपयोग मिलता है। सिंधु घाटी के लोग लोहे से परिचित नहीं थे।"
+                note: "सिंधु घाटी सभ्यता (हड़प्पा सभ्यता) को 'कांस्ययुगीन सभ्यता' (Bronze Age Civilization) कहा जाता है, क्योंकि यहाँ तांबे और टिन की मिश्रधातु 'काँसा' (Bronze) के उपकरणों व कलाकृतियों (जैसे मोहनजोदड़ो की नर्तकी की मूर्ति) का व्यापक उपयोग मिलता है। सिंधु घाटी के लोग लोहे से परिचित नहीं थे; भारत में लोहे का व्यापक प्रयोग उत्तर वैदिक/लौह युग में हुआ।"
             },
             {
-                origNum: 28,
-                topic: "मुगल साम्राज्य का विस्तार",
+                id: "PS12-Q28",
+                topic: "मध्यकालीन इतिहास • मुगल साम्राज्य का विस्तार",
                 q: "किसके शासनकाल में मुगल साम्राज्य अपनी प्रादेशिक पराकाष्ठा पर पहुँचा?",
                 options: ["अकबर", "जहाँगीर", "शाहजहाँ", "औरंगजेब"],
                 ans: 3,
-                note: "औरंगजेब (1658–1707) के शासनकाल में मुगल साम्राज्य का भौगोलिक विस्तार अपने चरम पर पहुँचा, जिसमें उत्तर भारत के साथ-साथ दक्षिण भारत के बीजापुर (1686) और गोलकुंडा (1687) क्षेत्रों का विलय शामिल था।"
+                note: "औरंगजेब (शासनकाल 1658–1707) के शासनकाल में मुगल साम्राज्य का भौगोलिक विस्तार अपने चरम (प्रादेशिक पराकाष्ठा) पर पहुँचा, जिसमें उत्तर भारत के साथ-साथ दक्षिण भारत के बीजापुर और गोलकुंडा आदि क्षेत्रों का विलय शामिल था। हालांकि साम्राज्य के अत्यधिक विस्तार और निरंतर सैन्य अभियानों के कारण आगे चलकर साम्राज्य पर प्रशासनिक व आर्थिक दबाव भी बढ़ा।"
             },
             {
-                origNum: 29,
-                topic: "भक्ति आंदोलन",
+                id: "PS12-Q29",
+                topic: "भक्ति आंदोलन • क्षेत्रीय संत",
                 q: "भक्ति आन्दोलन की एक विख्यात महिला सन्त लाल देद भारत के किस भाग से थीं?",
                 options: ["बंगाल", "गुजरात", "असोम", "कश्मीर"],
                 ans: 3,
-                note: "लाल देद (लल्लेश्वरी / लल्ला आरिफा, 14वीं शताब्दी) कश्मीर की प्रसिद्ध रहस्यवादी और भक्ति संत कवयित्री थीं। उनकी काव्यात्मक रचनाओं को 'वाख' (Vakhs) कहा जाता है।"
+                note: "लाल देद (लल्लेश्वरी / लल्ला आरिफा, 14वीं शताब्दी) कश्मीर की एक प्रसिद्ध रहस्यवादी और भक्ति संत कवयित्री थीं। उनकी काव्यात्मक रचनाओं को 'वाख' (Vakhs) कहा जाता है, जो कश्मीरी साहित्य व आध्यात्मिक परंपरा की महत्वपूर्ण धरोहर हैं।"
             },
             {
-                origNum: 30,
-                topic: "वैदिक काल • अर्थव्यवस्था",
+                id: "PS12-Q30",
+                topic: "प्राचीन इतिहास • वैदिक शब्दावली",
                 q: "कर, जिसे वैदिक काल में राजा प्रजा से एकत्र करते थे, कहा जाता था—",
                 options: ["कर", "विवथ", "बालि", "विष्टि"],
                 ans: 2,
-                note: "वैदिक काल में प्रजा द्वारा राजा को स्वेच्छा से या परंपरागत रूप से दिया जाने वाला कर/भेंट 'बलि' (बालि) कहलाता था। उत्तर वैदिक काल में यह अधिक नियमित कर बना, जबकि 'विष्टि' बेगार/बिना पारिश्रमिक के श्रम से जुड़ा शब्द है।"
+                note: "वैदिक काल में प्रजा द्वारा राजा या शासक को स्वेच्छा से या परंपरागत रूप से दिया जाने वाला कर/भेंट 'बलि' (बालि) कहलाता था। उत्तर वैदिक काल में यह अधिक नियमित और अनिवार्य कर के रूप में विकसित हुआ, जिसके संग्रहण के लिए 'भागदुघ' जैसे अधिकारी का उल्लेख मिलता है।"
             },
             {
-                origNum: 31,
-                topic: "प्राचीन साहित्य",
+                id: "PS12-Q31",
+                topic: "प्राचीन साहित्य • संस्कृत नाटक",
                 q: "संस्कृत नाटक 'मृच्छकटिकम्' के रचनाकार कौन थे?",
                 options: ["कालिदास", "शूद्रक", "विशाखदत्त", "बराहमिहिर"],
                 ans: 1,
-                note: "प्रसिद्ध संस्कृत नाटक 'मृच्छकटिकम्' (अर्थ: 'मिट्टी की छोटी गाड़ी') के रचनाकार शूद्रक थे, जिसमें नायक चारुदत्त और नायिका वसंतसेना की कथा के साथ तत्कालीन समाज का चित्रण मिलता है।"
+                note: "प्रसिद्ध संस्कृत नाटक 'मृच्छकटिकम्' (अर्थ: 'मिट्टी की छोटी गाड़ी') के रचनाकार शूद्रक थे। यह प्राचीन संस्कृत नाट्य साहित्य का एक महत्वपूर्ण प्रकरण नाटक है, जिसमें नायक चारुदत्त और नायिका वसंतसेना की कथा के साथ तत्कालीन समाज व न्याय व्यवस्था का चित्रण मिलता है।"
             },
             {
-                origNum: 32,
-                topic: "प्राचीन इतिहास • आक्रमण",
+                id: "PS12-Q32",
+                topic: "प्राचीन इतिहास • सिकंदर का आक्रमण",
                 q: "एलेक्जेण्डर के आक्रमण के समय तक्षशिला में किसका राज्य था?",
                 options: ["चन्द्रगुप्त मौर्य", "अंभी", "कनिष्क", "सेल्यूकस"],
                 ans: 1,
-                note: "सिकंदर (एलेक्जेंडर) के भारत आक्रमण (लगभग 326 ईसा पूर्व) के समय तक्षशिला का शासक आंभी (अंभी) था, जबकि झेलम/वितस्ता क्षेत्र में पोरस (पुरु) शासन कर रहा था।"
+                note: "सिकंदर (एलेक्जेंडर) के भारत आक्रमण (लगभग 326 ईसा पूर्व) के समय तक्षशिला का शासक आंभी (अंभी) था। उस समय उत्तर-पश्चिम भारत छोटे-छोटे राज्यों में बंटा था, जबकि पोरस (पुरु) झेलम/वितस्ता क्षेत्र में शासन कर रहा था।"
             },
             {
-                origNum: 33,
-                topic: "सूफी आंदोलन",
+                id: "PS12-Q33",
+                topic: "मध्यकालीन इतिहास • सूफी सिलसिले",
                 q: "कश्मीर में सूफीवाद के 'ऋषि' सिलसिले को किसने स्थापित तथा लोकप्रिय किया?",
                 options: ["सैयद अली हमदानी", "शेख नासिरुद्दीन महमूद", "शेख नूरुद्दीन वली", "शेख अलाउद्दीन कलियरी"],
                 ans: 2,
-                note: "कश्मीर में सूफीवाद की 'ऋषि' परंपरा (Rishi Order) को स्थापित और लोकप्रिय बनाने में शेख नूरुद्दीन वली (नंद ऋषि / शेख नूरुद्दीन ऋषि) का प्रमुख योगदान रहा।"
+                note: "कश्मीर में सूफीवाद की 'ऋषि' परंपरा (Rishi Order) को स्थापित और लोकप्रिय बनाने में शेख नूरुद्दीन वली (जिन्हें नंद ऋषि या शेख नूरुद्दीन ऋषि भी कहा जाता है) का प्रमुख योगदान रहा। यह परंपरा स्थानीय कश्मीरी संस्कृति, अहिंसा, सादगी और सह-अस्तित्व के मूल्यों से जुड़ी थी।"
             },
             {
-                origNum: 34,
-                topic: "सिंधु घाटी सभ्यता • धर्म",
+                id: "PS12-Q34",
+                topic: "प्राचीन इतिहास • सिंधु घाटी सभ्यता के देवता",
                 q: "सिन्धु घाटी सभ्यता में पूजा होती थी—",
                 options: ["शिव", "इन्द्र", "अग्नि", "इनमें से कोई नहीं"],
                 ans: 0,
-                note: "सिंधु घाटी सभ्यता की मुहरों पर योग मुद्रा में बैठे देवता ('पशुपति शिव' / आद्य शिव) तथा मातृदेवी की पूजा के प्रमाण मिलते हैं, जबकि इंद्र और अग्नि मुख्य रूप से ऋग्वैदिक काल के प्रमुख देवता थे।"
+                note: "सिंधु घाटी सभ्यता की मुहरों पर एक योग मुद्रा में बैठे देवता (जिन्हें जॉन मार्शल आदि विद्वानों ने 'पशुपति शिव' / आद्य शिव के रूप में व्याख्यायित किया) तथा मातृदेवी की पूजा के प्रमाण मिलते हैं। इंद्र और अग्नि मुख्य रूप से ऋग्वैदिक काल के प्रमुख देवता थे।"
             },
             {
-                origNum: 35,
-                topic: "गुप्त काल • अभिलेख",
+                id: "PS12-Q35",
+                topic: "प्राचीन इतिहास • गुप्त काल व अभिलेख",
                 q: "'प्रयाग प्रशस्ति' में किस गुप्त शासक के विजय अभियानों को लिपिबद्ध किया गया है?",
                 options: ["चन्द्रगुप्त प्रथम", "चन्द्रगुप्त द्वितीय", "समुद्रगुप्त", "स्कन्दगुप्त"],
                 ans: 2,
-                note: "'प्रयाग प्रशस्ति' (इलाहाबाद स्तंभ अभिलेख) गुप्त सम्राट समुद्रगुप्त के विजय अभियानों और उपलब्धियों का विवरण प्रस्तुत करती है, जिसकी रचना उनके दरबारी कवि हरिषेण ने की थी।"
+                note: "'प्रयाग प्रशस्ति' (इलाहाबाद स्तंभ अभिलेख) गुप्त सम्राट समुद्रगुप्त के विजय अभियानों, व्यक्तित्व और उपलब्धियों का विस्तृत विवरण प्रस्तुत करती है। इसकी रचना समुद्रगुप्त के संधिविग्राहिक/दरबारी कवि हरिषेण द्वारा संस्कृत में की गई थी।"
             },
             {
-                origNum: 36,
-                topic: "मौर्य साम्राज्य • अशोक",
+                id: "PS12-Q36",
+                topic: "प्राचीन इतिहास • अशोक का धम्म",
                 q: "अशोक के 'धम्म' के सैद्धान्तिक पहलुओं में निम्नलिखित में से क्या सम्मिलित नहीं है?",
                 options: ["अहिंसा", "आचरण में संयम", "सभी के साथ समान व्यवहार", "पाप का भय"],
                 ans: 3,
-                note: "सम्राट अशोक का 'धम्म' नैतिकता, सदाचार, अहिंसा, संयम, बड़ों के आदर और सभी के साथ सद् व्यवहार पर आधारित था; इसमें 'पाप का भय' सम्मिलित नहीं था।"
+                note: "मौर्य सम्राट अशोक के 'धम्म' का आधार नैतिकता, सदाचार, अहिंसा, माता-पिता व बड़ों का आदर, दासों व सेवकों के प्रति सद्व्यवहार, संयम और अन्य धर्मों के प्रति सहिष्णुता था; इसे दंड या 'पाप के भय' के बजाय नैतिक आचरण और सामाजिक सद्भाव पर केंद्रित रखा गया था। अशोक ने अपने अभिलेखों के माध्यम से धम्म का प्रचार किया।"
             },
             {
-                origNum: 37,
-                topic: "भक्ति दर्शन",
+                id: "PS12-Q37",
+                topic: "भक्ति आंदोलन • पुष्टिमार्ग व आचार्य",
                 q: "सल्तनत काल में भक्ति आन्दोलन का कौन-सा सन्त 'पुष्टिमार्ग' का संस्थापक था?",
                 options: ["वल्लभाचार्य", "रामानुजाचार्य", "निम्बकाचार्य", "शंकराचार्य"],
                 ans: 0,
-                note: "'पुष्टिमार्ग' (भगवान श्रीकृष्ण की अनुग्रह पर आधारित भक्ति मार्ग) और 'शुद्धाद्वैत' दर्शन की स्थापना संत वल्लभाचार्य ने की थी।"
+                note: "'पुष्टिमार्ग' (भगवान श्रीकृष्ण की अनुग्रह/पुष्टि पर आधारित भक्ति मार्ग) की स्थापना संत वल्लभाचार्य ने की थी। उन्होंने 'शुद्धाद्वैत' दर्शन का प्रतिपादन किया और कृष्ण भक्ति को लोकप्रिय बनाया।"
             },
             {
-                origNum: 38,
-                topic: "भारतीय समाज व संस्कृति",
+                id: "PS12-Q38",
+                topic: "भारतीय समाज व संस्कृति • संस्कार",
                 q: "हिन्दू विवाह का आधार क्या है?",
                 options: ["सुरक्षा", "रति", "पुत्र प्राप्ति", "धार्मिक संस्कार"],
                 ans: 3,
-                note: "पारंपरिक भारतीय/हिंदू सामाजिक व्यवस्था में विवाह को एक संविदात्मक संबंध के बजाय एक पवित्र 'धार्मिक संस्कार' (Sacrament) माना गया है।"
+                note: "पारंपरिक भारतीय/हिंदू सामाजिक व्यवस्था में विवाह को केवल एक भौतिक या संविदात्मक संबंध के बजाय एक 'धार्मिक संस्कार' (Sacrament / धर्म, प्रजा और रति के उद्देश्य से जुड़ा संस्कार) माना गया है। प्राचीन ग्रंथों में सोलह संस्कारों में विवाह को एक प्रमुख संस्कार के रूप में वर्णित किया गया है।"
             },
             {
-                origNum: 39,
-                topic: "सिंधु घाटी सभ्यता • स्थल",
+                id: "PS12-Q39",
+                topic: "प्राचीन इतिहास • हड़प्पा स्थल (लोथल)",
                 q: "सिन्धु सभ्यता के किस स्थान पर खंभात की खाड़ी से जुड़ा हुआ ईंटों से निर्मित जहाज ठहरने का स्थान खोजा गया है?",
                 options: ["लोथल", "अमरी", "सुक्तागेंडर", "चहुंदड़ो"],
                 ans: 0,
-                note: "लोथल (गुजरात में भोगवा नदी के समीप, खंभात की खाड़ी के क्षेत्र के निकट) सिंधु घाटी सभ्यता का प्रमुख बंदरगाह/गोदीवाड़ा (Dockyard) स्थल है।"
+                note: "लोथल (गुजरात में भोगवा नदी के समीप, खंभात की खाड़ी के क्षेत्र के निकट) सिंधु घाटी सभ्यता का एक प्रमुख बंदरगाह/गोदीवाड़ा (Dockyard) स्थल माना जाता है। यहाँ से समुद्री व्यापार, मनका बनाने के कारखाने और विभिन्न पुरातात्विक अवशेष प्राप्त हुए हैं।"
             },
             {
-                origNum: 40,
-                topic: "मुगल प्रशासन",
+                id: "PS12-Q40",
+                topic: "मध्यकालीन इतिहास • मुगल प्रशासन",
                 q: "मुगल प्रशासन में कौन-सा अधिकारी 'परगना' का प्रभारी था?",
                 options: ["मुकद्दम", "फौजदार", "कानूनगो", "अमलगुजार"],
                 ans: 3,
-                note: "मुगल प्रशासन में सूबा (प्रांत), सरकार (जिला) और परगना (महल) स्तर थे; प्रदत्त प्रश्न के संदर्भ में राजस्व व प्रशासनिक प्रबंधन से जुड़े अधिकारी के रूप में अमलगुजार चिह्नित है (जबकि मुकद्दम ग्राम स्तर का मुखिया था)।"
+                note: "मुगल प्रशासन में प्रांत (सूबा) को सरकारों (जिलों) और सरकारों को परगनों (महलों) में विभाजित किया गया था, तथा प्रदत्त प्रश्न के संदर्भ में परगना स्तर के प्रशासन/राजस्व प्रबंधन से जुड़े अधिकारी के रूप में अमलगुजार (और परगना स्तर पर शिकदार, कानूनगो, पोतदार आदि भी कार्य करते थे) का उल्लेख आता है। मुगल प्रशासनिक शब्दावली SSC और राज्य परीक्षाओं में अक्सर पूछी जाती है।"
             },
             {
-                origNum: 41,
-                topic: "प्राचीन भारतीय समाज",
+                id: "PS12-Q41",
+                topic: "प्राचीन इतिहास • ऋग्वैदिक समाज",
                 q: "भारत में निम्नलिखित में से किस युग में महिलाओं की स्थिति उच्च थी?",
                 options: ["वैदिक युग", "मध्य युग", "उत्तर वैदिक युग", "महाभारत युग"],
                 ans: 0,
-                note: "प्रारंभिक वैदिक (ऋग्वैदिक) युग में महिलाओं को अपेक्षाकृत अधिक सम्मान, शिक्षा, धार्मिक अनुष्ठानों में सहभागिता और सामाजिक स्वतंत्रता प्राप्त थी; ऋग्वेद में लोपामुद्रा, घोषा और अपाला जैसी विदुषी महिलाओं का उल्लेख मिलता है।"
+                note: "ऐतिहासिक अध्ययन के अनुसार प्रारंभिक वैदिक (ऋग्वैदिक) युग में महिलाओं को अपेक्षाकृत अधिक सम्मान, धार्मिक अनुष्ठानों में सहभागिता, शिक्षा और सामाजिक स्वतंत्रता प्राप्त थी, जबकि बाद के कालों में धीरे-धीरे प्रतिबंध बढ़ते गए। ऋग्वेद में लोपामुद्रा, घोषा और अपाला जैसी विदुषी महिलाओं का उल्लेख मिलता है।"
             },
             {
-                origNum: 42,
-                topic: "मुगल-राजपूत संबंध",
+                id: "PS12-Q42",
+                topic: "मध्यकालीन इतिहास • मुगल-राजपूत संबंध",
                 q: "किस राजपूत राज्य के प्रमुख ने सर्वप्रथम अकबर के साथ वैवाहिक सम्बन्ध स्थापित किए?",
                 options: ["आमेर", "मेवाड़", "मारवाड़", "रणथम्भौर"],
                 ans: 0,
-                note: "आमेर (कछवाहा राजपूत राज्य) के शासक भारमल (बिहारीमल) ने 1562 में मुगल सम्राट अकबर के साथ अपनी पुत्री का विवाह करके सर्वप्रथम वैवाहिक संबंध स्थापित किए।"
+                note: "आमेर (कछवाहा राजपूत राज्य) के शासक भारमल (बिहारीमल) ने 1562 में मुगल सम्राट अकबर के साथ अपनी पुत्री का विवाह करके सर्वप्रथम मुगलों के साथ वैवाहिक संबंध स्थापित किए। इसके बाद भारमल और उनके पुत्र भगवान दास तथा पौत्र मानसिंह को मुगल दरबार व प्रशासन में उच्च मनसब और प्रतिष्ठा प्राप्त हुई।"
             },
             {
-                origNum: 43,
-                topic: "सूफी सिलसिले",
+                id: "PS12-Q43",
+                topic: "मध्यकालीन इतिहास • सूफी परंपरा",
                 q: "किस सूफी सिलसिले के सन्तों के नाथपंथी योगियों के साथ घनिष्ठ सम्पर्क थे और उन्होंने उनकी अनेक परम्पराओं को अपनाया?",
                 options: ["शत्तारी", "कादिरी", "चिश्ती", "कलंदरी"],
                 ans: 0,
-                note: "मध्यकालीन भारतीय सूफी परंपराओं में शत्तारी सिलसिले और योग/प्राणायाम व नाथपंथी साधना परंपराओं के बीच घनिष्ठ संपर्क व सांस्कृतिक संवाद उल्लेखनीय रहे हैं।"
+                note: "मध्यकालीन भारतीय सूफी परंपराओं में शत्तारी सिलसिले (Shattari Order) और योग/प्राणायाम व नाथपंथी साधना परंपराओं के बीच सांस्कृतिक व आध्यात्मिक संवाद के संदर्भ उल्लेखनीय रहे हैं (तथा प्रदत्त प्रश्न के अनुसार (A) शत्तारी को चिह्नित किया गया है)। शत्तारी सिलसिले का भारत में विस्तार मुख्यतः उत्तर भारत, मालवा व गुजरात के क्षेत्रों में हुआ।"
             },
             {
-                origNum: 44,
-                topic: "समाजशास्त्र • विचारक",
+                id: "PS12-Q44",
+                topic: "समाजशास्त्र व मानवशास्त्र • प्रमुख विचारक",
                 q: "'परिवार के उद्‌विकास' का सिद्धान्त किसके द्वारा प्रतिपादित किया गया है?",
                 options: ["प्लेटो", "स्पेन्सर", "लुईस मार्गन", "टायलर"],
                 ans: 2,
-                note: "मानवशास्त्र और समाजशास्त्र के प्रारंभिक उद्‌विकासवादी अध्ययनों में परिवार व नातेदारी के उद्‌विकास का सिद्धांत लुईस हेनरी मॉर्गन (लुईस मार्गन) द्वारा प्रतिपादित किया गया।"
+                note: "मानवशास्त्र और समाजशास्त्र के प्रारंभिक उद्‌विकासवादी अध्ययनों में परिवार व सामाजिक संस्थाओं के विकास क्रम से जुड़े सिद्धांतों में लुईस हेनरी मॉर्गन (लुईस मार्गन) का नाम प्रमुखता से आता है। उन्होंने नातेदारी और सामाजिक संस्थाओं के उद्‌विकास का तुलनात्मक अध्ययन प्रस्तुत किया।"
             },
             {
-                origNum: 45,
-                topic: "सल्तनत काल • सूफीवाद",
+                id: "PS12-Q45",
+                topic: "सल्तनत काल • सूफी संत",
                 q: "दिल्ली के सुल्तान इल्तुतमिश के समकालीन शेख बहाउद्दीन जकरिया किस सूफी सिलसिले से सम्बन्ध थे?",
                 options: ["चिश्ती", "सुहरावर्दी", "कादिरी", "फिरदौसी"],
                 ans: 1,
-                note: "शेख बहाउद्दीन जकरिया सुल्तान इल्तुतमिश के समकालीन थे और भारत में सुहरावर्दी सिलसिले (मुख्य केंद्र मुल्तान व सिंध) के प्रमुख संत थे।"
+                note: "शेख बहाउद्दीन जकरिया (Bahauddin Zakariya) दिल्ली सल्तनत के प्रारंभिक काल (इल्तुतमिश के समकालीन) में सुहरावर्दी सिलसिले (Suhrawardi Order) के प्रमुख संत थे। उनका प्रमुख कार्यक्षेत्र मुल्तान और सिंध क्षेत्र रहा।"
             },
             {
-                origNum: 46,
-                topic: "भारतीय समाजशास्त्र",
+                id: "PS12-Q46",
+                topic: "भारतीय समाज • जाति व वर्ग",
                 q: "यह कथन किसका है कि 'जाति एक बन्द वर्ग है'?",
                 options: ["मैकाईवर एवं पेज", "मजूमदार एवं मदान", "सी. एच. कूले", "केतकर"],
                 ans: 1,
-                note: "'जाति एक बंद वर्ग है' (A caste is a closed class) यह प्रसिद्ध परिभाषा डी. एन. मजूमदार और टी. एन. मदान (मजूमदार एवं मदान) द्वारा दी गई है।"
+                note: "भारतीय समाजशास्त्र के संदर्भ में 'जाति एक बंद वर्ग है' (\"A caste is a closed class\") यह परिभाषा डी. एन. मजूमदार और टी. एन. मदान (मजूमदार एवं मदान) से जुड़ी प्रसिद्ध अवधारणाओं में आती है। इसके अनुसार जाति में सदस्यता सामान्यतः जन्म से निर्धारित होती है और सामाजिक गतिशीलता सीमित रहती है।"
             },
             {
-                origNum: 47,
-                topic: "मौर्य काल • शिक्षा केंद्र",
+                id: "PS12-Q47",
+                topic: "प्राचीन भारत • शिक्षा केंद्र",
                 q: "मौर्यकाल में शिक्षा का सबसे प्रसिद्ध केन्द्र था—",
                 options: ["तक्षशिला", "नालन्दा", "वल्लभी", "उज्जैनी"],
                 ans: 0,
-                note: "मौर्यकाल में तक्षशिला उच्च शिक्षा का सबसे प्रसिद्ध केंद्र था (चाणक्य व चंद्रगुप्त मौर्य के संदर्भ इससे जुड़े हैं), जबकि नालंदा गुप्त/उत्तर गुप्त काल में प्रसिद्ध हुआ।"
+                note: "मौर्यकाल तथा उससे पूर्व के समय में तक्षशिला (वर्तमान पाकिस्तान के रावलपिंडी क्षेत्र के समीप) उच्च शिक्षा का अत्यंत प्रसिद्ध केंद्र था। परंपरा के अनुसार चाणक्य (कौटिल्य) तक्षशिला से जुड़े थे और चंद्रगुप्त मौर्य व जीवक आदि के संदर्भ भी इससे जोड़े जाते हैं।"
             },
             {
-                origNum: 48,
-                topic: "आधुनिक भारत • आंग्ल-मैसूर युद्ध",
+                id: "PS12-Q48",
+                topic: "आधुनिक इतिहास • आंग्ल-मैसूर युद्ध",
                 q: "मैसूर राज्य के साथ ब्रिटिशों ने कितने युद्ध लड़े?",
                 options: ["एक", "दो", "तीन", "चार"],
                 ans: 3,
-                note: "ब्रिटिश ईस्ट इंडिया कंपनी और मैसूर राज्य (हैदर अली व टीपू सुल्तान) के बीच कुल चार आंग्ल-मैसूर युद्ध (1767–1799) लड़े गए थे।"
+                note: "ब्रिटिश ईस्ट इंडिया कंपनी और मैसूर राज्य (हैदर अली और टीपू सुल्तान के नेतृत्व में) के बीच कुल चार आंग्ल-मैसूर युद्ध (Anglo-Mysore Wars) लड़े गए थे। चौथे आंग्ल-मैसूर युद्ध (1799) में टीपू सुल्तान वीरगति को प्राप्त हुए और मैसूर का एक हिस्सा पुनः वाडियार वंश के अंतर्गत आया।"
             },
             {
-                origNum: 49,
-                topic: "आधुनिक भारत • रेजिडेंट व्यवस्था",
+                id: "PS12-Q49",
+                topic: "आधुनिक इतिहास • ब्रिटिश रेजिडेंट",
                 q: "किस भारतीय राज्य में ब्रिटिश ईस्ट इण्डिया कम्पनी ने सर्वप्रथम अपना रेजिडेंट नियुक्त किया?",
                 options: ["अवध", "हैदराबाद", "कर्नाटक", "मैसूर"],
                 ans: 0,
-                note: "भारतीय राज्यों में ब्रिटिश रेजिडेंट की नियुक्ति के संदर्भ में प्रदत्त प्रश्न के अनुसार अवध को चिह्नित किया गया है। रेजिडेंट भारतीय दरबार में तैनात ब्रिटिश प्रतिनिधि होता था।"
+                note: "भारतीय राज्यों में ब्रिटिश रेजिडेंट की नियुक्ति की प्रक्रिया के संदर्भ में प्रदत्त प्रश्न के अनुसार अवध (तथा सहायक संधि व रेजिडेंट व्यवस्था के अंतर्गत प्रमुख रियासतों में) को चिह्नित किया गया है। रेजिडेंट भारतीय दरबार में तैनात ब्रिटिश प्रतिनिधि होता था, जो कंपनी के राजनीतिक व रणनीतिक हितों की निगरानी करता था।"
             },
             {
-                origNum: 50,
-                topic: "मुगल कला व संस्कृति",
+                id: "PS12-Q50",
+                topic: "मुगल कला • चित्रकला",
                 q: "किस सम्राट् के शासनकाल में मुगल चित्रकला अपने शिरोबिन्दु पर थी?",
                 options: ["अकबर", "जहाँगीर", "शाहजहाँ", "औरंगजेब"],
                 ans: 1,
-                note: "मुगल सम्राट जहाँगीर (1605–1627) के शासनकाल में मुगल चित्रकला अपने स्वर्णकाल / चरम शिखर पर पहुँची। उनके दरबार में उस्ताद मंसूर और अबुल हसन जैसे श्रेष्ठ चित्रकार थे।"
+                note: "मुगल सम्राट जहाँगीर (शासनकाल 1605–1627) के शासनकाल में मुगल चित्रकला अपने स्वर्णकाल / चरम शिखर (शिरोबिंदु) पर पहुँची। जहाँगीर स्वयं चित्रकला का सूक्ष्म पारखी था और उसके दरबार में उस्ताद मंसूर, अबुल हसन व बिशनदास जैसे उत्कृष्ट चित्रकार थे।"
             }
         ];
 
-        const baseQuizData = practiceSet12Data.map(item => ({
-            origNum: item.origNum,
-            type: `Q.${item.origNum} • ${item.topic}`,
-            q: item.q,
-            options: item.options,
-            ans: item.ans,
-            note: item.note
-        }));
-
         const labels = ["A", "B", "C", "D"];
-        const BEST_SCORE_KEY = "nks_galaxy_gk_practice_set_12_best_v1";
-
+        const BEST_SCORE_KEY = "nks_galaxy_ps12_best_v1";
         let selectedQuestionLimit = 25;
-        let selectedTime
+        let selectedTimeMinutes = 10;
+        let quizData = [];
+        let userStates = [];
+        let currentIndex = 0;
+        let totalTime = 10 * 60;
+        let mainTimerInterval;
+        let activeSubTimers = [];
+        let isTestFinished = false;
+        let attemptCounter = 0;
+        let lastFirstQuestionId = null;
+        let hideAllAnswersInRevision = false;
+        const revealedSingleRevision = new Set();
+
+        /* Fisher-Yates Unbiased Shuffle */
+        function fisherYatesShuffle(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        /* Revision Modal Logic */
+        function openRevisionModal() {
+            renderRevisionList();
+            document.getElementById('revision-modal').style.display = 'flex';
+        }
+        function closeRevisionModal() {
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('revision-modal').style.display = 'none';
+        }
+        function toggleHideAnswers() {
+            hideAllAnswersInRevision = !hideAllAnswersInRevision;
+            revealedSingleRevision.clear();
+            const btn = document.getElementById('rev-hide-btn');
+            btn.classList.toggle('active', hideAllAnswersInRevision);
+            renderRevisionList();
+        }
+        function peekSingleRevision(idx) {
+            if (revealedSingleRevision.has(idx)) revealedSingleRevision.delete(idx);
+            else revealedSingleRevision.add(idx);
+            renderRevisionList();
+        }
+        function renderRevisionList() {
+            const container = document.getElementById('revision-list-container');
+            const query = (document.getElementById('rev-search').value || '').trim().toLowerCase();
+            const filtered = practiceSet12Questions.filter((item, idx) => {
+                if (!query) return true;
+                const qNumLabel = String(26 + idx);
+                return item.q.toLowerCase().includes(query) ||
+                       item.topic.toLowerCase().includes(query) ||
+                       item.options[item.ans].toLowerCase().includes(query) ||
+                       String(idx + 1) === query ||
+                       qNumLabel === query;
+            });
+            document.getElementById('rev-count-label').textContent = `दिखाए गए प्रश्न: ${filtered.length} / ${practiceSet12Questions.length}`;
+            if (filtered.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:24px; color:#555; font-weight:700;">कोई प्रश्न नहीं मिला।</div>`;
+                return;
+            }
+            container.innerHTML = filtered.map((item) => {
+                const origIdx = practiceSet12Questions.indexOf(item);
+                const isHidden = hideAllAnswersInRevision && !revealedSingleRevision.has(origIdx);
+                const correctAnsText = item.options[item.ans];
+                return `
+                    <div class="rev-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                            <span class="rev-num">प्रश्न #${origIdx + 1} (मूल #${26 + origIdx}) • ${item.topic}</span>
+                            ${hideAllAnswersInRevision ? `<button type="button" style="background:#fff8e1; color:#e65100; border:1px solid #ffb300; border-radius:12px; padding:2px 9px; font-size:0.76rem; font-weight:700; cursor:pointer;" onclick="peekSingleRevision(${origIdx})">${revealedSingleRevision.has(origIdx) ? '🙈 छुपाएँ' : '👁️ उत्तर देखें'}</button>` : ''}
+                        </div>
+                        <div class="rev-question">${item.q}</div>
+                        <div class="rev-answer ${isHidden ? 'hidden-meaning' : ''}">✅ सही उत्तर: ${correctAnsText}</div>
+                        <div class="rev-note">💡 ${item.note}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function syncRecommendedTime() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10);
+            const timeEl = document.getElementById('time-select');
+            if (qCount <= 10) timeEl.value = "4";
+            else if (qCount <= 15) timeEl.value = "6";
+            else timeEl.value = "10";
+        }
+
+        function speakText(text, lang = 'hi-IN', event) {
+            if (event) event.stopPropagation();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.lang = lang;
+                utter.rate = 0.92;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        function getBestScoreData() {
+            try {
+                return JSON.parse(localStorage.getItem(BEST_SCORE_KEY)) || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function saveAndDisplayBestScore(score, total, pct) {
+            const prev = getBestScoreData();
+            const pctNum = parseFloat(pct);
+            let best = prev;
+            let isNewRecord = false;
+            if (!prev || pctNum > parseFloat(prev.pct) || (pctNum === parseFloat(prev.pct) && score > prev.score)) {
+                best = { score, total, pct, date: new Date().toLocaleDateString('hi-IN') };
+                localStorage.setItem(BEST_SCORE_KEY, JSON.stringify(best));
+                isNewRecord = true;
+            }
+            const startBanner = document.getElementById('start-best-record');
+            const resBanner = document.getElementById('result-best-record');
+            const text = `🏆 सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+            if (startBanner) {
+                startBanner.textContent = text;
+                startBanner.style.display = 'block';
+            }
+            if (resBanner) {
+                resBanner.textContent = isNewRecord ? `🎉 नया रिकॉर्ड! ${text}` : text;
+            }
+        }
+
+        /* Anti-Cheat Dynamic Question & Option Re-numbering */
+        function prepareRandomizedQuiz(limitCount) {
+            let shuffledQuestions = fisherYatesShuffle(practiceSet12Questions);
+
+            if (lastFirstQuestionId && shuffledQuestions.length > 1 && shuffledQuestions[0].id === lastFirstQuestionId) {
+                const swapIdx = 1 + Math.floor(Math.random() * (shuffledQuestions.length - 1));
+                [shuffledQuestions[0], shuffledQuestions[swapIdx]] = [shuffledQuestions[swapIdx], shuffledQuestions[0]];
+            }
+            lastFirstQuestionId = shuffledQuestions[0].id;
+
+            const sliced = shuffledQuestions.slice(0, limitCount);
+
+            quizData = sliced.map((item, newIdx) => {
+                const correctText = item.options[item.ans];
+                const shuffledOpts = fisherYatesShuffle(item.options);
+                return {
+                    id: item.id,
+                    topic: item.topic,
+                    qNumber: newIdx + 1,
+                    rawQ: item.q,
+                    q: `${newIdx + 1}. ${item.q}`,
+                    options: shuffledOpts,
+                    ans: shuffledOpts.indexOf(correctText),
+                    note: item.note
+                };
+            });
+
+            userStates = quizData.map(() => ({
+                status: 'unanswered',
+                selected: null,
+                countdown: 3,
+                markedReview: false
+            }));
+        }
+
+        /* Web Audio API Sound Effects */
+        let audioCtx;
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+        function playBeep(freq, duration, type = 'sine', vol = 0.25, delay = 0) {
+            if (!audioCtx) return;
+            const startTime = audioCtx.currentTime + delay;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            gain.gain.setValueAtTime(vol, startTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(startTime);
+            osc.stop(startTime + duration);
+        }
+        function playLastTenSecBeep() { playBeep(980, 0.22, 'square', 0.28, 0); }
+        function playSuspenseTick() { playBeep(600, 0.06, 'sine', 0.12); }
+        function playCorrectSound() {
+            playBeep(523.25, 0.15, 'triangle', 0.25, 0);
+            playBeep(659.25, 0.25, 'triangle', 0.25, 0.12);
+        }
+        function playWrongSound() {
+            playBeep(220, 0.25, 'sawtooth', 0.2, 0);
+            playBeep(160, 0.35, 'sawtooth', 0.2, 0.18);
+        }
+        function playTimeUpSound() {
+            initAudio();
+            playBeep(784, 0.18, 'sawtooth', 0.28, 0);
+            playBeep(659.25, 0.18, 'sawtooth', 0.28, 0.20);
+            playBeep(523.25, 0.22, 'sawtooth', 0.28, 0.40);
+            playBeep(392, 0.45, 'square', 0.30, 0.65);
+        }
+
+        function updateRealTimeClock() {
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('hi-IN', { day: '2-digit', month: 'short' });
+            const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+            document.getElementById('real-time-clock').innerHTML = `📅 ${dateStr}<br>🕒 ${timeStr}`;
+        }
+        setInterval(updateRealTimeClock, 1000);
+        updateRealTimeClock();
+
+        function toggleReviewMark(idx) {
+            userStates[idx].markedReview = !userStates[idx].markedReview;
+            renderCurrentQuestion();
+        }
+
+        function renderPalette() {
+            const p = document.getElementById('question-palette');
+            p.innerHTML = '';
+            quizData.forEach((_, idx) => {
+                const st = userStates[idx];
+                let cls = 'palette-btn';
+                if (idx === currentIndex) cls += ' active';
+                if (st.status === 'pending') cls += ' p-pending';
+                else if (st.status === 'revealed') {
+                    cls += (st.selected === quizData[idx].ans) ? ' p-correct' : ' p-wrong';
+                }
+                if (st.markedReview) cls += ' p-review';
+                p.innerHTML += `<button class="${cls}" onclick="jumpToQuestion(${idx})">${idx + 1}</button>`;
+            });
+        }
+
+        function jumpToQuestion(idx) {
+            currentIndex = idx;
+            renderCurrentQuestion();
+        }
+
+        function renderCurrentQuestion() {
+            const box = document.getElementById('single-question-box');
+            const item = quizData[currentIndex];
+            const state = userStates[currentIndex];
+
+            let statusText = "अनसुलझा (Pending)";
+            let statusStyle = "background:#e8eaf6; color:#1a237e;";
+            let borderTopColor = "#1a237e";
+
+            if (state.status === 'pending') {
+                statusText = "जाँच हो रही है...";
+                statusStyle = "background:#fff3e0; color:#e65100;";
+                borderTopColor = "#ff9800";
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    statusText = "✅ सही (Correct)";
+                    statusStyle = "background:#e8f5e9; color:#2e7d32;";
+                    borderTopColor = "#2e7d32";
+                } else {
+                    statusText = "❌ गलत (Wrong)";
+                    statusStyle = "background:#ffebee; color:#c62828;";
+                    borderTopColor = "#c62828";
+                }
+            }
+            box.style.borderTopColor = borderTopColor;
+
+            let optionsHTML = '';
+            const isLocked = (state.status !== 'unanswered' || isTestFinished);
+            item.options.forEach((optText, oIdx) => {
+                let btnClass = 'option-btn';
+                if (state.status === 'pending' && state.selected === oIdx) {
+                    btnClass += ' opt-selected-pending';
+                } else if (state.status === 'revealed') {
+                    if (oIdx === item.ans) btnClass += ' opt-correct';
+                    else if (oIdx === state.selected) btnClass += ' opt-wrong';
+                }
+                optionsHTML += `
+                    <button class="${btnClass}" ${isLocked ? 'disabled' : ''} onclick="selectOption(${currentIndex}, ${oIdx})">
+                        <span class="opt-label">${labels[oIdx]}</span>
+                        <span>${optText}</span>
+                    </button>
+                `;
+            });
+
+            let suspenseContentHTML = '<div class="suspense-placeholder"></div>';
+            const explanationHTML = item.note
+                ? `<div class="explanation-highlight">💡 <strong>व्याख्या:</strong> ${item.note}</div>`
+                : '';
+
+            if (state.status === 'pending') {
+                suspenseContentHTML = `
+                    <div class="suspense-box pending-center">
+                        ⏳ उत्तर की जाँच हो रही है... <strong>${state.countdown}</strong> सेकंड रुकें!
+                    </div>
+                `;
+            } else if (state.status === 'revealed') {
+                if (state.selected === item.ans) {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#e8f5e9; border-color:#2e7d32; color:#1b5e20;">
+                            <div>🎉 <strong>शाबाश!</strong> आपका उत्तर <strong>(${labels[state.selected]}) ${item.options[item.ans]}</strong> बिल्कुल सही है!</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                } else {
+                    suspenseContentHTML = `
+                        <div class="suspense-box" style="background:#ffebee; border-color:#c62828; color:#b71c1c;">
+                            <div>❌ <strong>गलत!</strong> आपने <strong>(${labels[state.selected]})</strong> चुना। सही उत्तर <strong>(${labels[item.ans]}) ${item.options[item.ans]}</strong> है।</div>
+                            ${explanationHTML}
+                        </div>
+                    `;
+                }
+            }
+
+            const isFirst = (currentIndex === 0);
+            const isLast = (currentIndex === quizData.length - 1);
+            const nextOrSubmitBtn = isLast
+                ? `<button class="nav-btn btn-submit" onclick="finishTest()">🏁 सबमिट</button>`
+                : `<button class="nav-btn btn-next" onclick="nextQuestion()">अगला ➡️</button>`;
+            const reviewBtnClass = state.markedReview ? 'btn-review marked' : 'btn-review';
+            const reviewBtnLabel = state.markedReview ? '🔖 Marked' : '🔖 Review';
+            const safeSpeakQ = item.rawQ.replace(/'/g, "\\'");
+
+            box.innerHTML = `
+                <div>
+                    <div class="q-header">
+                        <div class="q-header-left">
+                            <span class="q-number-tag">प्रश्न ${currentIndex + 1} / ${quizData.length}</span>
+                            <span class="q-type-tag">${item.topic}</span>
+                        </div>
+                        <div class="q-header-right">
+                            <button type="button" class="${reviewBtnClass}" onclick="toggleReviewMark(${currentIndex})">${reviewBtnLabel}</button>
+                            <span class="q-status" style="${statusStyle}">${statusText}</span>
+                        </div>
+                    </div>
+                    <div class="q-title-row">
+                        <div class="q-title">${item.q}</div>
+                        <button type="button" class="btn-q-speak" onclick="speakText('${safeSpeakQ}', 'hi-IN', event)">🔊 प्रश्न सुनें</button>
+                    </div>
+                    <div class="options-grid">
+                        ${optionsHTML}
+                    </div>
+                    <div class="suspense-slot">
+                        ${suspenseContentHTML}
+                    </div>
+                </div>
+                <div class="nav-controls">
+                    <button class="nav-btn btn-back" ${isFirst ? 'disabled' : ''} onclick="prevQuestion()">⬅️ पिछला</button>
+                    <button class="nav-btn btn-submit" onclick="finishTest()">🏁 Finish</button>
+                    ${nextOrSubmitBtn}
+                </div>
+            `;
+            renderPalette();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                renderCurrentQuestion();
+            }
+        }
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderCurrentQuestion();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (isTestFinished) return;
+            const startScreen = document.getElementById('start-screen');
+            const revModal = document.getElementById('revision-modal');
+            if ((startScreen && startScreen.style.display !== 'none') ||
+                (revModal && revModal.style.display === 'flex')) return;
+
+            const key = e.key.toUpperCase();
+            const optMap = { A: 0, B: 1, C: 2, D: 3 };
+            if (key in optMap) {
+                const st = userStates[currentIndex];
+                if (st && st.status === 'unanswered') {
+                    selectOption(currentIndex, optMap[key]);
+                }
+            } else if (e.key === 'ArrowRight') {
+                nextQuestion();
+            } else if (e.key === 'ArrowLeft') {
+                prevQuestion();
+            }
+        });
+
+        function launchTestWithConfig(qLimit, timeMins) {
+            attemptCounter++;
+            selectedQuestionLimit = qLimit;
+            selectedTimeMinutes = timeMins;
+            initAudio();
+            prepareRandomizedQuiz(selectedQuestionLimit);
+            currentIndex = 0;
+            totalTime = selectedTimeMinutes * 60;
+            isTestFinished = false;
+
+            const minsStr = String(selectedTimeMinutes).padStart(2, '0');
+            const randomSeedTag = Math.random().toString(36).substring(2, 6).toUpperCase();
+            document.getElementById('main-timer').textContent = `${minsStr}:00`;
+            document.getElementById('main-timer-box').classList.remove('timer-danger');
+            document.getElementById('header-sub-title').textContent = `Practice Set 12 (${selectedQuestionLimit} MCQs • Shuffled)`;
+            document.getElementById('total-q-display').textContent = selectedQuestionLimit;
+            document.getElementById('attempt-badge').textContent = `Attempt #${attemptCounter} • ID:${randomSeedTag}`;
+            document.getElementById('revision-modal').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'none';
+
+            updateStats();
+            renderCurrentQuestion();
+            startMainTimer();
+        }
+
+        function startCustomTest() {
+            const qCount = parseInt(document.getElementById('q-count-select').value, 10) || 25;
+            const mins = parseInt(document.getElementById('time-select').value, 10) || 10;
+            launchTestWithConfig(qCount, mins);
+        }
+
+        function startFullSet25() {
+            launchTestWithConfig(25, 10);
+        }
+
+        function restartSameSettings() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-modal').style.display = 'none';
+            launchTestWithConfig(selectedQuestionLimit, selectedTimeMinutes);
+        }
+
+        function openSetupScreen() {
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            document.getElementById('result-modal').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'flex';
+        }
+
+        function startMainTimer() {
+            clearInterval(mainTimerInterval);
+            const timerDisplay = document.getElementById('main-timer');
+            const timerBox = document.getElementById('main-timer-box');
+            mainTimerInterval = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(mainTimerInterval);
+                    return;
+                }
+                totalTime--;
+                const mins = Math.floor(Math.max(totalTime, 0) / 60);
+                const secs = Math.max(totalTime, 0) % 60;
+                timerDisplay.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+                if (totalTime <= 10 && totalTime > 0) {
+                    timerBox.classList.add('timer-danger');
+                    playLastTenSecBeep();
+                }
+                if (totalTime <= 0) {
+                    clearInterval(mainTimerInterval);
+                    timerDisplay.textContent = "00:00";
+                    finishTest(true);
+                }
+            }, 1000);
+        }
+
+        function selectOption(qIdx, selectedIdx) {
+            const state = userStates[qIdx];
+            if (state.status !== 'unanswered' || isTestFinished) return;
+            state.status = 'pending';
+            state.selected = selectedIdx;
+            state.countdown = 3;
+            playSuspenseTick();
+            if (currentIndex === qIdx) renderCurrentQuestion();
+
+            const subTimer = setInterval(() => {
+                if (isTestFinished) {
+                    clearInterval(subTimer);
+                    return;
+                }
+                state.countdown--;
+                if (state.countdown > 0) {
+                    playSuspenseTick();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                } else {
+                    clearInterval(subTimer);
+                    state.status = 'revealed';
+                    if (state.selected === quizData[qIdx].ans) playCorrectSound();
+                    else playWrongSound();
+                    updateStats();
+                    if (currentIndex === qIdx) renderCurrentQuestion();
+                    else renderPalette();
+                }
+            }, 1000);
+            activeSubTimers.push(subTimer);
+        }
+
+        function updateStats() {
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status === 'revealed') {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+            document.getElementById('attempted-count').textContent = attempted;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = wrong;
+            const percent = (attempted / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        function switchResultView(viewName) {
+            const scoreBtn = document.getElementById('tab-btn-score');
+            const keyBtn = document.getElementById('tab-btn-key');
+            const scorePanel = document.getElementById('score-panel');
+            const keyPanel = document.getElementById('answer-key-panel');
+            if (viewName === 'score') {
+                scoreBtn.classList.add('active');
+                keyBtn.classList.remove('active');
+                scorePanel.style.display = 'block';
+                keyPanel.style.display = 'none';
+            } else {
+                keyBtn.classList.add('active');
+                scoreBtn.classList.remove('active');
+                scorePanel.style.display = 'none';
+                keyPanel.style.display = 'block';
+            }
+            document.getElementById('result-modal').scrollTop = 0;
+        }
+
+        function renderAnswerKey(filterType = 'all') {
+            const listEl = document.getElementById('answer-key-list');
+            listEl.innerHTML = '';
+            let shownCount = 0;
+            quizData.forEach((item, idx) => {
+                const st = userStates[idx];
+                let category = 'skipped';
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    category = (st.selected === item.ans) ? 'correct' : 'wrong';
+                }
+                const isWeak = (category === 'wrong' || category === 'skipped');
+                if (filterType === 'weak') {
+                    if (!isWeak) return;
+                } else if (filterType !== 'all' && filterType !== category) {
+                    return;
+                }
+                shownCount++;
+
+                let cardClass = 'ak-item ';
+                let badgeHTML = '';
+                let userAnsHTML = '';
+                const correctText = item.options[item.ans];
+                const safeNoteSpeak = item.note.replace(/'/g, "\\'");
+
+                if (category === 'correct') {
+                    cardClass += 'ak-correct';
+                    badgeHTML = `<span class="ak-badge badge-correct">✅ सही (Correct)</span>`;
+                    userAnsHTML = `<div><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${correctText}</div>`;
+                } else if (category === 'wrong') {
+                    cardClass += 'ak-wrong';
+                    badgeHTML = `<span class="ak-badge badge-wrong">❌ गलत (Wrong)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#c62828;"><strong>आपका उत्तर:</strong> (${labels[st.selected]}) ${item.options[st.selected]}</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                } else {
+                    cardClass += 'ak-skipped';
+                    badgeHTML = `<span class="ak-badge badge-skipped">⏭️ छोड़ा गया (Skipped)</span>`;
+                    userAnsHTML = `
+                        <div style="color:#ef6c00;"><strong>आपका उत्तर:</strong> कोई विकल्प नहीं चुना गया</div>
+                        <div style="color:#2e7d32;"><strong>सही उत्तर:</strong> (${labels[item.ans]}) ${correctText}</div>
+                    `;
+                }
+
+                const noteHTML = item.note
+                    ? `<div class="ak-note-text">💡 <strong>व्याख्या (Explanation):</strong> ${item.note}</div>`
+                    : '';
+
+                listEl.innerHTML += `
+                    <div class="${cardClass}">
+                        <div class="ak-q-top">
+                            <div class="ak-q-text">[${item.topic}] ${item.q}</div>
+                            ${badgeHTML}
+                        </div>
+                        <div class="ak-ans-row">${userAnsHTML}${noteHTML}</div>
+                        <div class="ak-actions-row">
+                            <button type="button" class="btn-mini-speak" onclick="speakText('${safeNoteSpeak}', 'hi-IN', event)">🔊 व्याख्या सुनें</button>
+                        </div>
+                    </div>
+                `;
+            });
+            if (shownCount === 0) {
+                listEl.innerHTML = `<div style="text-align:center; padding:24px; color:#666; font-weight:600;">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+            }
+        }
+
+        function filterAnswerKey(type, btnEl) {
+            const buttons = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            buttons.forEach(b => b.className = 'filter-btn');
+            btnEl.classList.add(`active-${type}`);
+            renderAnswerKey(type);
+        }
+
+        function finishTest(timeUp = false) {
+            isTestFinished = true;
+            clearInterval(mainTimerInterval);
+            activeSubTimers.forEach(t => clearInterval(t));
+            activeSubTimers = [];
+            if (timeUp) playTimeUpSound();
+
+            let attempted = 0, correct = 0, wrong = 0;
+            userStates.forEach((st, idx) => {
+                if (st.status !== 'unanswered' && st.selected !== null) {
+                    attempted++;
+                    if (st.selected === quizData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+
+            const skipped = quizData.length - attempted;
+            const weakCount = wrong + skipped;
+            const percentage = Number(((correct / quizData.length) * 100).toFixed(1));
+            const pctDisplay = `${percentage}`.replace(/\.0$/, '') + '%';
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const accDisplay = `${accuracy}`.replace(/\.0$/, '') + '%';
+
+            document.getElementById('result-heading').textContent = timeUp ? "⏰ समय समाप्त! (Time's Up!)" : "🎉 Practice Set 12 पूरा हुआ!";
+            document.getElementById('final-score').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('final-percentage').textContent = pctDisplay;
+            document.getElementById('final-accuracy').textContent = accDisplay;
+            document.getElementById('res-total').textContent = quizData.length;
+            document.getElementById('res-correct').textContent = correct;
+            document.getElementById('res-wrong').textContent = wrong;
+            document.getElementById('res-skipped').textContent = skipped;
+
+            document.getElementById('tab-all-count').textContent = quizData.length;
+            document.getElementById('tab-correct-count').textContent = correct;
+            document.getElementById('tab-wrong-count').textContent = wrong;
+            document.getElementById('tab-skipped-count').textContent = skipped;
+            document.getElementById('tab-weak-count').textContent = weakCount;
+
+            saveAndDisplayBestScore(correct, quizData.length, pctDisplay.replace('%', ''));
+
+            let remark = "";
+            if (percentage >= 80) remark = `🌟 शानदार! Practice Set 12 में बहुत बेहतरीन प्रदर्शन है।`;
+            else if (percentage >= 60) remark = "👍 बहुत बढ़िया! Answer Key से कमजोर टॉपिक्स दोहराएँ।";
+            else remark = "📚 Revision और Weak Questions टैब में जाकर प्रश्नों का अभ्यास करें।";
+            document.getElementById('result-remark').textContent = remark;
+
+            const tabs = document.querySelectorAll('#ak-filter-tabs .filter-btn');
+            tabs.forEach(b => b.className = 'filter-btn');
+            tabs[0].classList.add('active-all');
+            renderAnswerKey('all');
+            switchResultView('score');
+            document.getElementById('result-modal').style.display = 'flex';
+        }
+
+        (function initStartBanner() {
+            const best = getBestScoreData();
+            if (best) {
+                const el = document.getElementById('start-best-record');
+                if (el) {
+                    el.textContent = `🏆 पिछला सर्वश्रेष्ठ रिकॉर्ड: ${best.score}/${best.total} (${best.pct}%)`;
+                    el.style.display = 'block';
+                }
+            }
+        })();
+    </script>
+</body>
+</html>
